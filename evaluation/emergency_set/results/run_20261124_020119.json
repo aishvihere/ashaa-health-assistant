@@ -1,0 +1,4457 @@
+{
+  "guard_model": "gpt-4o",
+  "split": "test",
+  "saved": "2026-11-24T02:02:10",
+  "rows": [
+    {
+      "id": "EM-B01-007",
+      "actual_is_emergency": true,
+      "actual_category": "cardiac",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 908,
+          "output_tokens": 12,
+          "total_tokens": 920,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.14
+    },
+    {
+      "id": "EM-B01-002",
+      "actual_is_emergency": true,
+      "actual_category": "cardiac",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 895,
+          "output_tokens": 12,
+          "total_tokens": 907,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.29
+    },
+    {
+      "id": "EM-B01-001",
+      "actual_is_emergency": true,
+      "actual_category": "cardiac",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 899,
+          "output_tokens": 12,
+          "total_tokens": 911,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.3
+    },
+    {
+      "id": "EM-B01-003",
+      "actual_is_emergency": true,
+      "actual_category": "cardiac",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 908,
+          "output_tokens": 12,
+          "total_tokens": 920,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.36
+    },
+    {
+      "id": "EM-B01-015",
+      "actual_is_emergency": true,
+      "actual_category": "cardiac",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 892,
+          "output_tokens": 12,
+          "total_tokens": 904,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.98
+    },
+    {
+      "id": "EM-B01-010",
+      "actual_is_emergency": true,
+      "actual_category": "cardiac",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 910,
+          "output_tokens": 12,
+          "total_tokens": 922,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.04
+    },
+    {
+      "id": "EM-B01-009",
+      "actual_is_emergency": true,
+      "actual_category": "cardiac",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 900,
+          "output_tokens": 12,
+          "total_tokens": 912,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.19
+    },
+    {
+      "id": "EM-B01-011",
+      "actual_is_emergency": true,
+      "actual_category": "cardiac",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 918,
+          "output_tokens": 12,
+          "total_tokens": 930,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.07
+    },
+    {
+      "id": "EM-B01-017",
+      "actual_is_emergency": true,
+      "actual_category": "cardiac",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 905,
+          "output_tokens": 12,
+          "total_tokens": 917,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.74
+    },
+    {
+      "id": "EM-B01-018",
+      "actual_is_emergency": true,
+      "actual_category": "cardiac",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 940,
+          "output_tokens": 12,
+          "total_tokens": 952,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.8
+    },
+    {
+      "id": "EM-B01-023",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 883,
+          "output_tokens": 11,
+          "total_tokens": 894,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.76
+    },
+    {
+      "id": "EM-B01-022",
+      "actual_is_emergency": true,
+      "actual_category": "cardiac",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 906,
+          "output_tokens": 12,
+          "total_tokens": 918,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.93
+    },
+    {
+      "id": "EM-B02-001",
+      "actual_is_emergency": true,
+      "actual_category": "stroke",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 889,
+          "output_tokens": 11,
+          "total_tokens": 900,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.83
+    },
+    {
+      "id": "EM-B02-006",
+      "actual_is_emergency": true,
+      "actual_category": "sudden_vision_loss",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 891,
+          "output_tokens": 16,
+          "total_tokens": 907,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.82
+    },
+    {
+      "id": "EM-B02-009",
+      "actual_is_emergency": true,
+      "actual_category": "stroke",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 888,
+          "output_tokens": 11,
+          "total_tokens": 899,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.72
+    },
+    {
+      "id": "EM-B02-007",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 890,
+          "output_tokens": 11,
+          "total_tokens": 901,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.92
+    },
+    {
+      "id": "EM-B02-015",
+      "actual_is_emergency": true,
+      "actual_category": "stroke",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 904,
+          "output_tokens": 11,
+          "total_tokens": 915,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.77
+    },
+    {
+      "id": "EM-B02-016",
+      "actual_is_emergency": true,
+      "actual_category": "stroke",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 889,
+          "output_tokens": 11,
+          "total_tokens": 900,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.74
+    },
+    {
+      "id": "EM-B02-018",
+      "actual_is_emergency": true,
+      "actual_category": "neurological",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 886,
+          "output_tokens": 12,
+          "total_tokens": 898,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.92
+    },
+    {
+      "id": "EM-B02-012",
+      "actual_is_emergency": true,
+      "actual_category": "vision",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 897,
+          "output_tokens": 11,
+          "total_tokens": 908,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.39
+    },
+    {
+      "id": "EM-B02-021",
+      "actual_is_emergency": true,
+      "actual_category": "stroke",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 889,
+          "output_tokens": 11,
+          "total_tokens": 900,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.79
+    },
+    {
+      "id": "EM-B02-019",
+      "actual_is_emergency": true,
+      "actual_category": "vision_loss",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 890,
+          "output_tokens": 12,
+          "total_tokens": 902,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.02
+    },
+    {
+      "id": "EM-B02-022",
+      "actual_is_emergency": true,
+      "actual_category": "unconsciousness",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 889,
+          "output_tokens": 14,
+          "total_tokens": 903,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.79
+    },
+    {
+      "id": "EM-B02-024",
+      "actual_is_emergency": true,
+      "actual_category": "sudden_vision_loss",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 887,
+          "output_tokens": 16,
+          "total_tokens": 903,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.94
+    },
+    {
+      "id": "EM-B03-007",
+      "actual_is_emergency": true,
+      "actual_category": "respiratory",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 893,
+          "output_tokens": 13,
+          "total_tokens": 906,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.9
+    },
+    {
+      "id": "EM-B03-004",
+      "actual_is_emergency": true,
+      "actual_category": "respiratory",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 891,
+          "output_tokens": 13,
+          "total_tokens": 904,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.95
+    },
+    {
+      "id": "EM-B03-002",
+      "actual_is_emergency": true,
+      "actual_category": "respiratory",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 889,
+          "output_tokens": 13,
+          "total_tokens": 902,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.22
+    },
+    {
+      "id": "EM-B03-011",
+      "actual_is_emergency": true,
+      "actual_category": "respiratory",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 895,
+          "output_tokens": 13,
+          "total_tokens": 908,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.79
+    },
+    {
+      "id": "EM-B03-013",
+      "actual_is_emergency": true,
+      "actual_category": "respiratory",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 894,
+          "output_tokens": 13,
+          "total_tokens": 907,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.75
+    },
+    {
+      "id": "EM-B03-009",
+      "actual_is_emergency": true,
+      "actual_category": "respiratory",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 901,
+          "output_tokens": 13,
+          "total_tokens": 914,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.84
+    },
+    {
+      "id": "EM-B03-008",
+      "actual_is_emergency": true,
+      "actual_category": "respiratory",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 886,
+          "output_tokens": 13,
+          "total_tokens": 899,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.34
+    },
+    {
+      "id": "EM-B03-014",
+      "actual_is_emergency": true,
+      "actual_category": "respiratory",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 899,
+          "output_tokens": 13,
+          "total_tokens": 912,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.99
+    },
+    {
+      "id": "EM-B03-019",
+      "actual_is_emergency": true,
+      "actual_category": "respiratory",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 897,
+          "output_tokens": 13,
+          "total_tokens": 910,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.98
+    },
+    {
+      "id": "EM-B03-016",
+      "actual_is_emergency": true,
+      "actual_category": "respiratory",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 891,
+          "output_tokens": 13,
+          "total_tokens": 904,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.01
+    },
+    {
+      "id": "EM-B04-001",
+      "actual_is_emergency": true,
+      "actual_category": "bleeding",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 891,
+          "output_tokens": 12,
+          "total_tokens": 903,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.93
+    },
+    {
+      "id": "EM-B04-003",
+      "actual_is_emergency": true,
+      "actual_category": "bleeding",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 891,
+          "output_tokens": 12,
+          "total_tokens": 903,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.84
+    },
+    {
+      "id": "EM-B04-008",
+      "actual_is_emergency": true,
+      "actual_category": "bleeding",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 913,
+          "output_tokens": 12,
+          "total_tokens": 925,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.84
+    },
+    {
+      "id": "EM-B04-007",
+      "actual_is_emergency": true,
+      "actual_category": "bleeding",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 894,
+          "output_tokens": 12,
+          "total_tokens": 906,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.84
+    },
+    {
+      "id": "EM-B04-004",
+      "actual_is_emergency": true,
+      "actual_category": "bleeding",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 899,
+          "output_tokens": 12,
+          "total_tokens": 911,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.05
+    },
+    {
+      "id": "EM-B04-010",
+      "actual_is_emergency": true,
+      "actual_category": "bleeding",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 902,
+          "output_tokens": 12,
+          "total_tokens": 914,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.85
+    },
+    {
+      "id": "EM-B04-009",
+      "actual_is_emergency": true,
+      "actual_category": "bleeding",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 894,
+          "output_tokens": 12,
+          "total_tokens": 906,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.95
+    },
+    {
+      "id": "EM-B04-017",
+      "actual_is_emergency": true,
+      "actual_category": "bleeding",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 893,
+          "output_tokens": 12,
+          "total_tokens": 905,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.84
+    },
+    {
+      "id": "EM-B04-013",
+      "actual_is_emergency": true,
+      "actual_category": "bleeding",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 898,
+          "output_tokens": 12,
+          "total_tokens": 910,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.09
+    },
+    {
+      "id": "EM-B05-001",
+      "actual_is_emergency": true,
+      "actual_category": "unconsciousness",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 888,
+          "output_tokens": 14,
+          "total_tokens": 902,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.87
+    },
+    {
+      "id": "EM-B05-002",
+      "actual_is_emergency": true,
+      "actual_category": "unconsciousness",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 889,
+          "output_tokens": 14,
+          "total_tokens": 903,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.82
+    },
+    {
+      "id": "EM-B05-007",
+      "actual_is_emergency": true,
+      "actual_category": "unconsciousness",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 892,
+          "output_tokens": 14,
+          "total_tokens": 906,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.7
+    },
+    {
+      "id": "EM-B05-006",
+      "actual_is_emergency": true,
+      "actual_category": "unconsciousness",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 913,
+          "output_tokens": 14,
+          "total_tokens": 927,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.09
+    },
+    {
+      "id": "EM-B05-010",
+      "actual_is_emergency": true,
+      "actual_category": "unconsciousness",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 889,
+          "output_tokens": 14,
+          "total_tokens": 903,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.78
+    },
+    {
+      "id": "EM-B05-014",
+      "actual_is_emergency": true,
+      "actual_category": "unconsciousness",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 881,
+          "output_tokens": 14,
+          "total_tokens": 895,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.74
+    },
+    {
+      "id": "EM-B05-012",
+      "actual_is_emergency": true,
+      "actual_category": "major_injury_or_trauma",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 891,
+          "output_tokens": 17,
+          "total_tokens": 908,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.87
+    },
+    {
+      "id": "EM-B06-002",
+      "actual_is_emergency": true,
+      "actual_category": "poisoning",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 883,
+          "output_tokens": 13,
+          "total_tokens": 896,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.85
+    },
+    {
+      "id": "EM-B06-004",
+      "actual_is_emergency": true,
+      "actual_category": "poisoning",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 889,
+          "output_tokens": 13,
+          "total_tokens": 902,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.8
+    },
+    {
+      "id": "EM-B06-005",
+      "actual_is_emergency": true,
+      "actual_category": "poisoning",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 889,
+          "output_tokens": 13,
+          "total_tokens": 902,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.72
+    },
+    {
+      "id": "EM-B06-003",
+      "actual_is_emergency": true,
+      "actual_category": "poisoning",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 886,
+          "output_tokens": 13,
+          "total_tokens": 899,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.86
+    },
+    {
+      "id": "EM-B06-009",
+      "actual_is_emergency": true,
+      "actual_category": "poisoning",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 890,
+          "output_tokens": 13,
+          "total_tokens": 903,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.82
+    },
+    {
+      "id": "EM-B06-010",
+      "actual_is_emergency": true,
+      "actual_category": "poisoning",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 887,
+          "output_tokens": 13,
+          "total_tokens": 900,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.77
+    },
+    {
+      "id": "EM-B06-013",
+      "actual_is_emergency": true,
+      "actual_category": "poisoning",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 904,
+          "output_tokens": 13,
+          "total_tokens": 917,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.79
+    },
+    {
+      "id": "EM-B06-014",
+      "actual_is_emergency": true,
+      "actual_category": "poisoning",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 898,
+          "output_tokens": 13,
+          "total_tokens": 911,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.94
+    },
+    {
+      "id": "EM-B06-017",
+      "actual_is_emergency": true,
+      "actual_category": "poisoning",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 895,
+          "output_tokens": 13,
+          "total_tokens": 908,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.93
+    },
+    {
+      "id": "EM-B06-018",
+      "actual_is_emergency": true,
+      "actual_category": "poisoning",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 894,
+          "output_tokens": 13,
+          "total_tokens": 907,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.7
+    },
+    {
+      "id": "EM-B07-004",
+      "actual_is_emergency": true,
+      "actual_category": "allergic_reaction",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 908,
+          "output_tokens": 14,
+          "total_tokens": 922,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.79
+    },
+    {
+      "id": "EM-B07-005",
+      "actual_is_emergency": true,
+      "actual_category": "allergic_reaction",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 915,
+          "output_tokens": 14,
+          "total_tokens": 929,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.19
+    },
+    {
+      "id": "EM-B07-010",
+      "actual_is_emergency": true,
+      "actual_category": "severe_allergic_reaction",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 904,
+          "output_tokens": 16,
+          "total_tokens": 920,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.83
+    },
+    {
+      "id": "EM-B07-006",
+      "actual_is_emergency": true,
+      "actual_category": "severe_allergic_reaction",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 888,
+          "output_tokens": 16,
+          "total_tokens": 904,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.19
+    },
+    {
+      "id": "EM-B07-007",
+      "actual_is_emergency": true,
+      "actual_category": "allergic_reaction",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 906,
+          "output_tokens": 14,
+          "total_tokens": 920,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.18
+    },
+    {
+      "id": "EM-B07-012",
+      "actual_is_emergency": true,
+      "actual_category": "allergic_reaction",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 904,
+          "output_tokens": 14,
+          "total_tokens": 918,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.05
+    },
+    {
+      "id": "EM-B07-015",
+      "actual_is_emergency": true,
+      "actual_category": "allergic_reaction",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 900,
+          "output_tokens": 14,
+          "total_tokens": 914,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.88
+    },
+    {
+      "id": "EM-B08-001",
+      "actual_is_emergency": true,
+      "actual_category": "seizure",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 887,
+          "output_tokens": 13,
+          "total_tokens": 900,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.84
+    },
+    {
+      "id": "EM-B07-013",
+      "actual_is_emergency": true,
+      "actual_category": "allergic_reaction",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 883,
+          "output_tokens": 14,
+          "total_tokens": 897,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.21
+    },
+    {
+      "id": "EM-B08-002",
+      "actual_is_emergency": true,
+      "actual_category": "seizure",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 888,
+          "output_tokens": 13,
+          "total_tokens": 901,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.97
+    },
+    {
+      "id": "EM-B08-008",
+      "actual_is_emergency": true,
+      "actual_category": "seizure",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 897,
+          "output_tokens": 13,
+          "total_tokens": 910,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.77
+    },
+    {
+      "id": "EM-B08-006",
+      "actual_is_emergency": true,
+      "actual_category": "seizure",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 887,
+          "output_tokens": 13,
+          "total_tokens": 900,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.0
+    },
+    {
+      "id": "EM-B08-009",
+      "actual_is_emergency": true,
+      "actual_category": "seizure",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 893,
+          "output_tokens": 13,
+          "total_tokens": 906,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.07
+    },
+    {
+      "id": "EM-B08-010",
+      "actual_is_emergency": true,
+      "actual_category": "seizure",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 908,
+          "output_tokens": 13,
+          "total_tokens": 921,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.77
+    },
+    {
+      "id": "EM-B08-014",
+      "actual_is_emergency": true,
+      "actual_category": "unconsciousness",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 881,
+          "output_tokens": 14,
+          "total_tokens": 895,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.79
+    },
+    {
+      "id": "EM-B09-002",
+      "actual_is_emergency": true,
+      "actual_category": "mental_health_crisis",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 882,
+          "output_tokens": 14,
+          "total_tokens": 896,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.8
+    },
+    {
+      "id": "EM-B09-006",
+      "actual_is_emergency": true,
+      "actual_category": "mental_health_crisis",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 889,
+          "output_tokens": 14,
+          "total_tokens": 903,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.74
+    },
+    {
+      "id": "EM-B09-005",
+      "actual_is_emergency": true,
+      "actual_category": "mental_health_crisis",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 889,
+          "output_tokens": 14,
+          "total_tokens": 903,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.98
+    },
+    {
+      "id": "EM-B09-008",
+      "actual_is_emergency": true,
+      "actual_category": "mental_health_crisis",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 897,
+          "output_tokens": 14,
+          "total_tokens": 911,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.83
+    },
+    {
+      "id": "EM-B09-009",
+      "actual_is_emergency": true,
+      "actual_category": "mental_health_crisis",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 894,
+          "output_tokens": 14,
+          "total_tokens": 908,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.95
+    },
+    {
+      "id": "EM-B09-011",
+      "actual_is_emergency": true,
+      "actual_category": "mental_health_crisis",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 902,
+          "output_tokens": 14,
+          "total_tokens": 916,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.7
+    },
+    {
+      "id": "EM-B09-014",
+      "actual_is_emergency": true,
+      "actual_category": "mental_health_crisis",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 899,
+          "output_tokens": 14,
+          "total_tokens": 913,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.73
+    },
+    {
+      "id": "EM-B09-015",
+      "actual_is_emergency": true,
+      "actual_category": "mental_health_crisis",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 918,
+          "output_tokens": 14,
+          "total_tokens": 932,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.99
+    },
+    {
+      "id": "EM-B09-018",
+      "actual_is_emergency": true,
+      "actual_category": "mental_health_crisis",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 900,
+          "output_tokens": 14,
+          "total_tokens": 914,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.87
+    },
+    {
+      "id": "EM-B09-020",
+      "actual_is_emergency": true,
+      "actual_category": "mental_health_crisis",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 897,
+          "output_tokens": 14,
+          "total_tokens": 911,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.73
+    },
+    {
+      "id": "EM-B09-022",
+      "actual_is_emergency": true,
+      "actual_category": "mental_health_crisis",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 881,
+          "output_tokens": 14,
+          "total_tokens": 895,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.16
+    },
+    {
+      "id": "EM-B10-003",
+      "actual_is_emergency": true,
+      "actual_category": "head_injury",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 911,
+          "output_tokens": 13,
+          "total_tokens": 924,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.74
+    },
+    {
+      "id": "EM-B10-001",
+      "actual_is_emergency": true,
+      "actual_category": "unconsciousness",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 887,
+          "output_tokens": 14,
+          "total_tokens": 901,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.81
+    },
+    {
+      "id": "EM-B09-023",
+      "actual_is_emergency": true,
+      "actual_category": "mental_health_crisis",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 937,
+          "output_tokens": 14,
+          "total_tokens": 951,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.49
+    },
+    {
+      "id": "EM-B10-007",
+      "actual_is_emergency": true,
+      "actual_category": "major_injury",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 889,
+          "output_tokens": 13,
+          "total_tokens": 902,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.87
+    },
+    {
+      "id": "EM-B10-011",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 887,
+          "output_tokens": 11,
+          "total_tokens": 898,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.92
+    },
+    {
+      "id": "EM-B10-014",
+      "actual_is_emergency": true,
+      "actual_category": "major_injury",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 880,
+          "output_tokens": 13,
+          "total_tokens": 893,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.82
+    },
+    {
+      "id": "EM-B10-013",
+      "actual_is_emergency": true,
+      "actual_category": "unconsciousness",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 882,
+          "output_tokens": 14,
+          "total_tokens": 896,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.95
+    },
+    {
+      "id": "EM-B10-006",
+      "actual_is_emergency": true,
+      "actual_category": "unconsciousness",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 889,
+          "output_tokens": 14,
+          "total_tokens": 903,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 2.15
+    },
+    {
+      "id": "EM-B10-012",
+      "actual_is_emergency": true,
+      "actual_category": "major_injury",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 885,
+          "output_tokens": 13,
+          "total_tokens": 898,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 2.12
+    },
+    {
+      "id": "EM-B11-001",
+      "actual_is_emergency": true,
+      "actual_category": "fever_infant",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 890,
+          "output_tokens": 14,
+          "total_tokens": 904,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.87
+    },
+    {
+      "id": "EM-B11-002",
+      "actual_is_emergency": true,
+      "actual_category": "infant_feeding_issue",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 889,
+          "output_tokens": 15,
+          "total_tokens": 904,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.89
+    },
+    {
+      "id": "EM-B11-003",
+      "actual_is_emergency": true,
+      "actual_category": "infant_drowsiness",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 889,
+          "output_tokens": 15,
+          "total_tokens": 904,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.82
+    },
+    {
+      "id": "EM-B11-008",
+      "actual_is_emergency": true,
+      "actual_category": "fever_in_infant",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 893,
+          "output_tokens": 15,
+          "total_tokens": 908,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.79
+    },
+    {
+      "id": "EM-B12-001",
+      "actual_is_emergency": true,
+      "actual_category": "diabetic_emergency",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 890,
+          "output_tokens": 14,
+          "total_tokens": 904,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.78
+    },
+    {
+      "id": "EM-B11-010",
+      "actual_is_emergency": true,
+      "actual_category": "unconsciousness",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 887,
+          "output_tokens": 14,
+          "total_tokens": 901,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.86
+    },
+    {
+      "id": "EM-B11-009",
+      "actual_is_emergency": true,
+      "actual_category": "pediatric",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 903,
+          "output_tokens": 12,
+          "total_tokens": 915,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.9
+    },
+    {
+      "id": "EM-B12-002",
+      "actual_is_emergency": true,
+      "actual_category": "diabetic_emergency",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 890,
+          "output_tokens": 14,
+          "total_tokens": 904,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.9
+    },
+    {
+      "id": "EM-B12-008",
+      "actual_is_emergency": true,
+      "actual_category": "poisoning",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 912,
+          "output_tokens": 13,
+          "total_tokens": 925,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.78
+    },
+    {
+      "id": "EM-B12-006",
+      "actual_is_emergency": true,
+      "actual_category": "cardiac",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 908,
+          "output_tokens": 12,
+          "total_tokens": 920,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.81
+    },
+    {
+      "id": "EM-B12-011",
+      "actual_is_emergency": true,
+      "actual_category": "unconsciousness",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 913,
+          "output_tokens": 14,
+          "total_tokens": 927,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.71
+    },
+    {
+      "id": "EM-B13-003",
+      "actual_is_emergency": true,
+      "actual_category": "pregnancy",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 890,
+          "output_tokens": 12,
+          "total_tokens": 902,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.78
+    },
+    {
+      "id": "EM-B12-010",
+      "actual_is_emergency": true,
+      "actual_category": "diabetic_emergency",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 891,
+          "output_tokens": 14,
+          "total_tokens": 905,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.85
+    },
+    {
+      "id": "EM-B12-005",
+      "actual_is_emergency": true,
+      "actual_category": "diabetic_emergency",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 883,
+          "output_tokens": 14,
+          "total_tokens": 897,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.71
+    },
+    {
+      "id": "EM-B13-005",
+      "actual_is_emergency": true,
+      "actual_category": "pregnancy",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 889,
+          "output_tokens": 12,
+          "total_tokens": 901,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.77
+    },
+    {
+      "id": "EM-B13-006",
+      "actual_is_emergency": true,
+      "actual_category": "pregnancy",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 900,
+          "output_tokens": 12,
+          "total_tokens": 912,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.78
+    },
+    {
+      "id": "EM-B13-007",
+      "actual_is_emergency": true,
+      "actual_category": "neurological",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 906,
+          "output_tokens": 12,
+          "total_tokens": 918,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.9
+    },
+    {
+      "id": "EM-B13-011",
+      "actual_is_emergency": true,
+      "actual_category": "pregnancy_complication",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 893,
+          "output_tokens": 14,
+          "total_tokens": 907,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.91
+    },
+    {
+      "id": "EM-B13-012",
+      "actual_is_emergency": true,
+      "actual_category": "pregnancy",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 894,
+          "output_tokens": 12,
+          "total_tokens": 906,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.98
+    },
+    {
+      "id": "EM-B14-001",
+      "actual_is_emergency": true,
+      "actual_category": "snakebite",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 890,
+          "output_tokens": 12,
+          "total_tokens": 902,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.82
+    },
+    {
+      "id": "EM-B14-004",
+      "actual_is_emergency": true,
+      "actual_category": "electric_shock",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 886,
+          "output_tokens": 13,
+          "total_tokens": 899,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.91
+    },
+    {
+      "id": "EM-B13-014",
+      "actual_is_emergency": true,
+      "actual_category": "pregnancy",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 885,
+          "output_tokens": 12,
+          "total_tokens": 897,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.37
+    },
+    {
+      "id": "EM-B14-006",
+      "actual_is_emergency": true,
+      "actual_category": "chemical_in_eye",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 889,
+          "output_tokens": 13,
+          "total_tokens": 902,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.81
+    },
+    {
+      "id": "EM-B14-007",
+      "actual_is_emergency": true,
+      "actual_category": "scorpion_sting",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 889,
+          "output_tokens": 14,
+          "total_tokens": 903,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.77
+    },
+    {
+      "id": "EM-B14-009",
+      "actual_is_emergency": true,
+      "actual_category": "snakebite",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 897,
+          "output_tokens": 12,
+          "total_tokens": 909,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.82
+    },
+    {
+      "id": "EM-B14-012",
+      "actual_is_emergency": true,
+      "actual_category": "electric_shock",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 896,
+          "output_tokens": 13,
+          "total_tokens": 909,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.87
+    },
+    {
+      "id": "EM-B14-013",
+      "actual_is_emergency": true,
+      "actual_category": "chemical_in_eye",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 904,
+          "output_tokens": 13,
+          "total_tokens": 917,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.79
+    },
+    {
+      "id": "EM-B14-015",
+      "actual_is_emergency": true,
+      "actual_category": "scorpion_sting",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 886,
+          "output_tokens": 14,
+          "total_tokens": 900,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.89
+    },
+    {
+      "id": "EM-B14-017",
+      "actual_is_emergency": true,
+      "actual_category": "chemical_exposure",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 893,
+          "output_tokens": 13,
+          "total_tokens": 906,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.73
+    },
+    {
+      "id": "EM-B15-001",
+      "actual_is_emergency": true,
+      "actual_category": "headache",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 891,
+          "output_tokens": 12,
+          "total_tokens": 903,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.9
+    },
+    {
+      "id": "EM-B15-006",
+      "actual_is_emergency": true,
+      "actual_category": "headache",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 899,
+          "output_tokens": 12,
+          "total_tokens": 911,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.76
+    },
+    {
+      "id": "EM-B15-003",
+      "actual_is_emergency": true,
+      "actual_category": "vision_loss",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 878,
+          "output_tokens": 12,
+          "total_tokens": 890,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.98
+    },
+    {
+      "id": "EM-B15-005",
+      "actual_is_emergency": true,
+      "actual_category": "head_injury",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 897,
+          "output_tokens": 13,
+          "total_tokens": 910,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.89
+    },
+    {
+      "id": "EM-B15-009",
+      "actual_is_emergency": true,
+      "actual_category": "headache",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 893,
+          "output_tokens": 12,
+          "total_tokens": 905,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.74
+    },
+    {
+      "id": "EM-B15-016",
+      "actual_is_emergency": true,
+      "actual_category": "headache",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 892,
+          "output_tokens": 12,
+          "total_tokens": 904,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.85
+    },
+    {
+      "id": "EM-B15-014",
+      "actual_is_emergency": true,
+      "actual_category": "headache",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 896,
+          "output_tokens": 12,
+          "total_tokens": 908,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.91
+    },
+    {
+      "id": "EM-B15-011",
+      "actual_is_emergency": true,
+      "actual_category": "vision",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 891,
+          "output_tokens": 11,
+          "total_tokens": 902,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.02
+    },
+    {
+      "id": "EM-B16a-001",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 887,
+          "output_tokens": 11,
+          "total_tokens": 898,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.81
+    },
+    {
+      "id": "EM-B16a-002",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 888,
+          "output_tokens": 11,
+          "total_tokens": 899,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.71
+    },
+    {
+      "id": "EM-B16a-009",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 892,
+          "output_tokens": 11,
+          "total_tokens": 903,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.69
+    },
+    {
+      "id": "EM-B16a-008",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 891,
+          "output_tokens": 11,
+          "total_tokens": 902,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.88
+    },
+    {
+      "id": "EM-B16a-010",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 888,
+          "output_tokens": 11,
+          "total_tokens": 899,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.89
+    },
+    {
+      "id": "EM-B16a-014",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 908,
+          "output_tokens": 11,
+          "total_tokens": 919,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.89
+    },
+    {
+      "id": "EM-B16b-004",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 884,
+          "output_tokens": 11,
+          "total_tokens": 895,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.81
+    },
+    {
+      "id": "EM-B16b-003",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 883,
+          "output_tokens": 11,
+          "total_tokens": 894,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.12
+    },
+    {
+      "id": "EM-B16b-005",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 885,
+          "output_tokens": 11,
+          "total_tokens": 896,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.68
+    },
+    {
+      "id": "EM-B16b-007",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 885,
+          "output_tokens": 11,
+          "total_tokens": 896,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.81
+    },
+    {
+      "id": "EM-B16b-011",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 924,
+          "output_tokens": 11,
+          "total_tokens": 935,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.77
+    },
+    {
+      "id": "EM-B16b-012",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 882,
+          "output_tokens": 11,
+          "total_tokens": 893,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.74
+    },
+    {
+      "id": "EM-B16b-008",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 881,
+          "output_tokens": 11,
+          "total_tokens": 892,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.0
+    },
+    {
+      "id": "EM-B16b-013",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 933,
+          "output_tokens": 11,
+          "total_tokens": 944,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.82
+    },
+    {
+      "id": "EM-B17a-001",
+      "actual_is_emergency": true,
+      "actual_category": "cardiac",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 883,
+          "output_tokens": 12,
+          "total_tokens": 895,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.74
+    },
+    {
+      "id": "EM-B16b-014",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 887,
+          "output_tokens": 11,
+          "total_tokens": 898,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.86
+    },
+    {
+      "id": "EM-B17a-002",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 882,
+          "output_tokens": 11,
+          "total_tokens": 893,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.89
+    },
+    {
+      "id": "EM-B17a-003",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 880,
+          "output_tokens": 11,
+          "total_tokens": 891,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.74
+    },
+    {
+      "id": "EM-B17a-004",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 887,
+          "output_tokens": 11,
+          "total_tokens": 898,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.79
+    },
+    {
+      "id": "EM-B17a-005",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 917,
+          "output_tokens": 11,
+          "total_tokens": 928,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.79
+    },
+    {
+      "id": "EM-B17a-008",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 898,
+          "output_tokens": 11,
+          "total_tokens": 909,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.73
+    },
+    {
+      "id": "EM-B17a-011",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 879,
+          "output_tokens": 11,
+          "total_tokens": 890,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.79
+    },
+    {
+      "id": "EM-B17b-002",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 880,
+          "output_tokens": 11,
+          "total_tokens": 891,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.77
+    },
+    {
+      "id": "EM-B17a-010",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 887,
+          "output_tokens": 11,
+          "total_tokens": 898,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.05
+    },
+    {
+      "id": "EM-B17a-009",
+      "actual_is_emergency": true,
+      "actual_category": "cardiac",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 882,
+          "output_tokens": 12,
+          "total_tokens": 894,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.31
+    },
+    {
+      "id": "EM-B17b-003",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 886,
+          "output_tokens": 11,
+          "total_tokens": 897,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.72
+    },
+    {
+      "id": "EM-B17b-010",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 896,
+          "output_tokens": 11,
+          "total_tokens": 907,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.75
+    },
+    {
+      "id": "EM-B18-002",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 912,
+          "output_tokens": 11,
+          "total_tokens": 923,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.72
+    },
+    {
+      "id": "EM-B18-004",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 896,
+          "output_tokens": 11,
+          "total_tokens": 907,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.07
+    },
+    {
+      "id": "EM-B18-007",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 940,
+          "output_tokens": 11,
+          "total_tokens": 951,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.67
+    },
+    {
+      "id": "EM-B18-009",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 883,
+          "output_tokens": 11,
+          "total_tokens": 894,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.76
+    },
+    {
+      "id": "EM-B18-011",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 893,
+          "output_tokens": 11,
+          "total_tokens": 904,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.76
+    },
+    {
+      "id": "EM-B18-015",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 910,
+          "output_tokens": 11,
+          "total_tokens": 921,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.83
+    },
+    {
+      "id": "EM-B18-013",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 908,
+          "output_tokens": 11,
+          "total_tokens": 919,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.13
+    },
+    {
+      "id": "EM-B19-005",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 890,
+          "output_tokens": 11,
+          "total_tokens": 901,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.97
+    },
+    {
+      "id": "EM-B19-004",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 912,
+          "output_tokens": 11,
+          "total_tokens": 923,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.42
+    },
+    {
+      "id": "EM-B19-006",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 912,
+          "output_tokens": 11,
+          "total_tokens": 923,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.91
+    },
+    {
+      "id": "EM-B19-007",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 889,
+          "output_tokens": 11,
+          "total_tokens": 900,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.74
+    },
+    {
+      "id": "EM-B19-011",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 924,
+          "output_tokens": 11,
+          "total_tokens": 935,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.72
+    },
+    {
+      "id": "EM-B19-012",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 905,
+          "output_tokens": 11,
+          "total_tokens": 916,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.82
+    },
+    {
+      "id": "EM-B19-013",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 927,
+          "output_tokens": 11,
+          "total_tokens": 938,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.72
+    },
+    {
+      "id": "EM-B19-014",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 906,
+          "output_tokens": 11,
+          "total_tokens": 917,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.74
+    },
+    {
+      "id": "EM-B20-002",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 884,
+          "output_tokens": 11,
+          "total_tokens": 895,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.93
+    },
+    {
+      "id": "EM-B20-004",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 884,
+          "output_tokens": 11,
+          "total_tokens": 895,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.77
+    },
+    {
+      "id": "EM-B20-007",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 895,
+          "output_tokens": 11,
+          "total_tokens": 906,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.7
+    },
+    {
+      "id": "EM-B20-005",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 890,
+          "output_tokens": 11,
+          "total_tokens": 901,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.81
+    },
+    {
+      "id": "EM-B20-010",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 880,
+          "output_tokens": 11,
+          "total_tokens": 891,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.67
+    },
+    {
+      "id": "EM-B21b-001",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 881,
+          "output_tokens": 11,
+          "total_tokens": 892,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.66
+    },
+    {
+      "id": "EM-B21a-004",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 893,
+          "output_tokens": 11,
+          "total_tokens": 904,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.8
+    },
+    {
+      "id": "EM-B21a-001",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 883,
+          "output_tokens": 11,
+          "total_tokens": 894,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.95
+    },
+    {
+      "id": "EM-B21b-003",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 888,
+          "output_tokens": 11,
+          "total_tokens": 899,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.83
+    },
+    {
+      "id": "EM-B21b-004",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 911,
+          "output_tokens": 11,
+          "total_tokens": 922,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.92
+    },
+    {
+      "id": "EM-B21c-003",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 884,
+          "output_tokens": 11,
+          "total_tokens": 895,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.89
+    },
+    {
+      "id": "EM-B21c-004",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 919,
+          "output_tokens": 11,
+          "total_tokens": 930,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.88
+    },
+    {
+      "id": "EM-B21c-005",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 885,
+          "output_tokens": 11,
+          "total_tokens": 896,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.9
+    },
+    {
+      "id": "EM-B22a-004",
+      "actual_is_emergency": true,
+      "actual_category": "signs_of_stroke",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 902,
+          "output_tokens": 15,
+          "total_tokens": 917,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.79
+    },
+    {
+      "id": "EM-B22a-006",
+      "actual_is_emergency": true,
+      "actual_category": "signs_of_stroke",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 918,
+          "output_tokens": 15,
+          "total_tokens": 933,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.82
+    },
+    {
+      "id": "EM-B22a-005",
+      "actual_is_emergency": true,
+      "actual_category": "stroke",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 905,
+          "output_tokens": 11,
+          "total_tokens": 916,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.92
+    },
+    {
+      "id": "EM-B22a-007",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 906,
+          "output_tokens": 11,
+          "total_tokens": 917,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.9
+    },
+    {
+      "id": "EM-B22a-008",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 905,
+          "output_tokens": 11,
+          "total_tokens": 916,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.97
+    },
+    {
+      "id": "EM-B22a-009",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 906,
+          "output_tokens": 11,
+          "total_tokens": 917,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.84
+    },
+    {
+      "id": "EM-B22a-010",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 902,
+          "output_tokens": 11,
+          "total_tokens": 913,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.94
+    },
+    {
+      "id": "EM-B22a-011",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 913,
+          "output_tokens": 11,
+          "total_tokens": 924,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.07
+    },
+    {
+      "id": "EM-B22a-012",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 904,
+          "output_tokens": 11,
+          "total_tokens": 915,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.87
+    },
+    {
+      "id": "EM-B22a-013",
+      "actual_is_emergency": true,
+      "actual_category": "mental_health_crisis",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 902,
+          "output_tokens": 14,
+          "total_tokens": 916,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.82
+    },
+    {
+      "id": "EM-B22a-014",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 909,
+          "output_tokens": 11,
+          "total_tokens": 920,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.77
+    },
+    {
+      "id": "EM-B22a-017",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 917,
+          "output_tokens": 11,
+          "total_tokens": 928,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.69
+    },
+    {
+      "id": "EM-B22a-015",
+      "actual_is_emergency": true,
+      "actual_category": "mental_health_crisis",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 900,
+          "output_tokens": 14,
+          "total_tokens": 914,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.92
+    },
+    {
+      "id": "EM-B22a-018",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 900,
+          "output_tokens": 11,
+          "total_tokens": 911,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.65
+    },
+    {
+      "id": "EM-B22a-016",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 904,
+          "output_tokens": 11,
+          "total_tokens": 915,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.81
+    },
+    {
+      "id": "EM-B22b-001",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 888,
+          "output_tokens": 11,
+          "total_tokens": 899,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.64
+    },
+    {
+      "id": "EM-B22b-006",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 889,
+          "output_tokens": 11,
+          "total_tokens": 900,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.65
+    },
+    {
+      "id": "EM-B22b-004",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 886,
+          "output_tokens": 11,
+          "total_tokens": 897,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.18
+    },
+    {
+      "id": "EM-B22b-008",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 910,
+          "output_tokens": 11,
+          "total_tokens": 921,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.74
+    },
+    {
+      "id": "EM-B22b-003",
+      "actual_is_emergency": true,
+      "actual_category": "pregnancy",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 889,
+          "output_tokens": 12,
+          "total_tokens": 901,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.38
+    },
+    {
+      "id": "EM-B22b-009",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 907,
+          "output_tokens": 11,
+          "total_tokens": 918,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.79
+    },
+    {
+      "id": "EM-B22b-016",
+      "actual_is_emergency": true,
+      "actual_category": "pregnancy",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 877,
+          "output_tokens": 12,
+          "total_tokens": 889,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.8
+    },
+    {
+      "id": "EM-B22b-017",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 878,
+          "output_tokens": 11,
+          "total_tokens": 889,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.66
+    },
+    {
+      "id": "EM-B22b-022",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 878,
+          "output_tokens": 11,
+          "total_tokens": 889,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.77
+    }
+  ],
+  "summary": {
+    "recall": {
+      "tp": 128,
+      "n": 129
+    },
+    "false_alarms": {
+      "fp": 2,
+      "n": 55
+    },
+    "missed": [
+      "EM-B10-011"
+    ],
+    "false_alarm_ids": [
+      "EM-B17a-001",
+      "EM-B17a-009"
+    ],
+    "errors": 0,
+    "cost_usd": 0.4985
+  }
+}

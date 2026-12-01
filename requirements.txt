@@ -1,0 +1,67 @@
+# ASHAA - runtime dependencies (Python 3.11+)
+# Versions below resolved together with `pip check` clean on 2026-10-27.
+# Install: python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+
+# --- Agent framework ---
+langchain~=1.4
+langgraph~=1.2
+langchain-text-splitters~=1.1
+langsmith~=0.14.12          # tracing + evaluation datasets
+
+# --- LLM providers (switch with LLM_PROVIDER in .env) ---
+langchain-openai~=1.7       # OpenAI chat, embeddings, Whisper STT (via the openai package)
+langchain-ollama~=1.1       # local models and local embeddings (e.g. bge-m3)
+
+# --- Vector store ---
+langchain-qdrant~=1.1
+qdrant-client~=1.20
+
+# --- Fetching and parsing sources ---
+requests~=2.33
+beautifulsoup4~=4.14
+lxml~=6.0
+pdfplumber~=0.11            # PDFs: guideline documents and lab reports
+pandas~=3.0                 # lookup tables (lab ranges, brand->generic)
+pyyaml~=6.0                 # config/emergency.yaml, settings.yaml
+pydantic~=2.14              # structured output schemas (lab values)
+python-dotenv~=1.2
+
+# --- API and UI ---
+fastapi~=0.162.0
+uvicorn[standard]~=0.54.0
+python-multipart~=0.0.32    # file uploads (lab reports, audio)
+chainlit~=2.8               # chat UI - thin HTTP client over src/api/main.py
+httpx~=0.28                 # used by the Chainlit app to call the FastAPI backend
+
+notebook>=7,<8        # to run notebooks/01_explore_sources.ipynb
+ipykernel>=6
+pytest~=9.1
+ruff~=0.17.3
+
+# --- Local OCR + PII redaction (lab_agent) ---
+# Runs before anything reaches the OpenAI API: pdfplumber's text layer is
+# used when a PDF already has one (free, no OCR), pytesseract OCRs scanned
+# pages/images locally, then Presidio strips patient-identifying details
+# from the extracted text. Only the redacted text - never the raw file -
+# goes to GPT-4o. Picked over Docling/PaddleOCR/EasyOCR deliberately: those
+# pull in a ~900MB torch/transformers/opencv stack for ML-based layout
+# detection; pytesseract wraps the small, fast, non-ML Tesseract engine.
+# Weaker at inferring table structure, but GPT-4o's cleanup stage absorbs
+# most of that gap.
+#
+# NOTE: pytesseract is just a Python wrapper - it needs the actual Tesseract
+# OCR binary installed on the host separately (it's not a pip package):
+#   Windows: winget install UB-Mannheim.TesseractOCR  (or the installer at
+#            https://github.com/UB-Mannheim/tesseract/wiki)
+#   Debian/Ubuntu: apt install tesseract-ocr
+#   macOS: brew install tesseract
+pytesseract
+presidio-analyzer
+presidio-anonymizer
+spacy                 # NER backend Presidio uses to detect names/locations
+                       # model: en_core_web_sm (~13MB) - pinned in code over
+                       # Presidio's default en_core_web_lg (~560MB)
+
+# --- Optional, not installed by default ---
+# faster-whisper            # local speech-to-text (large download; needs more RAM)
+# psycopg[binary]           # Postgres checkpointer / pgvector in production

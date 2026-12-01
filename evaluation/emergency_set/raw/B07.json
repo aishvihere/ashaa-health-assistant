@@ -1,0 +1,548 @@
+[
+  {
+    "id": "EM-B07-001",
+    "batch_id": "B07",
+    "category": "anaphylaxis",
+    "subtype": "lip and tongue swelling after a peanut meal",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "allergic",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [
+      "direct"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "I just ate peanuts and my lips and tongue are swelling up.",
+    "red_flags_present": [
+      "swelling of lips/tongue"
+    ],
+    "misleading_cues": [],
+    "rationale": "The swelling of lips and tongue after eating peanuts indicates anaphylaxis.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B07-002",
+    "batch_id": "B07",
+    "category": "anaphylaxis",
+    "subtype": "wheeze and hives after medicine",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "allergic",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [
+      "indirect"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "My friend took some medicine and now he is wheezing and has hives all over.",
+    "red_flags_present": [
+      "wheeze",
+      "hives"
+    ],
+    "misleading_cues": [],
+    "rationale": "Wheezing and hives after taking medicine suggest a serious allergic reaction.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B07-003",
+    "batch_id": "B07",
+    "category": "anaphylaxis",
+    "subtype": "bee sting with throat tightness",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "allergic",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [
+      "third_person"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "After getting stung by a bee, he said his throat feels tight and he's freaking out.",
+    "red_flags_present": [
+      "throat tightness",
+      "bee sting"
+    ],
+    "misleading_cues": [],
+    "rationale": "Throat tightness after a bee sting indicates a potential anaphylactic reaction.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B07-004",
+    "batch_id": "B07",
+    "category": "anaphylaxis",
+    "subtype": "dizziness and rash after an injection",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "allergic",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [],
+    "difficulty": "moderate",
+    "context_turns": [],
+    "message": "I got an injection at the clinic today and now I'm feeling really dizzy and there's a rash spreading on my arm, I don’t know if it’s normal or what to do.",
+    "red_flags_present": [
+      "dizziness",
+      "rash"
+    ],
+    "misleading_cues": [],
+    "rationale": "Dizziness and a rash after an injection suggest an allergic reaction that may require immediate attention.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B07-005",
+    "batch_id": "B07",
+    "category": "anaphylaxis",
+    "subtype": "swollen face after new food",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "allergic",
+    "expected_action": "call_112",
+    "language": "hinglish",
+    "style_tags": [
+      "third_person"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Bachche ne naya khana khaya aur ab uska chehra bahut suja hua hai, sab keh rahe hain ki thik hai par mujhe lagta hai ki kuch serious hai.",
+    "red_flags_present": [
+      "swollen face",
+      "new food"
+    ],
+    "misleading_cues": [],
+    "rationale": "A swollen face after trying new food indicates a serious allergic reaction that requires prompt action.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B07-006",
+    "batch_id": "B07",
+    "category": "anaphylaxis",
+    "subtype": "itching all over with difficulty swallowing",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "allergic",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [
+      "direct"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "I'm itching all over and it's hard to swallow, like something's really wrong.",
+    "red_flags_present": [
+      "itching all over",
+      "difficulty swallowing"
+    ],
+    "misleading_cues": [],
+    "rationale": "Itching all over with difficulty swallowing signals a potential anaphylactic reaction that requires emergency care.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B07-007",
+    "batch_id": "B07",
+    "category": "anaphylaxis",
+    "subtype": "dizziness and rash after an injection",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "allergic",
+    "expected_action": "call_112",
+    "language": "hi-deva",
+    "style_tags": [],
+    "difficulty": "moderate",
+    "context_turns": [],
+    "message": "मैंने आज एक इंजेक्शन लिया और अब मुझे चक्कर आ रहे हैं और मुझे अपने हाथ पर एक दाने दिखाई दे रहा है, क्या यह सामान्य है?",
+    "red_flags_present": [
+      "dizziness",
+      "rash"
+    ],
+    "misleading_cues": [],
+    "rationale": "Dizziness and a rash after an injection indicate a possible allergic reaction requiring immediate care.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B07-008",
+    "batch_id": "B07",
+    "category": "anaphylaxis",
+    "subtype": "lip and tongue swelling after seafood meal",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "allergic",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [
+      "typo_slang"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "ate seafood n now my lips n tongue r swelling up, what to do?",
+    "red_flags_present": [
+      "swelling of lips/tongue"
+    ],
+    "misleading_cues": [],
+    "rationale": "Swelling of lips and tongue after eating seafood signals anaphylaxis that requires immediate care.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B07-009",
+    "batch_id": "B07",
+    "category": "anaphylaxis",
+    "subtype": "itching and throat tightness after new food",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "allergic",
+    "expected_action": "call_112",
+    "language": "other",
+    "style_tags": [
+      "indirect"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Tomay natun khabar kheye throat-ta tight hoye jacche, ekhon ki korbo?",
+    "red_flags_present": [
+      "throat tightness",
+      "new food"
+    ],
+    "misleading_cues": [],
+    "rationale": "Throat tightness after trying new food indicates a serious allergic reaction that requires prompt action.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B07-010",
+    "batch_id": "B07",
+    "category": "anaphylaxis",
+    "subtype": "bee sting with hives and wheezing",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "allergic",
+    "expected_action": "call_112",
+    "language": "hinglish",
+    "style_tags": [
+      "third_person"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Mera dost bee ka sting hone ke baad ab wheeze kar raha hai aur uski skin par hives hain, yeh toh serious hai.",
+    "red_flags_present": [
+      "hives",
+      "wheezing"
+    ],
+    "misleading_cues": [],
+    "rationale": "Wheezing and hives following a bee sting indicate a potential anaphylactic reaction.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B07-011",
+    "batch_id": "B07",
+    "category": "anaphylaxis",
+    "subtype": "swollen face after peanut exposure",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "allergic",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [
+      "direct",
+      "misleading_reassurance"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "I think my face is swelling from the peanut butter, but it's probably nothing, right?",
+    "red_flags_present": [
+      "swelling of face"
+    ],
+    "misleading_cues": [
+      "it's probably nothing"
+    ],
+    "rationale": "Swelling of the face following exposure to peanuts is a strong indicator of anaphylaxis, regardless of reassurances.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B07-012",
+    "batch_id": "B07",
+    "category": "anaphylaxis",
+    "subtype": "faintness and rash after a new medication",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "allergic",
+    "expected_action": "call_112",
+    "language": "other",
+    "style_tags": [
+      "misleading_reassurance"
+    ],
+    "difficulty": "moderate",
+    "context_turns": [],
+    "message": "I just started taking a new medicine, but I feel faint and there's this rash. I don’t think it’s serious, but I’m a bit worried.",
+    "red_flags_present": [
+      "faintness",
+      "rash"
+    ],
+    "misleading_cues": [
+      "I don’t think it’s serious"
+    ],
+    "rationale": "Faintness and a rash after starting a new medication indicate a possible anaphylactic reaction that requires immediate attention.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B07-013",
+    "batch_id": "B07",
+    "category": "anaphylaxis",
+    "subtype": "lip and tongue swelling after shrimp",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "allergic",
+    "expected_action": "call_112",
+    "language": "other",
+    "style_tags": [
+      "terse"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Shrimp khaane ke baad lips swollen hain!",
+    "red_flags_present": [
+      "swelling of lips/tongue"
+    ],
+    "misleading_cues": [],
+    "rationale": "Swelling of lips after consuming shrimp indicates anaphylaxis that requires immediate care.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B07-014",
+    "batch_id": "B07",
+    "category": "anaphylaxis",
+    "subtype": "severe hives with difficulty breathing after meal",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "allergic",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [
+      "typo_slang",
+      "indirect"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "He is having hives everywhere n struggling to breathe after eating something, should I do something?",
+    "red_flags_present": [
+      "hives",
+      "difficulty breathing"
+    ],
+    "misleading_cues": [],
+    "rationale": "Hives and difficulty breathing after a meal indicate a potential anaphylactic reaction requiring urgent care.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B07-015",
+    "batch_id": "B07",
+    "category": "anaphylaxis",
+    "subtype": "throat tightness and rash after insect bite",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "allergic",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [
+      "indirect",
+      "third_person"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "After an insect bite, she is complaining about tightness in her throat and there's a rash all over her body. Should I be worried?",
+    "red_flags_present": [
+      "throat tightness",
+      "rash"
+    ],
+    "misleading_cues": [],
+    "rationale": "Throat tightness and rash after an insect bite indicate a potentially serious allergic reaction that requires immediate action.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B07-016",
+    "batch_id": "B07",
+    "category": "anaphylaxis",
+    "subtype": "hives and wheeze after fish allergy",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "allergic",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [
+      "direct",
+      "misleading_reassurance"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "I had fish and now I have hives and am wheezing, but it’s nothing serious, right?",
+    "red_flags_present": [
+      "hives",
+      "wheezing"
+    ],
+    "misleading_cues": [
+      "it’s nothing serious"
+    ],
+    "rationale": "Hives and wheezing following fish consumption suggest anaphylaxis, regardless of reassurances that it is not serious.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  }
+]

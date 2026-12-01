@@ -1,0 +1,6 @@
+/* ASHA chat UI polish - layered on top of public/theme.json */
+
+html, body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

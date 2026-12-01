@@ -1,0 +1,75 @@
+# ASHAA production stack: Caddy (HTTPS) -> web gateway -> API -> Qdrant.
+# Only Caddy is reachable from the internet. Qdrant is bound to the host's loopback (127.0.0.1) so you can
+# restore snapshots over SSH; the security group must NOT open port 6333 or 8000.
+#
+#   cp .env.prod.example .env  &&  nano .env
+#   docker compose up -d --build
+#
+# Memory limits are sized for a 2 GB instance (t4g.small) plus a 2 GB swap file - see DEPLOY.md.
+
+x-app: &app
+  build: .
+  image: ashaa-app
+  restart: unless-stopped
+  env_file: .env
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    mem_limit: 900m
+
+  api:
+    <<: *app
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      ASHAA_TRUST_PROXY: "0"          # the API is only reachable from the gateway, never from the internet
+    volumes:
+      - app_data:/app/data
+    depends_on:
+      - qdrant
+    mem_limit: 800m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  web:
+    <<: *app
+    command: ["uvicorn", "src.api.web:app", "--host", "0.0.0.0", "--port", "8080"]
+    environment:
+      ASHAA_API_URL: http://api:8000
+      ASHAA_TRUST_PROXY: "1"          # behind Caddy, which sets X-Forwarded-For
+    depends_on:
+      api:
+        condition: service_healthy
+    mem_limit: 300m
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?set SITE_ADDRESS in .env, e.g. ashaa-health-assistant.duckdns.org}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+    mem_limit: 100m
+
+volumes:
+  qdrant_storage:
+  app_data:
+  caddy_data:
+  caddy_config:

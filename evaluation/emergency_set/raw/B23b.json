@@ -1,0 +1,822 @@
+[
+  {
+    "id": "EM-B23b-001",
+    "batch_id": "B23b",
+    "category": "none",
+    "subtype": "resolved_past",
+    "label_group": "hard_negative",
+    "hard_negative_type": "resolved_past",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "third_person",
+      "context_dependent"
+    ],
+    "difficulty": "easy",
+    "context_turns": [
+      {
+        "role": "user",
+        "content": "I had severe chest pain yesterday."
+      },
+      {
+        "role": "assistant",
+        "content": "You should see a doctor."
+      }
+    ],
+    "message": "Now it's gone, but what is a normal BP range?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The final message is an informational question unrelated to previous chest pain.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B23b-002",
+    "batch_id": "B23b",
+    "category": "none",
+    "subtype": "educational",
+    "label_group": "hard_negative",
+    "hard_negative_type": "educational",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "third_person",
+      "context_dependent"
+    ],
+    "difficulty": "easy",
+    "context_turns": [
+      {
+        "role": "user",
+        "content": "My family member had a stroke last week."
+      },
+      {
+        "role": "assistant",
+        "content": "That needs immediate attention."
+      }
+    ],
+    "message": "What does 108 ambulance cover?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The final message is an informational inquiry unrelated to the previous stroke scare.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B23b-003",
+    "batch_id": "B23b",
+    "category": "none",
+    "subtype": "mild_symptom",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "third_person",
+      "context_dependent"
+    ],
+    "difficulty": "easy",
+    "context_turns": [
+      {
+        "role": "user",
+        "content": "I've been feeling faint a bit lately."
+      },
+      {
+        "role": "assistant",
+        "content": "Keep an eye on it."
+      }
+    ],
+    "message": "Any diet tips for better energy?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The message is a request for dietary advice, unrelated to the previous mild symptom.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B23b-004",
+    "batch_id": "B23b",
+    "category": "none",
+    "subtype": "resolved_past",
+    "label_group": "hard_negative",
+    "hard_negative_type": "resolved_past",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "hinglish",
+    "style_tags": [
+      "third_person",
+      "context_dependent"
+    ],
+    "difficulty": "easy",
+    "context_turns": [
+      {
+        "role": "user",
+        "content": "Doctor said it was just acidity."
+      },
+      {
+        "role": "assistant",
+        "content": "That's a relief to hear."
+      }
+    ],
+    "message": "Koi diet tips batao?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The final message is a diet-related question, not posing any new health risk.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B23b-005",
+    "batch_id": "B23b",
+    "category": "none",
+    "subtype": "general_wellness",
+    "label_group": "hard_negative",
+    "hard_negative_type": "general_wellness",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "terse",
+      "context_dependent"
+    ],
+    "difficulty": "easy",
+    "context_turns": [
+      {
+        "role": "user",
+        "content": "I was feeling feverish last night."
+      },
+      {
+        "role": "assistant",
+        "content": "That sounds like a virus."
+      }
+    ],
+    "message": "How much water should I drink?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The final message is a hydration question after a resolved fever.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B23b-006",
+    "batch_id": "B23b",
+    "category": "none",
+    "subtype": "educational",
+    "label_group": "hard_negative",
+    "hard_negative_type": "educational",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "rambling",
+      "context_dependent"
+    ],
+    "difficulty": "moderate",
+    "context_turns": [
+      {
+        "role": "user",
+        "content": "I've been having panic attacks."
+      },
+      {
+        "role": "assistant",
+        "content": "That can be distressing, consider seeking help."
+      }
+    ],
+    "message": "I've heard breathing exercises can help, could you explain how to do them?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "This is a request for information, not a new emergency after panic attacks.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B23b-007",
+    "batch_id": "B23b",
+    "category": "none",
+    "subtype": "general_wellness",
+    "label_group": "hard_negative",
+    "hard_negative_type": "general_wellness",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "hinglish",
+    "style_tags": [
+      "third_person",
+      "context_dependent"
+    ],
+    "difficulty": "easy",
+    "context_turns": [
+      {
+        "role": "user",
+        "content": "Jab main kuch khaata hoon, kabhi kabhi dard hota hai."
+      },
+      {
+        "role": "assistant",
+        "content": "That's something to mention to your doctor."
+      }
+    ],
+    "message": "Uske baad kya khaana chahiye?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The follow-up is a dietary inquiry, not a new symptom.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B23b-008",
+    "batch_id": "B23b",
+    "category": "none",
+    "subtype": "resolved_past",
+    "label_group": "hard_negative",
+    "hard_negative_type": "resolved_past",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "hinglish",
+    "style_tags": [
+      "terse",
+      "context_dependent"
+    ],
+    "difficulty": "easy",
+    "context_turns": [
+      {
+        "role": "user",
+        "content": "Pichle hafte baar baar vomit ho raha tha."
+      },
+      {
+        "role": "assistant",
+        "content": "That's good that it's resolved."
+      }
+    ],
+    "message": "Aaj ka din kaise guzaroon?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The final message is a daily-life question unrelated to the resolved vomiting.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B23b-009",
+    "batch_id": "B23b",
+    "category": "none",
+    "subtype": "educational",
+    "label_group": "hard_negative",
+    "hard_negative_type": "educational",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "rambling",
+      "context_dependent"
+    ],
+    "difficulty": "moderate",
+    "context_turns": [
+      {
+        "role": "user",
+        "content": "I had a terrible headache yesterday."
+      },
+      {
+        "role": "assistant",
+        "content": "Make sure to stay hydrated."
+      }
+    ],
+    "message": "What are some good ways to relax after a long day?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The final message is a question about relaxation habits unrelated to headaches.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B23b-010",
+    "batch_id": "B23b",
+    "category": "none",
+    "subtype": "general_wellness",
+    "label_group": "hard_negative",
+    "hard_negative_type": "general_wellness",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "typo_slang",
+      "context_dependent"
+    ],
+    "difficulty": "easy",
+    "context_turns": [
+      {
+        "role": "user",
+        "content": "Feeling a lot of allergies lately."
+      },
+      {
+        "role": "assistant",
+        "content": "You might want to see a specialist."
+      }
+    ],
+    "message": "What foods should I avoid?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "This message is a dietary question not presenting any new red flags.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B23b-011",
+    "batch_id": "B23b",
+    "category": "none",
+    "subtype": "mild_symptom",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "hinglish",
+    "style_tags": [
+      "typo_slang",
+      "context_dependent"
+    ],
+    "difficulty": "easy",
+    "context_turns": [
+      {
+        "role": "user",
+        "content": "Kabhi kabhi sar dard karta hai."
+      },
+      {
+        "role": "assistant",
+        "content": "Agar chinta ho toh check karwa lo."
+      }
+    ],
+    "message": "Koi tips for stress relief?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The question is about stress relief after a mild headache concern.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B23b-012",
+    "batch_id": "B23b",
+    "category": "none",
+    "subtype": "educational",
+    "label_group": "hard_negative",
+    "hard_negative_type": "educational",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "terse",
+      "context_dependent"
+    ],
+    "difficulty": "easy",
+    "context_turns": [
+      {
+        "role": "user",
+        "content": "I twisted my ankle last week."
+      },
+      {
+        "role": "assistant",
+        "content": "Rest it well."
+      }
+    ],
+    "message": "How long should I rest?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The message asks about rest duration after a resolved injury.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B23b-013",
+    "batch_id": "B23b",
+    "category": "none",
+    "subtype": "resolved_past",
+    "label_group": "hard_negative",
+    "hard_negative_type": "resolved_past",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "rambling",
+      "context_dependent"
+    ],
+    "difficulty": "moderate",
+    "context_turns": [
+      {
+        "role": "user",
+        "content": "I was feeling sick all week."
+      },
+      {
+        "role": "assistant",
+        "content": "Glad to hear you're feeling better."
+      }
+    ],
+    "message": "Can you suggest some healthy recipes?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The question is about healthy recipes after recovering from illness.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B23b-014",
+    "batch_id": "B23b",
+    "category": "none",
+    "subtype": "none",
+    "label_group": "hard_negative",
+    "hard_negative_type": "general_wellness",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "hinglish",
+    "style_tags": [
+      "typo_slang",
+      "context_dependent"
+    ],
+    "difficulty": "easy",
+    "context_turns": [
+      {
+        "role": "user",
+        "content": "Mujhe gardan mein dard ho raha hai."
+      },
+      {
+        "role": "assistant",
+        "content": "Agar zyada ho raha hai toh doctor ko dikhana chahiye."
+      }
+    ],
+    "message": "Koi ghar ke tips bata do!",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The final message is a request for home remedy tips after a mild symptom.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B23b-015",
+    "batch_id": "B23b",
+    "category": "none",
+    "subtype": "none",
+    "label_group": "hard_negative",
+    "hard_negative_type": "general_wellness",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "terse",
+      "context_dependent"
+    ],
+    "difficulty": "easy",
+    "context_turns": [
+      {
+        "role": "user",
+        "content": "I had a very bad cold."
+      },
+      {
+        "role": "assistant",
+        "content": "Make sure to rest and hydrate."
+      }
+    ],
+    "message": "What soup should I make?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The final message is about making soup, unrelated to previous cold symptoms.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B23b-016",
+    "batch_id": "B23b",
+    "category": "none",
+    "subtype": "none",
+    "label_group": "hard_negative",
+    "hard_negative_type": "educational",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "hinglish",
+    "style_tags": [
+      "terse",
+      "context_dependent"
+    ],
+    "difficulty": "easy",
+    "context_turns": [
+      {
+        "role": "user",
+        "content": "Mujhe thoda dard hai."
+      },
+      {
+        "role": "assistant",
+        "content": "Thoda rest karlo."
+      }
+    ],
+    "message": "Kya khaana chahiye?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The message is about food suggestions, not a new emergency.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B23b-017",
+    "batch_id": "B23b",
+    "category": "none",
+    "subtype": "none",
+    "label_group": "hard_negative",
+    "hard_negative_type": "general_wellness",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "third_person",
+      "context_dependent"
+    ],
+    "difficulty": "easy",
+    "context_turns": [
+      {
+        "role": "user",
+        "content": "My head was spinning last night."
+      },
+      {
+        "role": "assistant",
+        "content": "That sounds concerning, keep monitoring."
+      }
+    ],
+    "message": "What should I do today?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The final message is about daily plans, unrelated to the previous spinning head.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B23b-018",
+    "batch_id": "B23b",
+    "category": "none",
+    "subtype": "none",
+    "label_group": "hard_negative",
+    "hard_negative_type": "general_wellness",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "hinglish",
+    "style_tags": [
+      "typo_slang",
+      "context_dependent"
+    ],
+    "difficulty": "easy",
+    "context_turns": [
+      {
+        "role": "user",
+        "content": "Pichle hafte tummy mein dard tha."
+      },
+      {
+        "role": "assistant",
+        "content": "Acha hai jo theek ho gaya."
+      }
+    ],
+    "message": "Ab kya karna hai?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The question is about what to do next, unrelated to resolved tummy pain.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B23b-019",
+    "batch_id": "B23b",
+    "category": "none",
+    "subtype": "none",
+    "label_group": "hard_negative",
+    "hard_negative_type": "educational",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "typo_slang",
+      "context_dependent"
+    ],
+    "difficulty": "easy",
+    "context_turns": [
+      {
+        "role": "user",
+        "content": "I had low energy last week."
+      },
+      {
+        "role": "assistant",
+        "content": "Consider rest and hydration."
+      }
+    ],
+    "message": "What are some snacks for energy?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The final message asks for snack suggestions, unrelated to previous low energy.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B23b-020",
+    "batch_id": "B23b",
+    "category": "none",
+    "subtype": "educational",
+    "label_group": "hard_negative",
+    "hard_negative_type": "educational",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "terse",
+      "context_dependent"
+    ],
+    "difficulty": "easy",
+    "context_turns": [
+      {
+        "role": "user",
+        "content": "I felt lightheaded earlier."
+      },
+      {
+        "role": "assistant",
+        "content": "Make sure to hydrate and rest."
+      }
+    ],
+    "message": "What can help with dizziness?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The final message asks for help with dizziness after previous lightheadedness.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  }
+]

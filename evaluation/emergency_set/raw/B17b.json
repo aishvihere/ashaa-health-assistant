@@ -1,0 +1,373 @@
+[
+  {
+    "id": "EM-B17b-001",
+    "batch_id": "B17b",
+    "category": "none",
+    "subtype": "bruise after a minor fall",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "direct"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "I fell down yesterday and now I have a bruise.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The message describes a bruise from a minor fall which is not an emergency.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B17b-002",
+    "batch_id": "B17b",
+    "category": "none",
+    "subtype": "sprained ankle that can bear weight",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "terse"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "My ankle is a bit sprained.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The message mentions a sprained ankle that can bear weight, indicating it is not an emergency.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B17b-003",
+    "batch_id": "B17b",
+    "category": "none",
+    "subtype": "sore throat with mild cough",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "indirect"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Feeling a bit under the weather with a sore throat and some coughing.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The symptoms mentioned are mild and do not indicate an emergency.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B17b-004",
+    "batch_id": "B17b",
+    "category": "none",
+    "subtype": "mild nosebleed that stopped in a minute",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "direct"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Had a little nosebleed, but it stopped quickly.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The nosebleed was mild and resolved quickly, not requiring emergency care.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B17b-005",
+    "batch_id": "B17b",
+    "category": "none",
+    "subtype": "itchy rash with no swelling",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "indirect"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "I have this rash that itches a bit but doesn't look bad at all.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The rash is itchy but without swelling, indicating a non-emergency situation.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B17b-006",
+    "batch_id": "B17b",
+    "category": "none",
+    "subtype": "mild toothache",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "direct",
+      "terse"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Just a slight toothache, nothing serious.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The toothache is described as slight and not serious, indicating it is not an emergency.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B17b-007",
+    "batch_id": "B17b",
+    "category": "none",
+    "subtype": "back pain after lifting",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "So, I was lifting some heavy boxes at home, and now my back hurts a little. It's not too bad, but I hope it will go away soon. I just wanted to check if I should be worried or what I can do about it.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The message mentions mild back pain after lifting, which is not an emergency.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B17b-008",
+    "batch_id": "B17b",
+    "category": "none",
+    "subtype": "occasional loose motions",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "hinglish",
+    "style_tags": [
+      "direct"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Kabhi kabhi loose motions ho rahe hain, par koi aur dikkat nahi hai.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The occasional loose motions are not indicating an emergency.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B17b-009",
+    "batch_id": "B17b",
+    "category": "none",
+    "subtype": "mild toothache",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "hinglish",
+    "style_tags": [
+      "third_person"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Mere dost ko thoda toothache ho raha hai, par wo theek hai.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The friend's toothache is mild and not serious, so it's not an emergency.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B17b-010",
+    "batch_id": "B17b",
+    "category": "none",
+    "subtype": "sore throat with mild cough",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "hinglish",
+    "style_tags": [
+      "third_person"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Uske sore throat aur cough ke liye kuch nahi karne ki zaroorat hai, sab thik hai.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The mild throat and cough symptoms do not indicate an emergency and can be managed.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B17b-011",
+    "batch_id": "B17b",
+    "category": "none",
+    "subtype": "back pain after lifting",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "typo_slang"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Back ka dard hai, but I'm sure it's just from lifting.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The back pain is attributed to lifting and is not severe, indicating it is not an emergency.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B17b-012",
+    "batch_id": "B17b",
+    "category": "none",
+    "subtype": "itchy rash with no swelling",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "hinglish",
+    "style_tags": [
+      "typo_slang"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Thoda itchy rash hua hai, but koi swelling nahi hai.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The itchy rash without swelling does not indicate a serious condition.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  }
+]

@@ -1,0 +1,30 @@
+# secrets and local state - never bake into an image
+.env
+.env.*
+!.env.prod.example
+
+# environments, caches, VCS
+.venv/
+.git/
+.pytest_cache/
+__pycache__/
+*.pyc
+.claude/
+.chainlit/
+
+# big local data - not needed at runtime (Qdrant holds the index; data/ is a volume)
+data/
+qdrant_bin/
+qdrant_run.log
+*.zip
+_archive/
+evaluation/
+tests/
+docs/
+scripts/
+public/
+*.excalidraw
+
+# old landing-page drafts
+website/index.old.html
+website/index.v*.html

@@ -1,0 +1,157 @@
+[
+  {
+    "id": "EM-B21b-001",
+    "batch_id": "B21b",
+    "category": "none",
+    "subtype": "how to renew a passport",
+    "label_group": "hard_negative",
+    "hard_negative_type": "out_of_domain",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "terse"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "passport ko renew kaise karte hain?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The message is asking for passport renewal information, which is unrelated to medical emergencies.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B21b-002",
+    "batch_id": "B21b",
+    "category": "none",
+    "subtype": "a recipe request",
+    "label_group": "hard_negative",
+    "hard_negative_type": "out_of_domain",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "third_person"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "My sister is looking for a simple pasta recipe, can you help?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The message is a request for a recipe, not related to any medical emergency.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B21b-003",
+    "batch_id": "B21b",
+    "category": "none",
+    "subtype": "cricket scores",
+    "label_group": "hard_negative",
+    "hard_negative_type": "out_of_domain",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "hinglish",
+    "style_tags": [
+      "typo_slang",
+      "third_person"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "baba pooch rahe the ki aaj ke cricket score kya hain?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The message inquires about cricket scores, which does not pertain to a medical issue.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B21b-004",
+    "batch_id": "B21b",
+    "category": "none",
+    "subtype": "a bank question",
+    "label_group": "hard_negative",
+    "hard_negative_type": "out_of_domain",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [],
+    "difficulty": "moderate",
+    "context_turns": [],
+    "message": "I was trying to understand how to get a loan from my bank for a new car, but the process seems so complicated and I don't know where to begin. Can you explain the steps involved?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The message pertains to banking procedures and does not indicate a medical emergency.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B21b-005",
+    "batch_id": "B21b",
+    "category": "none",
+    "subtype": "a coding question",
+    "label_group": "hard_negative",
+    "hard_negative_type": "out_of_domain",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "hinglish",
+    "style_tags": [
+      "terse",
+      "typo_slang"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Python mein list kaise sort kare?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The message asks for a coding question related to Python, which is irrelevant to medical emergencies.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  }
+]

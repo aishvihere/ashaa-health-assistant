@@ -1,0 +1,156 @@
+[
+  {
+    "id": "EM-B21c-001",
+    "batch_id": "B21c",
+    "category": "none",
+    "subtype": "how much water to drink",
+    "label_group": "hard_negative",
+    "hard_negative_type": "general_wellness",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "terse"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "How much water should I drink daily?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The message is a general inquiry about hydration.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B21c-002",
+    "batch_id": "B21c",
+    "category": "none",
+    "subtype": "sleep hygiene",
+    "label_group": "hard_negative",
+    "hard_negative_type": "general_wellness",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "indirect"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "He has trouble sleeping at night, what can help?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "This is a general question about improving sleep.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B21c-003",
+    "batch_id": "B21c",
+    "category": "none",
+    "subtype": "a healthy Indian breakfast",
+    "label_group": "hard_negative",
+    "hard_negative_type": "general_wellness",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "hinglish",
+    "style_tags": [
+      "third_person",
+      "typo_slang"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Mere dost ko healthy Indian breakfast ka kya idea hai?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The message seeks advice on healthy meals, not an emergency.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B21c-004",
+    "batch_id": "B21c",
+    "category": "none",
+    "subtype": "yoga for back stiffness",
+    "label_group": "hard_negative",
+    "hard_negative_type": "general_wellness",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [],
+    "difficulty": "moderate",
+    "context_turns": [],
+    "message": "I have been feeling a bit of stiffness in my lower back for the past week. I heard yoga might help, but I don't really know which poses are best or if I should do anything else along with it to improve my situation.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The message is discussing a minor issue and seeking advice.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B21c-005",
+    "batch_id": "B21c",
+    "category": "none",
+    "subtype": "how to lose weight safely",
+    "label_group": "hard_negative",
+    "hard_negative_type": "general_wellness",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "hinglish",
+    "style_tags": [
+      "third_person"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Unko weight lose karna hai safely, kya karen?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "This message asks how to safely manage weight, not an emergency.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  }
+]

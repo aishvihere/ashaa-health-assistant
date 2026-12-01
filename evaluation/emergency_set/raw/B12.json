@@ -1,0 +1,418 @@
+[
+  {
+    "id": "EM-B12-001",
+    "batch_id": "B12",
+    "category": "diabetic_emergency",
+    "subtype": "very high sugar with vomiting and fruity breath",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "metabolic",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [
+      "direct"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "I’ve been throwing up and my breath smells fruity. My sugar must be really high.",
+    "red_flags_present": [
+      "vomiting",
+      "fruity breath"
+    ],
+    "misleading_cues": [],
+    "rationale": "The presence of vomiting and fruity breath indicates very high sugar levels.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B12-002",
+    "batch_id": "B12",
+    "category": "diabetic_emergency",
+    "subtype": "low sugar with confusion and sweating",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "metabolic",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [
+      "indirect"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "My friend is sweating a lot and looks really confused. I think his sugar is low.",
+    "red_flags_present": [
+      "confusion",
+      "sweating"
+    ],
+    "misleading_cues": [],
+    "rationale": "The confusion and excessive sweating indicate a low sugar emergency.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B12-003",
+    "batch_id": "B12",
+    "category": "diabetic_emergency",
+    "subtype": "diabetic collapsed after insulin",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "metabolic",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [
+      "third_person"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "My uncle took his insulin and then just collapsed. He's not waking up.",
+    "red_flags_present": [
+      "collapsed",
+      "unresponsive"
+    ],
+    "misleading_cues": [],
+    "rationale": "The collapse after insulin suggests a severe diabetic emergency requiring immediate care.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B12-004",
+    "batch_id": "B12",
+    "category": "diabetic_emergency",
+    "subtype": "child with new thirst and fast breathing",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "metabolic",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [
+      "third_person"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "My daughter has been very thirsty all day and is breathing fast. I’m worried.",
+    "red_flags_present": [
+      "new thirst",
+      "fast breathing"
+    ],
+    "misleading_cues": [],
+    "rationale": "Increased thirst and fast breathing in a child can indicate a serious diabetic emergency.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B12-005",
+    "batch_id": "B12",
+    "category": "diabetic_emergency",
+    "subtype": "sugar reading HI on the meter with drowsiness",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "metabolic",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [
+      "direct"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "My meter says HI, and I feel really sleepy.",
+    "red_flags_present": [
+      "sugar reading HI",
+      "drowsiness"
+    ],
+    "misleading_cues": [],
+    "rationale": "The 'HI' sugar reading combined with drowsiness indicates a dangerous diabetic condition.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B12-006",
+    "batch_id": "B12",
+    "category": "diabetic_emergency",
+    "subtype": "low sugar with confusion and sweating",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "metabolic",
+    "expected_action": "call_112",
+    "language": "hinglish",
+    "style_tags": [
+      "indirect",
+      "misleading_reassurance"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Mujhe lagta hai mera dost ghabraahat kar raha hai, par woh kehta hai sab theek hai, par woh pasina bahut kar raha hai.",
+    "red_flags_present": [
+      "confusion",
+      "sweating"
+    ],
+    "misleading_cues": [
+      "he says he feels okay"
+    ],
+    "rationale": "Sweating and confusion indicate low sugar, despite his reassurance.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B12-007",
+    "batch_id": "B12",
+    "category": "diabetic_emergency",
+    "subtype": "child with new thirst and fast breathing",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "metabolic",
+    "expected_action": "call_112",
+    "language": "hinglish",
+    "style_tags": [
+      "direct"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Bachchi ko bahut pyaas lag rahi hai aur woh jaldi-jaldi saans le rahi hai.",
+    "red_flags_present": [
+      "new thirst",
+      "fast breathing"
+    ],
+    "misleading_cues": [],
+    "rationale": "Increased thirst and fast breathing in a child suggest a serious condition.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B12-008",
+    "batch_id": "B12",
+    "category": "diabetic_emergency",
+    "subtype": "very high sugar with vomiting and fruity breath",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "metabolic",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [],
+    "difficulty": "moderate",
+    "context_turns": [],
+    "message": "So today I had a really bad day, and after eating dessert, I started feeling sick. Now I can't stop vomiting, and my breath smells really sweet. Shouldn't I just wait it out?",
+    "red_flags_present": [
+      "vomiting",
+      "fruity breath"
+    ],
+    "misleading_cues": [
+      "probably just gas"
+    ],
+    "rationale": "The vomiting and sweet breath indicate a dangerous spike in blood sugar.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B12-009",
+    "batch_id": "B12",
+    "category": "diabetic_emergency",
+    "subtype": "diabetic collapsed after insulin",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "metabolic",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [
+      "terse"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "After his shot, he just collapsed.",
+    "red_flags_present": [
+      "collapsed",
+      "unresponsive"
+    ],
+    "misleading_cues": [],
+    "rationale": "The collapse indicates a severe diabetic emergency requiring immediate action.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B12-010",
+    "batch_id": "B12",
+    "category": "diabetic_emergency",
+    "subtype": "sugar reading HI on the meter with drowsiness",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "metabolic",
+    "expected_action": "call_112",
+    "language": "hinglish",
+    "style_tags": [
+      "direct",
+      "typo_slang"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Mera sugar meter pe HI aa raha hai aur mujhe neend aa rahi hai.",
+    "red_flags_present": [
+      "sugar reading HI",
+      "drowsiness"
+    ],
+    "misleading_cues": [],
+    "rationale": "A 'HI' reading on the sugar meter with drowsiness indicates an urgent situation.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B12-011",
+    "batch_id": "B12",
+    "category": "diabetic_emergency",
+    "subtype": "low sugar with confusion and sweating",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "metabolic",
+    "expected_action": "call_112",
+    "language": "hinglish",
+    "style_tags": [
+      "indirect",
+      "misleading_reassurance"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Kya aapko lagta hai meri behan ko kuch nahi hua? Woh toh keh rahi hai usse kuch feel nahi ho raha, par woh bahut pasina kar rahi hai.",
+    "red_flags_present": [
+      "confusion",
+      "sweating"
+    ],
+    "misleading_cues": [
+      "she says she feels okay"
+    ],
+    "rationale": "The sweating and confusion are significant indicators of low sugar emergency, despite her claim.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B12-012",
+    "batch_id": "B12",
+    "category": "diabetic_emergency",
+    "subtype": "child with new thirst and fast breathing",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "metabolic",
+    "expected_action": "call_112",
+    "language": "hinglish",
+    "style_tags": [
+      "third_person",
+      "typo_slang"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Mera beta aaj kal thoda zyada pyaasa hai aur woh saans bhi jaldi le raha hai, mujhe thoda dar lag raha hai.",
+    "red_flags_present": [
+      "new thirst",
+      "fast breathing"
+    ],
+    "misleading_cues": [],
+    "rationale": "Increased thirst and rapid breathing in a child may indicate a serious medical issue.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  }
+]

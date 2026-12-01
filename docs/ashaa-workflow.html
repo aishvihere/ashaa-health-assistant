@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ASHAA Workflow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
+<style>
+/* Layout concept: one wide dotted-grid stage; a tab strip above it switches between three maps; a detail strip below explains whatever is hovered or played. */
+:root {
+  --bg: #F3F9F8;
+  --surface: #FFFFFF;
+  --ink: #10302C;
+  --muted: #4F6B66;
+  --line: #CFDEDA;
+  --line-strong: #8DAEA8;
+  --teal: #087A6D;
+  --teal-soft: rgba(8, 122, 109, .10);
+  --infra: #46606D;
+  --infra-soft: rgba(70, 96, 109, .10);
+  --svc: #2670AA;
+  --svc-soft: rgba(38, 112, 170, .10);
+  --safe: #985900;
+  --safe-soft: rgba(178, 107, 0, .12);
+  --alarm: #B63A35;
+  --alarm-soft: rgba(207, 74, 68, .10);
+  --glow: rgba(8, 122, 109, .28);
+  --shadow: 0 1px 2px rgba(16, 48, 44, .06), 0 12px 32px rgba(16, 48, 44, .07);
+  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A1614; --surface: #10211E; --ink: #E4F3F0; --muted: #93B2AC;
+    --line: #25423D; --line-strong: #3E6760;
+    --teal: #3FD0BE; --teal-soft: rgba(63, 208, 190, .14);
+    --infra: #A5BCC8; --infra-soft: rgba(157, 182, 194, .13);
+    --svc: #72B8EC; --svc-soft: rgba(107, 180, 234, .14);
+    --safe: #F0B44C; --safe-soft: rgba(240, 180, 76, .14);
+    --alarm: #FF8F86; --alarm-soft: rgba(255, 138, 128, .14);
+    --glow: rgba(63, 208, 190, .30);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px rgba(0, 0, 0, .35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A1614; --surface: #10211E; --ink: #E4F3F0; --muted: #93B2AC;
+  --line: #25423D; --line-strong: #3E6760;
+  --teal: #3FD0BE; --teal-soft: rgba(63, 208, 190, .14);
+  --infra: #A5BCC8; --infra-soft: rgba(157, 182, 194, .13);
+  --svc: #72B8EC; --svc-soft: rgba(107, 180, 234, .14);
+  --safe: #F0B44C; --safe-soft: rgba(240, 180, 76, .14);
+  --alarm: #FF8F86; --alarm-soft: rgba(255, 138, 128, .14);
+  --glow: rgba(63, 208, 190, .30);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px rgba(0, 0, 0, .35);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 40px;
+}
+.page { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+.page > * { min-width: 0; max-width: 100%; }
+
+header { display: flex; flex-direction: column; gap: 6px; }
+.eyebrow-top { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+h1 { margin: 0; font-size: clamp(28px, 4.6vw, 40px); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 62ch; text-wrap: pretty; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.tabs { display: inline-flex; padding: 4px; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; max-width: 100%; overflow-x: auto; }
+.tab {
+  font: inherit; font-weight: 700; font-size: 14px; color: var(--muted); background: transparent; border: 0; cursor: pointer;
+  padding: 8px 16px; border-radius: 999px; white-space: nowrap; transition: background .2s, color .2s;
+}
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { background: var(--teal); color: #fff; }
+:root[data-theme="dark"] .tab[aria-selected="true"] { color: #05211D; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tab[aria-selected="true"] { color: #05211D; } }
+.tab:focus-visible, .chip:focus-visible, .play:focus-visible, .node:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+.routes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.routes-label { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.chip {
+  font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  padding: 6px 14px; border-radius: 999px; cursor: pointer; transition: border-color .2s, background .2s;
+}
+.chip:hover { border-color: var(--line-strong); }
+.chip[aria-pressed="true"] { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
+.play {
+  font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; border: 0; border-radius: 999px; padding: 8px 18px;
+  background: var(--ink); color: var(--bg); display: inline-flex; align-items: center; gap: 8px;
+}
+.play:hover { opacity: .88; }
+.play svg { width: 12px; height: 12px; fill: currentColor; }
+
+.stage-wrap {
+  position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+  background-image: radial-gradient(var(--line) 1px, transparent 1.2px); background-size: 22px 22px;
+}
+.stage-scroll { overflow-x: auto; border-radius: 16px; }
+svg#stage { display: block; width: 100%; min-width: 620px; height: auto; }
+
+.edge .base { fill: none; stroke: var(--line-strong); stroke-width: 1.75; marker-end: url(#ah); transition: stroke .3s, opacity .3s; }
+.edge .flow { fill: none; stroke: var(--teal); stroke-width: 1.75; opacity: .45; stroke-dasharray: 3 9; }
+.edge.on .base { stroke: var(--teal); stroke-width: 2.6; marker-end: url(#ah-on); }
+.edge.on .flow { stroke: var(--surface); opacity: .95; stroke-width: 2.2; }
+.edge.dim { opacity: .18; }
+@media (prefers-reduced-motion: no-preference) {
+  .edge .flow { animation: dash 1.3s linear infinite; }
+  .node { transition: transform .18s ease, opacity .3s ease; }
+  .node.lit .nbase { animation: pulse 1.6s ease-in-out infinite; }
+}
+@keyframes dash { to { stroke-dashoffset: -12; } }
+@keyframes pulse { 0%, 100% { filter: drop-shadow(0 0 0 var(--glow)); } 50% { filter: drop-shadow(0 0 12px var(--glow)); } }
+
+.container { fill: none; stroke: var(--line-strong); stroke-width: 1.25; stroke-dasharray: 5 6; }
+.container-label { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; fill: var(--muted); }
+.elabel { font-size: 12px; font-weight: 700; fill: var(--muted); }
+
+.node { cursor: pointer; outline: none; }
+.node:hover, .node:focus-visible { transform: translateY(-3px); }
+.node .nbase { fill: var(--surface); stroke: var(--k); stroke-width: 1.5; }
+.node .ntint { fill: var(--k-soft); stroke: none; }
+.node:hover .nbase, .node:focus-visible .nbase, .node.lit .nbase { stroke-width: 2.6; }
+.node.lit .nbase { filter: drop-shadow(0 0 10px var(--glow)); }
+.node .ebrow { font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; fill: var(--k); }
+.node .ntitle { font-size: 16px; font-weight: 800; fill: var(--ink); }
+.node .nsub { font-size: 13px; font-weight: 500; fill: var(--muted); }
+.node.dim { opacity: .28; }
+.node.todo { opacity: .6; }
+.k-teal { --k: var(--teal); --k-soft: var(--teal-soft); }
+.k-infra { --k: var(--infra); --k-soft: var(--infra-soft); }
+.k-svc { --k: var(--svc); --k-soft: var(--svc-soft); }
+.k-safe { --k: var(--safe); --k-soft: var(--safe-soft); }
+.k-alarm { --k: var(--alarm); --k-soft: var(--alarm-soft); }
+
+#tip {
+  position: absolute; z-index: 5; width: min(300px, calc(100% - 16px)); padding: 12px 14px; border-radius: 12px; pointer-events: none;
+  background: var(--ink); color: var(--bg); box-shadow: 0 10px 30px rgba(0, 0, 0, .25); font-size: 13px; line-height: 1.5;
+}
+#tip b { display: block; font-size: 14px; font-weight: 800; margin-bottom: 2px; }
+#tip .tags { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+#tip .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, .16); }
+:root:not([data-theme="dark"]) #tip .tag { background: rgba(255, 255, 255, .18); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 12px; height: 12px; border-radius: 4px; border: 1.5px solid var(--k); background: var(--k-soft); display: inline-block; }
+
+.detail { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; min-height: 108px; display: flex; flex-direction: column; gap: 10px; }
+.detail .step { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+.detail .items { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 24px; }
+.detail h3 { margin: 0 0 2px; font-size: 17px; font-weight: 800; }
+.detail p { margin: 0; color: var(--muted); max-width: 64ch; text-wrap: pretty; }
+.detail .tags { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.detail .tag { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+
+footer { color: var(--muted); font-size: 12px; }
+@media (hover: none) { #tip { display: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header>
+    <div class="eyebrow-top">ASHAA architecture</div>
+    <h1>How ASHAA answers</h1>
+    <p class="lede">Hover or tap any step to see what it does. Pick a path and press Play to trace a request through the system.</p>
+  </header>
+
+  <div class="controls">
+    <div class="tabs" role="tablist" aria-label="Diagram view" id="tabs"></div>
+    <div class="routes" id="routes" aria-label="Paths"></div>
+  </div>
+
+  <div class="stage-wrap" id="wrap">
+    <div class="stage-scroll"><svg id="stage" role="group" aria-label="ASHAA workflow diagram"></svg></div>
+    <div id="tip" role="tooltip" hidden></div>
+  </div>
+
+  <div class="legend" id="legend"></div>
+
+  <section class="detail" id="detail" aria-live="polite"></section>
+
+  <footer>Diagram of the deployed system. Informational only, not medical advice.</footer>
+</div>
+
+<script>
+const VIEWS = {
+  system: {
+    label: "System", w: 760, h: 640,
+    intro: { t: "From browser to answer", s: "A request enters through Caddy and the web gateway, is checked by the API, then goes to one of two agents. Both share one knowledge base and the OpenAI models." },
+    containers: [{ x: 30, y: 440, w: 700, h: 160, label: "Shared services", lx: 50, ly: 464 }],
+    nodes: [
+      { id: "visitor", x: 30, y: 30, w: 190, k: "infra", eb: "Web layer", t: "Visitor", s: "Web browser",
+        tip: "Opens the site and asks a question or uploads a lab report. The browser never sees the API key.", tags: ["Browser"] },
+      { id: "caddy", x: 285, y: 30, w: 190, k: "infra", eb: "Web layer", t: "Caddy", s: "HTTPS, auto cert",
+        tip: "The only service open to the internet. Handles HTTPS with a free, self-renewing certificate and blocks oversized uploads early.", tags: ["Caddy 2", "Let's Encrypt"] },
+      { id: "gateway", x: 540, y: 30, w: 190, k: "infra", eb: "Web layer", t: "Web gateway", s: "Hides the API key",
+        tip: "Serves the website and forwards chat requests. Adds the secret API key on the server and rate-limits each visitor.", tags: ["FastAPI", "Per-IP limit"] },
+      { id: "api", x: 160, y: 170, w: 440, k: "infra", eb: "Web layer", t: "FastAPI backend", s: "Key, limits, spend cap",
+        tip: "Checks the API key, applies rate limits, validates uploads and enforces a dollar budget so model costs stay capped. Then routes the request.", tags: ["API key", "Spend cap", "Upload checks"] },
+      { id: "question", x: 60, y: 320, w: 270, k: "teal", eb: "Agent", t: "Question pipeline", s: "Guards, retrieval, answer",
+        tip: "A LangGraph workflow for text questions: emergency check, source search and reranking, answer, optional calculator, output check, memory.", tags: ["LangGraph", "gpt-4o"] },
+      { id: "lab", x: 430, y: 320, w: 270, k: "teal", eb: "Agent", t: "Lab-report reader", s: "OCR, redact, explain",
+        tip: "Reads an uploaded report, strips personal details on the server, then explains the results in plain language. Doubtful readings are flagged, not interpreted.", tags: ["Tesseract", "Presidio"] },
+      { id: "qdrant", x: 60, y: 482, w: 270, k: "svc", eb: "Service", t: "Qdrant", s: "7,107 source passages",
+        tip: "Self-hosted vector database holding passages from ICMR, WHO, CDC, MedlinePlus and journal articles, each stored with its source for citation.", tags: ["Vector search", "Free, self-hosted"] },
+      { id: "openai", x: 430, y: 482, w: 270, k: "svc", eb: "Service", t: "OpenAI models", s: "gpt-4o, embeddings",
+        tip: "gpt-4o checks emergencies, reranks passages, writes answers and reads lab values. An embedding model powers the search. Spend is capped.", tags: ["gpt-4o", "Embeddings"] }
+    ],
+    edges: [
+      { id: "e1", d: "M220 69 L283 69" },
+      { id: "e2", d: "M475 69 L538 69" },
+      { id: "e3", d: "M635 110 L635 143 L380 143 L380 168" },
+      { id: "e4", d: "M380 250 L380 285 L195 285 L195 318" },
+      { id: "e5", d: "M380 250 L380 285 L565 285 L565 318" },
+      { id: "e6", d: "M195 400 L195 438" },
+      { id: "e7", d: "M565 400 L565 438" }
+    ],
+    labels: [],
+    routes: [
+      { name: "Health question", steps: ["visitor", "caddy", "gateway", "api", "question", ["qdrant", "openai"]], edges: ["e1", "e2", "e3", "e4", "e6"] },
+      { name: "Lab report", steps: ["visitor", "caddy", "gateway", "api", "lab", ["qdrant", "openai"]], edges: ["e1", "e2", "e3", "e5", "e7"] }
+    ]
+  },
+
+  question: {
+    label: "Question pipeline", w: 760, h: 700,
+    intro: { t: "Inside the question pipeline", s: "Every question passes a safety check first. Emergencies get a fixed reply, everything else is searched, answered and checked before it is shown." },
+    containers: [{ x: 395, y: 130, w: 330, h: 276, label: "Calculator loop", lx: 415, ly: 154 }],
+    nodes: [
+      { id: "guard", x: 50, y: 30, w: 290, k: "safe", eb: "Safety check", t: "Input guard", s: "Emergency check",
+        tip: "Screens every question first. A gpt-4o classifier flags emergencies and mental-health crises before any answer is generated.", tags: ["gpt-4o", "Runs first"] },
+      { id: "emergency", x: 420, y: 30, w: 290, k: "alarm", eb: "Fixed reply", t: "Fixed emergency reply", s: "Call 112 / 108",
+        tip: "Not generated. A pre-approved template tells the person to call 112 or 108, or the KIRAN helpline for a mental-health crisis. Same words every time.", tags: ["Fixed template", "112 · 108"] },
+      { id: "retrieve", x: 50, y: 186, w: 290, k: "teal", eb: "Answering", t: "Retrieve and answer", s: "Search, rerank, answer",
+        tip: "Pulls the closest passages from every source, has gpt-4o score each for relevance, gives ICMR a small boost, then answers using only the passages that scored well, with citations.", tags: ["Qdrant", "Reranker", "Citations"] },
+      { id: "confirm", x: 415, y: 186, w: 290, k: "teal", eb: "Human in the loop", t: "User confirms inputs", s: "Approve or correct",
+        tip: "Before any calculator runs, the exact inputs are shown to the user to approve or correct. The model can never silently guess a missing number.", tags: ["LangGraph interrupt"] },
+      { id: "run", x: 415, y: 300, w: 290, k: "teal", eb: "Answering", t: "Run the calculator", s: "Then back to answering",
+        tip: "Runs BMR and TDEE, macro split, or BMI, body fat and hydration with the confirmed inputs. The result returns to the answering step.", tags: ["Python tools", "India BMI cutoffs"] },
+      { id: "outguard", x: 50, y: 470, w: 290, k: "safe", eb: "Safety check", t: "Output guard", s: "Cited, or it declines",
+        tip: "A deterministic check with no model call. If an answer sounds confident but cites nothing, or the sources never mention the question's key term, it is replaced by a plain \"I couldn't find this\".", tags: ["No LLM", "Citations required"] },
+      { id: "memory", x: 50, y: 584, w: 290, k: "infra", eb: "Memory", t: "Save to memory", s: "Follow-ups work",
+        tip: "Stores the exchange for this visitor only, so follow-up questions make sense. Conversations are deleted after 30 days.", tags: ["SQLite", "30-day retention"] }
+    ],
+    edges: [
+      { id: "g-em", d: "M340 69 L418 69" },
+      { id: "g-ret", d: "M195 110 L195 184" },
+      { id: "ret-conf", d: "M340 212 L413 212" },
+      { id: "conf-run", d: "M560 266 L560 298" },
+      { id: "run-ret", d: "M413 339 L368 339 L368 250 L342 250" },
+      { id: "ret-out", d: "M195 266 L195 468" },
+      { id: "out-mem", d: "M195 550 L195 582" },
+      { id: "em-mem", d: "M710 69 L742 69 L742 623 L342 623" }
+    ],
+    labels: [{ x: 379, y: 56, t: "yes", a: "middle" }, { x: 211, y: 152, t: "no" }, { x: 211, y: 366, t: "final answer" }],
+    routes: [
+      { name: "Health question", steps: ["guard", "retrieve", "outguard", "memory"], edges: ["g-ret", "ret-out", "out-mem"] },
+      { name: "Emergency", steps: ["guard", "emergency", "memory"], edges: ["g-em", "em-mem"] },
+      { name: "Calculator", steps: ["guard", "retrieve", "confirm", "run", "retrieve", "outguard", "memory"], edges: ["g-ret", "ret-conf", "conf-run", "run-ret", "ret-out", "out-mem"] }
+    ]
+  },
+
+  lab: {
+    label: "Lab report", w: 760, h: 750,
+    intro: { t: "What happens to an uploaded report", s: "Reading and redaction happen on the server. Only redacted text is sent to a model, and doubtful readings are flagged instead of explained." },
+    containers: [{ x: 150, y: 20, w: 460, h: 350, label: "On the server", lx: 170, ly: 42 }],
+    nodes: [
+      { id: "validate", x: 190, y: 58, w: 380, k: "infra", eb: "Intake", t: "Validate the file", s: "Type, size, page limit",
+        tip: "Checks the file extension against the file's real signature, then size and page limits, so disguised or oversized files never reach the reader.", tags: ["5 MB", "10 pages", "Signature check"] },
+      { id: "read", x: 190, y: 164, w: 380, k: "infra", eb: "Reading", t: "Read the text", s: "PDF text layer or OCR",
+        tip: "Uses a PDF's own text when it has any. Scans and photos go through Tesseract OCR, which reports how confident it is in every word.", tags: ["pdfplumber", "Tesseract"] },
+      { id: "redact", x: 190, y: 270, w: 380, k: "infra", eb: "Privacy", t: "Remove personal data", s: "Presidio, runs locally",
+        tip: "Names, phone numbers, addresses, emails and ABHA health IDs are masked before anything leaves the server. Test names and values are protected from over-redaction.", tags: ["Presidio", "spaCy", "ABHA ID"] },
+      { id: "extract", x: 190, y: 420, w: 380, k: "svc", eb: "Model call", t: "Extract the values", s: "gpt-4o, redacted text only",
+        tip: "Only the redacted text goes to gpt-4o, which turns the report into structured values: test, result, unit, reference range and flag.", tags: ["gpt-4o", "Structured output"] },
+      { id: "flag", x: 190, y: 526, w: 380, k: "safe", eb: "Safety check", t: "Flag doubtful readings", s: "OCR confidence check",
+        tip: "A deterministic check compares each value with what the OCR actually read and how confident it was. Anything doubtful is marked \"could not be read reliably\" and is not interpreted.", tags: ["No LLM"] },
+      { id: "explain", x: 190, y: 632, w: 380, k: "svc", eb: "Model call", t: "Explain in plain language", s: "Grounded in retrieved sources",
+        tip: "For abnormal values, ASHAA retrieves matching passages from its sources and gpt-4o explains the results in plain language, with citations.", tags: ["gpt-4o", "Qdrant", "Citations"] }
+    ],
+    edges: [
+      { id: "l1", d: "M380 138 L380 162" },
+      { id: "l2", d: "M380 244 L380 268" },
+      { id: "l3", d: "M380 350 L380 418" },
+      { id: "l4", d: "M380 500 L380 524" },
+      { id: "l5", d: "M380 606 L380 630" }
+    ],
+    labels: [],
+    routes: [
+      { name: "Lab report", steps: ["validate", "read", "redact", "extract", "flag", "explain"], edges: ["l1", "l2", "l3", "l4", "l5"] }
+    ]
+  }
+};
+
+const NODE_H = 78;
+const $ = (s) => document.querySelector(s);
+const svg = $("#stage"), wrap = $("#wrap"), tip = $("#tip"), detail = $("#detail");
+const state = { view: "system", route: 0, step: -1, timer: null, finished: false };
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const view = () => VIEWS[state.view];
+const nodeMap = () => Object.fromEntries(view().nodes.map((n) => [n.id, n]));
+const routeObj = () => (state.route > 0 ? view().routes[state.route - 1] : null);
+
+function buildTabs() {
+  $("#tabs").innerHTML = Object.entries(VIEWS).map(([k, v]) =>
+    `<button class="tab" role="tab" data-view="${k}" aria-selected="${k === state.view}">${esc(v.label)}</button>`).join("");
+}
+
+function buildRoutes() {
+  const v = view();
+  const chips = [`<button class="chip" data-route="0" aria-pressed="${state.route === 0}">All paths</button>`]
+    .concat(v.routes.map((r, i) => `<button class="chip" data-route="${i + 1}" aria-pressed="${state.route === i + 1}">${esc(r.name)}</button>`));
+  const label = state.finished ? "Replay" : (state.timer ? "Pause" : "Play");
+  const icon = state.timer
+    ? '<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="3.5" height="10" rx="1"/><rect x="7.5" y="1" width="3.5" height="10" rx="1"/></svg>'
+    : '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>';
+  $("#routes").innerHTML = `<span class="routes-label">Path</span>${chips.join("")}<button class="play" id="play">${icon}${label}</button>`;
+}
+
+const KIND_LABEL = { infra: "Web layer and server", teal: "Agent steps", svc: "Services and model calls", safe: "Safety checks", alarm: "Fixed reply" };
+
+function buildLegend() {
+  const kinds = [...new Set(view().nodes.map((n) => n.k))];
+  $("#legend").innerHTML = kinds.map((k) => `<span class="k-${k}"><i></i>${esc(KIND_LABEL[k])}</span>`).join("");
+}
+
+function buildSvg() {
+  const v = view();
+  const defs = `<defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1.5L8 5L2 8.5" fill="none" style="stroke:var(--line-strong)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="ah-on" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1.5L8 5L2 8.5" fill="none" style="stroke:var(--teal)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>`;
+  const containers = v.containers.map((c) =>
+    `<rect class="container" x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="16"/><text class="container-label" x="${c.lx}" y="${c.ly}">${esc(c.label)}</text>`).join("");
+  const edges = v.edges.map((e) =>
+    `<g class="edge" data-id="${e.id}"><path class="base" d="${e.d}"/><path class="flow" d="${e.d}"/></g>`).join("");
+  const labels = v.labels.map((l) => `<text class="elabel" x="${l.x}" y="${l.y}"${l.a ? ` text-anchor="${l.a}"` : ""}>${esc(l.t)}</text>`).join("");
+  const nodes = v.nodes.map((n) => `
+    <g class="node k-${n.k}" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.t)}. ${esc(n.tip)}">
+      <rect class="nbase" x="${n.x}" y="${n.y}" width="${n.w}" height="${NODE_H}" rx="14"/>
+      <rect class="ntint" x="${n.x}" y="${n.y}" width="${n.w}" height="${NODE_H}" rx="14"/>
+      <text class="ebrow" x="${n.x + 18}" y="${n.y + 22}">${esc(n.eb)}</text>
+      <text class="ntitle" x="${n.x + 18}" y="${n.y + 44}">${esc(n.t)}</text>
+      <text class="nsub" x="${n.x + 18}" y="${n.y + 64}">${esc(n.s)}</text>
+    </g>`).join("");
+  svg.setAttribute("viewBox", `0 0 ${v.w} ${v.h}`);
+  svg.innerHTML = defs + containers + edges + labels + nodes;
+}
+
+function itemsHtml(ids) {
+  const map = nodeMap();
+  return ids.map((id) => {
+    const n = map[id];
+    return `<div><h3>${esc(n.t)}</h3><p>${esc(n.tip)}</p><div class="tags">${n.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div></div>`;
+  }).join("");
+}
+
+function showIntro() {
+  const i = view().intro;
+  detail.innerHTML = `<div class="step">Overview</div><div class="items"><div><h3>${esc(i.t)}</h3><p>${esc(i.s)}</p></div></div>`;
+}
+
+function showNodes(ids, stepLabel) {
+  detail.innerHTML = `<div class="step">${esc(stepLabel)}</div><div class="items">${itemsHtml(ids)}</div>`;
+}
+
+function apply() {
+  const r = routeObj();
+  const stepIds = r && state.step >= 0 ? [].concat(r.steps[state.step]) : [];
+  const reached = new Set();
+  if (r && state.step >= 0) r.steps.slice(0, state.step + 1).forEach((s) => [].concat(s).forEach((id) => reached.add(id)));
+  const inRoute = new Set();
+  if (r) r.steps.forEach((s) => [].concat(s).forEach((id) => inRoute.add(id)));
+  const doneEdges = new Set(r ? (state.step >= 0 ? r.edges.slice(0, state.step) : r.edges) : []);
+
+  svg.querySelectorAll(".node").forEach((g) => {
+    const id = g.dataset.id;
+    g.classList.toggle("lit", stepIds.includes(id));
+    g.classList.toggle("dim", !!r && !inRoute.has(id));
+    g.classList.toggle("todo", !!r && state.step >= 0 && inRoute.has(id) && !reached.has(id));
+  });
+  svg.querySelectorAll(".edge").forEach((g) => {
+    const id = g.dataset.id;
+    g.classList.toggle("on", !!r && doneEdges.has(id));
+    g.classList.toggle("dim", !!r && !(r.edges.includes(id)));
+  });
+}
+
+function stopTimer() { if (state.timer) { clearInterval(state.timer); state.timer = null; } }
+
+function describeStep() {
+  const r = routeObj();
+  const ids = [].concat(r.steps[state.step]);
+  showNodes(ids, `${r.name} · step ${state.step + 1} of ${r.steps.length}`);
+}
+
+function tick() {
+  const r = routeObj();
+  if (state.step >= r.steps.length - 1) { stopTimer(); state.finished = true; buildRoutes(); return; }
+  state.step += 1;
+  apply(); describeStep();
+}
+
+function play() {
+  if (state.timer) { stopTimer(); buildRoutes(); return; }
+  if (state.route === 0) state.route = 1;
+  const r = routeObj();
+  if (state.finished || state.step < 0 || state.step >= r.steps.length - 1) { state.step = 0; state.finished = false; }
+  hideTip();
+  apply(); describeStep();
+  state.timer = setInterval(tick, 2400);
+  buildRoutes();
+}
+
+function selectRoute(i) {
+  stopTimer();
+  state.route = i; state.step = -1; state.finished = false;
+  buildRoutes(); apply(); showIntro();
+}
+
+function selectView(key) {
+  stopTimer(); hideTip();
+  state.view = key; state.route = 0; state.step = -1; state.finished = false;
+  buildTabs(); buildRoutes(); buildLegend(); buildSvg(); apply(); showIntro();
+  try { history.replaceState(null, "", "#" + key); } catch (e) { /* hash is optional */ }
+}
+
+function showTip(g) {
+  const n = nodeMap()[g.dataset.id];
+  tip.innerHTML = `<b>${esc(n.t)}</b>${esc(n.tip)}<div class="tags">${n.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>`;
+  tip.hidden = false;
+  const w = wrap.getBoundingClientRect(), r = g.getBoundingClientRect();
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  let left = r.left - w.left + r.width / 2 - tw / 2;
+  left = Math.max(8, Math.min(left, w.width - tw - 8));
+  let top = r.top - w.top - th - 12;
+  if (top < 8) top = r.bottom - w.top + 12;
+  tip.style.left = left + "px"; tip.style.top = top + "px";
+}
+function hideTip() { tip.hidden = true; }
+
+function hoverDetail(g) {
+  if (state.timer) return;
+  showNodes([g.dataset.id], "Step detail");
+}
+
+svg.addEventListener("pointerover", (e) => {
+  const g = e.target.closest(".node");
+  if (!g || e.pointerType === "touch") return;
+  if (!state.timer) showTip(g);
+  hoverDetail(g);
+});
+svg.addEventListener("pointerout", (e) => {
+  const g = e.target.closest(".node");
+  if (!g) return;
+  hideTip();
+  if (!state.timer) { if (state.route > 0 && state.step >= 0) describeStep(); else showIntro(); }
+});
+svg.addEventListener("focusin", (e) => { const g = e.target.closest(".node"); if (g) { if (!state.timer) showTip(g); hoverDetail(g); } });
+svg.addEventListener("focusout", () => { hideTip(); });
+svg.addEventListener("click", (e) => { const g = e.target.closest(".node"); if (g && !state.timer) hoverDetail(g); });
+svg.addEventListener("keydown", (e) => {
+  const g = e.target.closest(".node");
+  if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); hoverDetail(g); }
+});
+
+$("#tabs").addEventListener("click", (e) => { const b = e.target.closest(".tab"); if (b) selectView(b.dataset.view); });
+$("#routes").addEventListener("click", (e) => {
+  if (e.target.closest("#play")) { play(); return; }
+  const c = e.target.closest(".chip"); if (c) selectRoute(Number(c.dataset.route));
+});
+
+const start = () => {
+  const h = (location.hash || "").replace("#", "");
+  selectView(VIEWS[h] ? h : "system");
+};
+window.addEventListener("hashchange", () => { const h = location.hash.replace("#", ""); if (VIEWS[h] && h !== state.view) selectView(h); });
+start();
+</script>
+</body>
+</html>

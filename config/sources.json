@@ -1,0 +1,243 @@
+[
+  {
+    "id": "icmr",
+    "name": "ICMR (incl. ICMR-NIN)",
+    "author": "Indian Council of Medical Research (ICMR-NIN)",
+    "site": "ICMR-NIN",
+    "tier": 1,
+    "country": "IN",
+    "audience": "clinician+patient",
+    "covers": [
+      "treatment guidelines",
+      "standard workflows",
+      "dietary guidelines"
+    ],
+    "url": "https://www.icmr.gov.in",
+    "extra_urls": [
+      "https://www.nin.res.in"
+    ],
+    "access": "crawl+pdf",
+    "license_check": true,
+    "license_reviewed": true,
+    "seed_urls": [
+      "https://nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf"
+    ]
+  },
+  {
+    "id": "mohfw",
+    "name": "MoHFW and national programmes",
+    "tier": 1,
+    "country": "IN",
+    "audience": "clinician+patient",
+    "covers": [
+      "TB",
+      "malaria",
+      "dengue",
+      "HIV",
+      "immunization",
+      "maternal and child health",
+      "NCDs"
+    ],
+    "url": "https://mohfw.gov.in",
+    "access": "crawl+pdf",
+    "license_check": true,
+    "license_reviewed": false,
+    "note": "Checked 2026-10-30: every MoHFW subdomain's Website Policies page examined (ntcp.mohfw.gov.in, rarediseases.mohfw.gov.in, ncd.mohfw.gov.in - identical GIGW-template text) states 'Material may be reproduced after permission. Source must be acknowledged' and 'we do not permit pages/content to be copied... without prior permission.' This blocks blanket reuse: written permission from MoHFW/NCDC/NVBDC must actually be requested before these guideline PDFs can be ingested. Do not flip this to true without that permission on record."
+  },
+  {
+    "id": "ipc_nfi",
+    "name": "IPC / National Formulary of India",
+    "tier": 1,
+    "country": "IN",
+    "audience": "clinician",
+    "covers": [
+      "drug uses",
+      "doses",
+      "interactions",
+      "generics"
+    ],
+    "url": "https://ipc.gov.in",
+    "access": "pdf",
+    "license_check": true,
+    "license_reviewed": false,
+    "note": "Checked 2026-10-30: IPC's IP Online portal copyright policy (iponline.ipc.gov.in/jspui/copyright-policy.jsp) states content is 'fully copyrighted by IPC' and sharing without IPC's consent may terminate access; ipc.gov.in's own copyright-policy.html/terms-conditions.html pages returned server errors when checked but belong to the same institution. Treat as permission-required, not open. Separately: the only file actually registered here (Annual-Report-2024-25.pdf) is IPC's annual report, not a pharmacopoeia/NFI monograph - it doesn't match this source's 'covers' (drug uses, doses, interactions, generics). Worth checking whether that's the intended document."
+  },
+  {
+    "id": "who",
+    "name": "WHO (global fact sheets + WHO India)",
+    "author": "World Health Organization",
+    "site": "WHO",
+    "tier": 2,
+    "country": "GLOBAL",
+    "audience": "patient",
+    "covers": [
+      "condition explanations",
+      "fallback when Indian sources have no guidance"
+    ],
+    "url": "https://www.who.int/news-room/fact-sheets",
+    "extra_urls": [
+      "https://www.who.int/india"
+    ],
+    "access": "crawl",
+    "license_check": true,
+    "license_reviewed": true,
+    "note": "Reviewed 2026-10-30 against https://www.who.int/about/policies/publishing/copyright: most WHO materials are CC BY-NC-SA 3.0 IGO - freely reusable with attribution ('Licence: CC BY-NC-SA 3.0 IGO'), NON-COMMERCIAL ONLY, and ShareAlike if adapted. Fact-sheet pages carry separate photographer credits on embedded photos (e.g. 'WHO/A Bhatiasevi'), same pattern as CDC - ingest text only, never reproduce the photos. If this project is ever monetized/commercial, WHO permission must be re-requested since CC BY-NC-SA does not cover commercial use.",
+    "seed_urls": [
+      "https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)",
+      "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+      "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+      "https://www.who.int/news-room/fact-sheets/detail/hepatitis-a",
+      "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b",
+      "https://www.who.int/news-room/fact-sheets/detail/hepatitis-c",
+      "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance",
+      "https://www.who.int/news-room/fact-sheets/detail/sodium-reduction",
+      "https://www.who.int/news-room/fact-sheets/detail/hypertension",
+      "https://www.who.int/news-room/fact-sheets/detail/dyslipidaemia",
+      "https://www.who.int/news-room/fact-sheets/detail/kidney-disease",
+      "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
+      "https://www.who.int/news-room/fact-sheets/detail/malaria",
+      "https://www.who.int/news-room/fact-sheets/detail/chikungunya",
+      "https://www.who.int/news-room/fact-sheets/detail/anxiety-disorders",
+      "https://www.who.int/news-room/fact-sheets/detail/snakebite-envenoming",
+      "https://www.who.int/news-room/fact-sheets/detail/animal-bites",
+      "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+      "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+      "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding",
+      "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
+      "https://www.who.int/news-room/fact-sheets/detail/cervical-cancer",
+      "https://www.who.int/news-room/fact-sheets/detail/breast-cancer",
+      "https://www.who.int/news-room/fact-sheets/detail/colorectal-cancer",
+      "https://www.who.int/news-room/fact-sheets/detail/measles",
+      "https://www.who.int/news-room/fact-sheets/detail/cholera",
+      "https://www.who.int/news-room/fact-sheets/detail/sepsis",
+      "https://www.who.int/news-room/fact-sheets/detail/pre-eclampsia",
+      "https://www.who.int/news-room/fact-sheets/detail/hiv-aids",
+      "https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health",
+      "https://www.who.int/news-room/fact-sheets/detail/scabies"
+    ]
+  },
+  {
+    "id": "medlineplus",
+    "name": "MedlinePlus (US NLM)",
+    "author": "MedlinePlus",
+    "site": "MedlinePlus",
+    "tier": 3,
+    "country": "US",
+    "audience": "patient",
+    "covers": [
+      "plain-language condition and symptom explanations"
+    ],
+    "url": "https://medlineplus.gov",
+    "extra_urls": [
+      "https://medlineplus.gov/xml.html"
+    ],
+    "access": "bulk XML download",
+    "license_check": "low_risk_read_terms",
+    "license_reviewed": true,
+    "seed_urls": [
+      "https://medlineplus.gov",
+      "https://medlineplus.gov/xml.html"
+    ],
+    "note": "background only, not Indian guidance. MedlinePlus asks that you credit MedlinePlus.gov when using this data. medlineplus.gov/robots.txt disallows /xml/, so the bulk topics zip can only be obtained by manual download, then registered via register_manual.py - fetch_sources.py cannot and should not auto-fetch it."
+  },
+  {
+    "id": "cdc",
+    "name": "CDC (US Centers for Disease Control)",
+    "author": "Centers for Disease Control and Prevention",
+    "site": "CDC",
+    "tier": 2,
+    "country": "US",
+    "audience": "patient",
+    "covers": [
+      "condition explanations",
+      "prevention and symptom management",
+      "fallback when Indian sources have no guidance"
+    ],
+    "url": "https://www.cdc.gov",
+    "access": "crawl+pdf",
+    "license_check": true,
+    "license_reviewed": true,
+    "seed_urls": [
+      "https://www.cdc.gov/common-cold/about/index.html",
+      "https://www.cdc.gov/flu/about/index.html",
+      "https://www.cdc.gov/flu/about/viruses-types.html",
+      "https://www.cdc.gov/flu/signs-symptoms/index.html",
+      "https://www.cdc.gov/flu/spread/index.html",
+      "https://www.cdc.gov/flu/treatment/index.html",
+      "https://www.cdc.gov/flu/about/coldflu.html",
+      "https://www.cdc.gov/flu/prevention/index.html",
+      "https://www.cdc.gov/flu/highrisk/diabetes.html",
+      "https://www.cdc.gov/flu/highrisk/chronic-kidney-disease.html",
+      "https://www.cdc.gov/diabetes/about/diabetic-ketoacidosis.html",
+      "https://www.cdc.gov/diabetes/diabetes-complications/diabetes-immune-system.html",
+      "https://www.cdc.gov/diabetes/signs-symptoms/index.html",
+      "https://www.cdc.gov/diabetes/treatment/index.html",
+      "https://www.cdc.gov/diabetes/about/low-blood-sugar-hypoglycemia.html",
+      "https://www.cdc.gov/high-blood-pressure/about/index.html",
+      "https://www.cdc.gov/cholesterol/about/index.html"
+    ],
+    "note": "Reviewed 2026-10-30 against https://www.cdc.gov/other/agencymaterials.html: CDC text is US government work (public domain), reusable with attribution to CDC, a non-endorsement disclaimer, no substantive alteration, and a note that it's freely available on cdc.gov - all satisfied by text-chunk RAG use. CAVEAT: that policy explicitly excludes images, which may be licensed from a stock photo service (e.g. Getty) with reproduction prohibited. The manually saved common_cold.pdf embeds one such Getty photo with restricted-use metadata. Ingest text only from CDC sources, never embedded images, and prefer fetching the live HTML page over reusing a print-to-PDF capture."
+  },
+  {
+    "id": "nlem",
+    "name": "National List of Essential Medicines",
+    "tier": 1,
+    "country": "IN",
+    "audience": "clinician+patient",
+    "language": [
+      "en"
+    ],
+    "covers": [
+      "essential medicines list"
+    ],
+    "url": "https://mohfw.gov.in",
+    "access": "pdf",
+    "license_check": true,
+    "license_reviewed": false,
+    "note": "Checked 2026-10-30: the file is hosted on cdsco.gov.in, whose own Copyright Policy page (cdsco.gov.in/opencms/opencms/en/Copyright-Policy/) states contents 'may not be reproduced partially or fully, without due permission from [CDSCO]'. Permission-required, not open; do not flip to true without that permission on record.",
+    "seed_urls": [
+      "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadConsumer/nlem2022.pdf"
+    ]
+  },
+  {
+    "id": "vikaspedia",
+    "name": "Vikaspedia (MeitY/C-DAC) - Health: Nutrition",
+    "author": "Vikaspedia (C-DAC, Ministry of Electronics and Information Technology, Government of India)",
+    "site": "Vikaspedia",
+    "tier": 1,
+    "country": "IN",
+    "audience": "patient",
+    "covers": [
+      "nutrition",
+      "diet",
+      "malnutrition",
+      "food safety"
+    ],
+    "url": "https://en.vikaspedia.in/viewcontent/health/nutrition",
+    "access": "crawl",
+    "license_check": true,
+    "license_reviewed": false,
+    "note": "Checked 2026-11-12 against https://en.vikaspedia.in/policy: Copyright Policy states material 'may be reproduced free of charge after taking proper permission by sending a mail to... vikaspedia[at]cdac[dot]in', and explicitly 'does not extend to any material identified as copyrighted by a third party.' The Generic Terms & Conditions section adds that C-DAC 'does not claim authorship of any of the data' and that content 'has been compiled from various sources' - so even C-DAC's own permission may not cover the actual rights-holder for a given article. Permission-required, not open; do not flip to true without written permission on record, and note the underlying-authorship caveat even once permission is sought. Intended content once cleared: all pages under health/nutrition except 'Dietary Guidelines of Indians' (already covered by this project's icmr DGI_2024.pdf) - roughly 28 sub-pages (Malnutrition, Nutritive value of foods, Diet/Nutrition and Cancer, Types of vitamins and minerals, Common nutrition terminologies, Food borne diseases, etc. - full list not yet captured since no scraping was done pending this license check)."
+  },
+  {
+    "id": "journal_articles",
+    "name": "Journal and articles",
+    "author": "Journal and articles",
+    "site": "Journal and articles",
+    "tier": 2,
+    "country": "IN",
+    "audience": "clinician",
+    "covers": [
+      "peer-reviewed expert consensus statements and review articles, added one article at a time",
+      "India-specific reference values and units (first article: vitamin D status cut-offs)"
+    ],
+    "url": "https://pmc.ncbi.nlm.nih.gov",
+    "access": "crawl",
+    "license_check": true,
+    "license_reviewed": true,
+    "note": "license_reviewed set to true on 2026-11-20 by the project owner. First article: Kalra S et al., 'Prevention and Treatment of Vitamin D Deficiency in India: An Expert Group Consensus', Indian J Endocrinol Metab 2025;29(1):13-, PMC11964374, page states 'Creative Commons Attribution-NonCommercial-ShareAlike 4.0 License'. NON-COMMERCIAL ONLY and ShareAlike if adapted - if this project is ever monetized/commercial, permission must be re-checked per article. Each article added here needs its own licence line in docs/license_notes.md. Audience is clinician: dosing/treatment sections are deliberately not ingested.",
+    "seed_urls": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11964374/"
+    ]
+  }
+]

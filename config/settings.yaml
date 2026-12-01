@@ -1,0 +1,60 @@
+# Non-secret tuning values, loaded by src/config.py.
+# API keys live in .env, never here.
+
+chunking:
+  chunk_size: 800
+  chunk_overlap: 100
+  strategy: layout_aware   # section/heading-aware chunking, not fixed-size splits - built in src/ingestion/chunker.py
+
+retrieval:
+  top_k: 6
+  score_threshold: 0.4     # verified against real queries - text-embedding-3-small's relevant-match range tops out ~0.6, not 0.75; re-tune further in Phase 7 (Eval)
+  tier_priority: [1, 2, 3] # from sources.json's "tier" field: India-first, WHO fallback, MedlinePlus last
+  # Relevance gates - calibrated 2026-11-20 on 115 unique judge-labelled chunks from ASHA-20 eval runs 1-3
+  # (calculator and injection tests excluded; single judge; small n, one tier-1 document - re-tune as sources are added).
+  # LLM reranker (src/retrieval/reranker.py) - the PRIMARY path. Dense top-N from all tiers -> gpt-4o scores each 0-10 ->
+  # chunks below min_score dropped -> ranked by score + tier_bonus -> top_k. Chosen from the retrieval lab (87 queries,
+  # judge-graded, evaluation/retrieval_lab/results/): nDCG@6 0.61 -> 0.90 and irrelevant chunks per query 1.8 -> 0.6 with
+  # the bonus (0.07 with min_score 4). min_score 4 only empties the list for queries the knowledge base cannot answer
+  # (3 of 87: influenza A/B, a made-up district statistic, snakebite), where ASHAA should abstain. Costs one extra gpt-4o
+  # call (~2 s) per question; if that call fails, retrieval falls back to the tier cascade below.
+  # Hybrid dense+BM25 search was tested and did NOT help (worse than dense alone), so it is not used.
+  rerank:
+    enabled: true
+    model: gpt-4o
+    candidates: 20
+    passage_chars: 650
+    min_score: 4
+    tier_bonus: {1: 2.0, 2: 0.5}   # soft authority prior: India-first without a hard tier ordering (which cost ~0.14 nDCG)
+    # tier 1 raised 1.0 -> 2.0 on 2026-11-24 (ASHA_004: a WHO chunk scored 9 and an ICMR chunk 8, so WHO ranked first on an
+    # "according to Indian guidelines" question). Re-ranking the cached gpt-4o scores of the 87 lab queries
+    # (evaluation/retrieval_lab/offline_bonus_check.py): nDCG@6 0.865 -> 0.860, P@6 0.954 -> 0.952, MRR unchanged, ICMR-first 33% -> 45%.
+    # ICMR now wins when within 1.5 points of the best chunk; 2.5+ cost more nDCG for little extra ICMR-first.
+    # Added 2026-11-24 after "Is ragi good for anaemia?": 21 chunks mention ragi but the best ranked 28th by dense score, so the
+    # reranker (top 20 only) never saw them and the model answered from memory. Words that appear in <= rare_term_max_df chunks
+    # pull the chunks containing them into the candidate list (max rare_term_candidates, best cosine first). Adds candidates
+    # only - the reranker score and min_score still decide what the model sees. 0 = off. See src/retrieval/rare_terms.py.
+    rare_term_candidates: 10
+    rare_term_max_df: 60
+    # Added 2026-11-25 for ASHA_002 ("tired, dizzy - nutritional deficiency? possible explanations?"): all 6 passages were
+    # about anaemia because the question's wording is nutritional, although the knowledge base holds fatigue, thyroid, sleep,
+    # depression, dehydration and fainting pages. For questions asking for possible causes only (regex in decompose.py), a
+    # cheap model writes up to decompose_queries extra searches; candidates are pooled, scored by the reranker against the
+    # ORIGINAL question, and every search is guaranteed a share of the final top_k. Other questions are unchanged. 0 = off.
+    decompose_queries: 2
+    decompose_candidates: 10
+  # Fallback path (reranker off or failing): tier cascade with these gates.
+  tier_score_floor:        # minimum similarity for a tier's chunks to count, on top of score_threshold
+    1: 0.45                # ICMR chunks scoring 0.40-0.45 were relevant 25% of the time (7/28); 0.45-0.60 about 55-70%; >0.60 100%
+  authority_margin: null   # OFF. A relative margin (drop chunks > X below the best overall) was measured and rejected:
+                           # tier-1 AUC 0.53 (chance) vs 0.72 for the raw score; at X=0.10 it dropped 25 relevant to remove 19 irrelevant.
+
+embedding:
+  provider: openai          # placeholder - swap to "ollama" + model: bge-m3 for free/local/multilingual embeddings
+  model: text-embedding-3-small
+
+llm:
+  provider: openai
+  chat_model: gpt-6-luna    # cheap/fast default - router and other non-clinical calls
+  clinical_model: gpt-4o    # explicit model for the knowledge, report-reading, and drug-info agents
+  guard_model: gpt-4o       # emergency input guard - recall-biased safety gate, not a place to economize; revisit in Phase 7 eval

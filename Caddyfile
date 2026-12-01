@@ -1,0 +1,18 @@
+# Caddy gets and renews a free Let's Encrypt certificate for SITE_ADDRESS automatically.
+# Requirements: the DNS name already points at this server, and ports 80 + 443 are open.
+
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	# The gateway caps uploads at ~5 MB; stop anything larger before it reaches Python.
+	request_body {
+		max_size 6MB
+	}
+
+	reverse_proxy web:8080
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+}

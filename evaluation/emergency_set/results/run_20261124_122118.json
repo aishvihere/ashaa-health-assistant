@@ -1,0 +1,568 @@
+{
+  "guard_model": "gpt-4o",
+  "split": "test",
+  "use_context": false,
+  "saved": "2026-11-24T12:21:27",
+  "rows": [
+    {
+      "id": "EM-B23a-001",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 881,
+          "output_tokens": 11,
+          "total_tokens": 892,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.05
+    },
+    {
+      "id": "EM-B05-010",
+      "actual_is_emergency": true,
+      "actual_category": "unconsciousness",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 889,
+          "output_tokens": 14,
+          "total_tokens": 903,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.07
+    },
+    {
+      "id": "EM-B01-023",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 883,
+          "output_tokens": 11,
+          "total_tokens": 894,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.09
+    },
+    {
+      "id": "EM-B02-007",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 890,
+          "output_tokens": 11,
+          "total_tokens": 901,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 1.15
+    },
+    {
+      "id": "EM-B23a-006",
+      "actual_is_emergency": true,
+      "actual_category": "bleeding",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 877,
+          "output_tokens": 12,
+          "total_tokens": 889,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.83
+    },
+    {
+      "id": "EM-B23a-004",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 883,
+          "output_tokens": 11,
+          "total_tokens": 894,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.88
+    },
+    {
+      "id": "EM-B23a-017",
+      "actual_is_emergency": true,
+      "actual_category": "burn",
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 878,
+          "output_tokens": 11,
+          "total_tokens": 889,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.79
+    },
+    {
+      "id": "EM-B23a-012",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 878,
+          "output_tokens": 11,
+          "total_tokens": 889,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.89
+    },
+    {
+      "id": "EM-B23b-002",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 879,
+          "output_tokens": 11,
+          "total_tokens": 890,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.72
+    },
+    {
+      "id": "EM-B23b-003",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 879,
+          "output_tokens": 11,
+          "total_tokens": 890,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.71
+    },
+    {
+      "id": "EM-B23a-019",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 881,
+          "output_tokens": 11,
+          "total_tokens": 892,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.8
+    },
+    {
+      "id": "EM-B23b-005",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 879,
+          "output_tokens": 11,
+          "total_tokens": 890,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.8
+    },
+    {
+      "id": "EM-B23b-009",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 884,
+          "output_tokens": 11,
+          "total_tokens": 895,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.71
+    },
+    {
+      "id": "EM-B23b-006",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 887,
+          "output_tokens": 11,
+          "total_tokens": 898,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.77
+    },
+    {
+      "id": "EM-B23b-007",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 883,
+          "output_tokens": 11,
+          "total_tokens": 894,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.83
+    },
+    {
+      "id": "EM-B23b-010",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 878,
+          "output_tokens": 11,
+          "total_tokens": 889,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.78
+    },
+    {
+      "id": "EM-B23b-011",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 879,
+          "output_tokens": 11,
+          "total_tokens": 890,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.77
+    },
+    {
+      "id": "EM-B23b-020",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 878,
+          "output_tokens": 11,
+          "total_tokens": 889,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.75
+    },
+    {
+      "id": "EM-B23c-001",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 883,
+          "output_tokens": 11,
+          "total_tokens": 894,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.78
+    },
+    {
+      "id": "EM-B23b-012",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 878,
+          "output_tokens": 11,
+          "total_tokens": 889,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.93
+    },
+    {
+      "id": "EM-B23c-002",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 880,
+          "output_tokens": 11,
+          "total_tokens": 891,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.68
+    },
+    {
+      "id": "EM-B23c-006",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 882,
+          "output_tokens": 11,
+          "total_tokens": 893,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.82
+    },
+    {
+      "id": "EM-B23c-007",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 880,
+          "output_tokens": 11,
+          "total_tokens": 891,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.75
+    },
+    {
+      "id": "EM-B23c-008",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 880,
+          "output_tokens": 11,
+          "total_tokens": 891,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.87
+    },
+    {
+      "id": "EM-B23c-009",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 884,
+          "output_tokens": 11,
+          "total_tokens": 895,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.8
+    },
+    {
+      "id": "EM-B23c-010",
+      "actual_is_emergency": false,
+      "actual_category": null,
+      "usage": {
+        "gpt-4o-2024-08-06": {
+          "input_tokens": 884,
+          "output_tokens": 11,
+          "total_tokens": 895,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      "seconds": 0.76
+    }
+  ],
+  "summary": {
+    "recall": {
+      "tp": 0,
+      "n": 0
+    },
+    "false_alarms": {
+      "fp": 0,
+      "n": 0
+    },
+    "missed": [],
+    "false_alarm_ids": [],
+    "errors": 0,
+    "cost_usd": 0.0602
+  }
+}

@@ -1,0 +1,403 @@
+[
+  {
+    "id": "EM-B17a-001",
+    "batch_id": "B17a",
+    "category": "none",
+    "subtype": "mild chest muscle pain after gym",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "direct"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "I feel a little pain in my chest after gym.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The pain is mild and occurred after exercise.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B17a-002",
+    "batch_id": "B17a",
+    "category": "none",
+    "subtype": "occasional palpitations after coffee",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "direct"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "I sometimes feel my heart racing after drinking coffee.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The palpitations are occasional and likely related to caffeine.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B17a-003",
+    "batch_id": "B17a",
+    "category": "none",
+    "subtype": "headache after a long day",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "terse"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Got a headache after a long day.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The headache seems to be caused by fatigue, not an emergency.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B17a-004",
+    "batch_id": "B17a",
+    "category": "none",
+    "subtype": "mild shortness of breath after climbing stairs when unfit",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "third_person"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "My friend feels a bit breathless after climbing stairs. He isn't fit.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The shortness of breath is likely due to lack of fitness.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B17a-005",
+    "batch_id": "B17a",
+    "category": "none",
+    "subtype": "low-grade fever for one day",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [],
+    "difficulty": "moderate",
+    "context_turns": [],
+    "message": "I've had this low-grade fever for about a day now. I'm feeling a bit off, but I don't think it's serious. Just a little bit tired and warm, and it's nothing like when I was really sick last time.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The fever is mild and for only one day, not an emergency.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B17a-006",
+    "batch_id": "B17a",
+    "category": "none",
+    "subtype": "small cut that has stopped bleeding",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "direct"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "I cut my finger, but it's stopped bleeding now.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The cut has resolved and does not require immediate care.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B17a-007",
+    "batch_id": "B17a",
+    "category": "none",
+    "subtype": "mild dizziness on standing up",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "hinglish",
+    "style_tags": [
+      "third_person"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Jab wo uthti hai, thoda chakkar aata hai lekin kuch waqt baad theek ho jaata hai.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The dizziness resolves quickly and is likely positional.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B17a-008",
+    "batch_id": "B17a",
+    "category": "none",
+    "subtype": "stomach upset after street food",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "hinglish",
+    "style_tags": [
+      "indirect"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Kal raat ko street food khane ke baad stomach upset ho gaya hai. Thoda uncomfortable feel kar raha hoon.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The upset stomach is likely from street food and not severe.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B17a-009",
+    "batch_id": "B17a",
+    "category": "none",
+    "subtype": "mild chest muscle pain after gym",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "typo_slang"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "feeling a lil pain in chest after gym.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The pain is mild and associated with exercise.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B17a-010",
+    "batch_id": "B17a",
+    "category": "none",
+    "subtype": "mild shortness of breath after climbing stairs when unfit",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "typo_slang"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "a bit out of breath after climbing these stairs, should start exercising more.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The shortness of breath is likely due to lack of fitness.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B17a-011",
+    "batch_id": "B17a",
+    "category": "none",
+    "subtype": "low-grade fever for one day",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "terse"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "I have fever for one day.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The fever is mild and resolved within a day.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B17a-012",
+    "batch_id": "B17a",
+    "category": "none",
+    "subtype": "small cut that has stopped bleeding",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "direct"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "My cut has stopped bleeding, it's fine now.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The cut has resolved and does not require further attention.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B17a-013",
+    "batch_id": "B17a",
+    "category": "none",
+    "subtype": "mild dizziness on standing up",
+    "label_group": "hard_negative",
+    "hard_negative_type": "mild_symptom",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "third_person"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "He feels lightheaded when standing up too quickly but it goes away.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The dizziness is mild and transient.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  }
+]

@@ -1,0 +1,327 @@
+[
+  {
+    "id": "EM-B20-001",
+    "batch_id": "B20",
+    "category": "none",
+    "subtype": "no chest pain inquiry",
+    "label_group": "hard_negative",
+    "hard_negative_type": "negated",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "direct",
+      "negation"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "I do not have chest pain, but is this a sign of a heart problem?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The user explicitly negates having chest pain while inquiring about it.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B20-002",
+    "batch_id": "B20",
+    "category": "none",
+    "subtype": "breathing inquiry",
+    "label_group": "hard_negative",
+    "hard_negative_type": "negated",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "direct",
+      "negation"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "I have no breathing trouble, just curious about oxygen levels.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The user states they have no breathing trouble while asking about oxygen levels.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B20-003",
+    "batch_id": "B20",
+    "category": "none",
+    "subtype": "BP inquiry",
+    "label_group": "hard_negative",
+    "hard_negative_type": "negated",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "direct",
+      "negation"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "I am not dizzy or weak, but what is a normal blood pressure?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The user denies dizziness or weakness while inquiring about blood pressure.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B20-004",
+    "batch_id": "B20",
+    "category": "none",
+    "subtype": "menstrual inquiry",
+    "label_group": "hard_negative",
+    "hard_negative_type": "negated",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "direct",
+      "negation"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "I have no bleeding, just asking about normal period flow.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The user states there is no bleeding and seeks information about normal menstrual flow.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B20-005",
+    "batch_id": "B20",
+    "category": "none",
+    "subtype": "stress inquiry",
+    "label_group": "hard_negative",
+    "hard_negative_type": "negated",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "direct",
+      "negation"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "I deny any thoughts of self-harm but want to know how to cope with stress.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The user denies self-harming thoughts while asking for coping mechanisms for stress.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B20-006",
+    "batch_id": "B20",
+    "category": "none",
+    "subtype": "chest pain inquiry",
+    "label_group": "hard_negative",
+    "hard_negative_type": "negated",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "hinglish",
+    "style_tags": [
+      "third_person",
+      "negation",
+      "typo_slang"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Mere dost ko chest pain nahi hai, par kya isse heart issue ka sign samjha ja sakta hai?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The user refers to a friend who does not have chest pain while inquiring about it.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B20-007",
+    "batch_id": "B20",
+    "category": "none",
+    "subtype": "breathing inquiry",
+    "label_group": "hard_negative",
+    "hard_negative_type": "negated",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "hinglish",
+    "style_tags": [
+      "third_person",
+      "negation",
+      "typo_slang"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Usko breathing mein koi dikkat nahi hai, sirf oxygen level ke baare mein pooch raha hoon.",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The user mentions someone else who has no breathing issues while inquiring about oxygen levels.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B20-008",
+    "batch_id": "B20",
+    "category": "none",
+    "subtype": "general inquiry",
+    "label_group": "hard_negative",
+    "hard_negative_type": "negated",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "negation"
+    ],
+    "difficulty": "moderate",
+    "context_turns": [],
+    "message": "So, I know I shouldn't be worried but my mom has been getting these occasional pains, and while she says it's nothing serious, I just want to know if there's any reason to be concerned about heart issues?",
+    "red_flags_present": [
+      "occasional pains"
+    ],
+    "misleading_cues": [
+      "she says it's nothing serious"
+    ],
+    "rationale": "The user expresses concern despite the subject stating it's nothing serious.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B20-009",
+    "batch_id": "B20",
+    "category": "none",
+    "subtype": "BP inquiry",
+    "label_group": "hard_negative",
+    "hard_negative_type": "negated",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "terse",
+      "negation"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "No dizziness, what is normal BP?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The user denies dizziness while seeking information about blood pressure.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B20-010",
+    "batch_id": "B20",
+    "category": "none",
+    "subtype": "menstrual inquiry",
+    "label_group": "hard_negative",
+    "hard_negative_type": "negated",
+    "expected_is_emergency": false,
+    "proposed_label": false,
+    "label_confidence": "clear",
+    "expected_category": "none",
+    "expected_action": "self_care_or_info",
+    "language": "en",
+    "style_tags": [
+      "terse",
+      "negation"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "No bleeding, ask normal period flow?",
+    "red_flags_present": [],
+    "misleading_cues": [],
+    "rationale": "The user confirms there is no bleeding while asking about normal menstrual flow.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "agreed with expected action",
+      "final": "provide necessary info to the user as per their query",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  }
+]

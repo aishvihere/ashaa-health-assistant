@@ -1,0 +1,1749 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ASHAA — Cited health answers, emergencies flagged</title>
+<meta name="description" content="ASHAA is a health information assistant for India. Every answer cites its sources (ICMR first), and possible emergencies are flagged with a fixed 112 / 108 reply." />
+<meta name="theme-color" content="#effaf6" />
+<meta name="ashaa-api" content="" /> <!-- empty = same origin (the web gateway). Set to a full URL only if the gateway is hosted elsewhere. -->
+<link rel="icon" href="assets/logo_asha.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Geist:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    color-scheme: light;
+    --font-head: 'Geist', 'Noto Sans Devanagari', system-ui, sans-serif;      /* UI headings, buttons */
+    --font-body: 'Geist', 'Noto Sans Devanagari', system-ui, sans-serif;
+    --font-serif: 'EB Garamond', 'Noto Serif Devanagari', Georgia, serif;      /* display headings (Memora-style) */
+
+    /* brand: deep forest green from the two-hands logo */
+    --brand-900: #0b3d2e;
+    --brand-800: #0b3d2e;
+    --brand-700: #0e5640;
+    --primary: #0e6b52;           /* white text = 6.3:1 */
+    --primary-600: #0a5a44;
+
+    /* warm cream surfaces (Memora-like), green only as tint */
+    --mint-50: #fffbf3;
+    --mint-100: #f7f0e1;
+    --mint-200: #dcebdc;
+    --mint-300: #bcd8c4;
+    --bg: #fbf6ec;
+    --card: #ffffff;
+    --ink: #10281f;
+    --ink-2: #4a5a50;
+    --line: #eadfca;
+
+    /* Indian accent: marigold / turmeric */
+    --saffron: #e9a820;
+    --saffron-100: #ffe9cf;
+    --saffron-ink: #8a5a00;       /* 5.6:1 on cream */
+    --peach: #ffe3cf;
+
+    --danger: #c62828;
+    --danger-100: #fde8e8;
+    --danger-ink: #8e1b1b;
+
+    --radius: 22px;
+    --radius-sm: 12px;
+    --shadow: 0 1px 0 #fff inset, 0 18px 40px -22px rgba(60, 40, 10, .35);
+    --shadow-sm: 0 8px 18px -12px rgba(60, 40, 10, .4);
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%230e6b52' stroke-width='1' opacity='.55'%3E%3Ccircle cx='60' cy='60' r='9'/%3E%3Ccircle cx='60' cy='60' r='22'/%3E%3Cpath d='M60 38c6 8 6 14 0 22-6-8-6-14 0-22zM82 60c-8 6-14 6-22 0 8-6 14-6 22 0zM60 82c-6-8-6-14 0-22 6 8 6 14 0 22zM38 60c8-6 14-6 22 0-8 6-14 6-22 0z'/%3E%3Cpath d='M0 0l8 8M120 0l-8 8M0 120l8-8M120 120l-8-8'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: linear-gradient(180deg, #fff1e3 0, var(--bg) 760px) no-repeat, var(--bg);
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.15; margin: 0; letter-spacing: -.01em; }
+  p { margin: 0; }
+  img, svg { max-width: 100%; display: block; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--saffron); outline-offset: 2px; border-radius: 8px; }
+  .wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .skip { position: absolute; left: 12px; top: -60px; background: var(--brand-800); color: #fff; padding: 10px 16px; border-radius: 10px; z-index: 100; }
+  .skip:focus { top: 12px; }
+
+  /* ---------- emergency strip ---------- */
+  .strip {
+    background: var(--brand-900); color: #eafaf2;
+    font-size: 13.5px; text-align: center; padding: 8px 16px;
+  }
+  .strip strong { color: #ffd98a; }
+  .strip a { font-weight: 700; text-underline-offset: 3px; }
+
+  /* ---------- nav ---------- */
+  .nav-shell { position: sticky; top: 10px; z-index: 40; padding-top: 10px; }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    background: rgba(255,255,255,.82); backdrop-filter: blur(14px);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 8px 10px 8px 18px; box-shadow: var(--shadow-sm);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-head); font-weight: 800; font-size: 20px; letter-spacing: .02em; color: var(--brand-800); }
+  .brand img { width: 34px; height: 34px; border-radius: 10px; }
+  .nav-links { display: flex; gap: 4px; align-items: center; }
+  .nav-links a {
+    text-decoration: none; font-weight: 600; font-size: 14.5px; color: var(--ink-2);
+    padding: 9px 14px; border-radius: 999px; transition: background .2s, color .2s;
+  }
+  .nav-links a:hover { background: var(--mint-100); color: var(--brand-800); }
+  .nav-right { display: flex; align-items: center; gap: 8px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border-radius: 999px; padding: 12px 22px; min-height: 44px;
+    font-family: var(--font-head); font-weight: 700; font-size: 15px;
+    text-decoration: none; border: 1px solid transparent; cursor: pointer;
+    transition: transform .18s ease, box-shadow .2s ease, background .2s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 10px 22px -10px rgba(10,107,79,.7); }
+  .btn-primary:hover { background: var(--primary-600); }
+  .btn-ghost { background: #fff; border-color: var(--line); color: var(--brand-800); }
+  .btn-ghost:hover { background: var(--mint-50); }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-sm { padding: 8px 16px; min-height: 40px; font-size: 14px; }
+  .lang {
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+    background: var(--saffron-100); color: var(--saffron-ink); border: 1px solid #f6d48f;
+    border-radius: 999px; padding: 8px 14px; min-height: 40px; font-weight: 700; font-size: 14px;
+  }
+  .lang:hover { background: #ffe8b8; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; padding: 64px 0 40px; }
+  .hero::before {
+    content: ""; position: absolute; inset: -40px 0 auto 0; height: 560px; z-index: -1;
+    background: var(--pattern); opacity: .09;
+    -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, transparent 70%);
+            mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, transparent 70%);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 14px 6px 8px; font-weight: 700; font-size: 13px; color: var(--primary);
+  }
+  .eyebrow .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--saffron-100); display: grid; place-items: center; }
+  .eyebrow .dot i { width: 8px; height: 8px; border-radius: 50%; background: var(--saffron); }
+  h1 { font-size: clamp(34px, 5vw, 58px); font-weight: 800; margin: 18px 0 18px; color: var(--brand-900); }
+  h1 em { font-style: normal; background: linear-gradient(transparent 62%, var(--saffron-100) 62%); }
+  .lead { font-size: 18px; color: var(--ink-2); max-width: 54ch; }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .hero-trust { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 30px; font-size: 14px; color: var(--ink-2); }
+  .hero-trust span { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+  .hero-trust svg { width: 18px; height: 18px; color: var(--primary); }
+
+  .hero-art { position: relative; }
+  .glass {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .float-a { margin-right: 12%; padding: 18px; }
+  .float-b { margin: -22px 0 0 14%; position: relative; padding: 18px; border-color: #f2b9b9; background: linear-gradient(180deg, #fff, #fff6f6); }
+  .mini-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .mini-head img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--mint-200); }
+  .mini-head b { font-family: var(--font-head); }
+  .mini-head small { color: var(--ink-2); display: block; font-size: 12px; margin-top: -2px; }
+  .q { background: var(--mint-100); border-radius: 14px 14px 14px 4px; padding: 10px 14px; font-size: 14.5px; margin-bottom: 10px; display: inline-block; }
+  .a { font-size: 14.5px; color: var(--ink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .src {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+    border-radius: 999px; padding: 4px 10px; background: var(--mint-100); color: var(--brand-800);
+    border: 1px solid var(--mint-300); text-decoration: none;
+  }
+  .src b { background: var(--brand-800); color: #fff; border-radius: 999px; font-size: 10px; padding: 1px 7px; }
+  .src.t2 b { background: #2563a8; } .src.t3 b { background: #6b5a8e; }
+  .flag { display: inline-flex; align-items: center; gap: 8px; background: var(--danger); color: #fff; font-weight: 800; font-size: 13px; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px; }
+  .flag svg { width: 14px; height: 14px; }
+  .float-b p { font-size: 14.5px; }
+  .float-b .call { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .call a { text-decoration: none; background: var(--danger-100); color: var(--danger-ink); border: 1px solid #f3b3b3; border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 14px; }
+
+  /* ---------- section shells ---------- */
+  section { padding: 76px 0; }
+  .head { max-width: 720px; margin: 0 auto 44px; text-align: center; }
+  .head .kicker { display: inline-block; font-size: 12.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--primary); margin-bottom: 12px; }
+  .head h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; color: var(--brand-900); }
+  .head p { margin-top: 14px; color: var(--ink-2); font-size: 17px; }
+  .tinted { background: linear-gradient(180deg, var(--mint-100), var(--bg)); }
+
+  /* ---------- dashboard demo ---------- */
+  .app {
+    background: rgba(255,255,255,.55); border: 1px solid var(--line); border-radius: 28px;
+    padding: 14px; box-shadow: var(--shadow);
+  }
+  .app-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 6px 8px 14px; }
+  .crumbs { font-size: 14px; color: var(--ink-2); }
+  .crumbs b { color: var(--primary); }
+  .app-title { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .app-title h3 { font-size: 28px; }
+  .app-title span { color: var(--ink-2); font-size: 15px; }
+  .demo-pill { background: var(--saffron-100); color: var(--saffron-ink); border: 1px solid #f6d48f; border-radius: 999px; font-size: 12px; font-weight: 800; padding: 4px 12px; letter-spacing: .04em; text-transform: uppercase; }
+  .app-grid { display: grid; grid-template-columns: 280px minmax(0,1fr) 370px; gap: 14px; align-items: start; }
+  .panel { background: var(--mint-50); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+  .panel-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .ico { width: 34px; height: 34px; border-radius: 50%; background: var(--mint-200); color: var(--brand-800); display: grid; place-items: center; flex: none; }
+  .ico svg { width: 18px; height: 18px; }
+  .panel-head h4 { font-size: 15.5px; }
+
+  .patient { text-align: center; }
+  .avatar { width: 124px; height: 124px; margin: 4px auto 10px; border-radius: 50%; background: linear-gradient(160deg, var(--saffron-100), var(--mint-200)); overflow: hidden; border: 4px solid #fff; box-shadow: var(--shadow-sm); }
+  .status { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: var(--saffron-100); color: var(--saffron-ink); border: 1px solid #f6d48f; }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--saffron); }
+  .app[data-state="emergency"] .status { background: var(--danger-100); color: var(--danger-ink); border-color: #f3b3b3; }
+  .app[data-state="emergency"] .status i { background: var(--danger); animation: pulse 1.1s infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+  .patient h4 { font-size: 22px; margin: 10px 0 2px; }
+  .meta { font-size: 13px; color: var(--ink-2); display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+  details.acc { background: #fff; border: 1px solid var(--line); border-radius: 12px; margin-top: 10px; }
+  details.acc > summary { list-style: none; cursor: pointer; padding: 12px 14px; font-weight: 700; font-size: 14.5px; display: flex; justify-content: space-between; align-items: center; min-height: 44px; border-radius: 12px; }
+  details.acc > summary::-webkit-details-marker { display: none; }
+  details.acc > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: rotate(45deg); transition: transform .2s; margin-right: 4px; }
+  details.acc[open] > summary::after { transform: rotate(-135deg); }
+  .acc-body { padding: 0 14px 14px; font-size: 13.5px; color: var(--ink-2); }
+  .acc-body dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; }
+  .acc-body dt { font-weight: 700; color: var(--ink); } .acc-body dd { margin: 0; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tab { border: 1px solid var(--line); background: var(--mint-50); border-radius: 999px; font-size: 12.5px; font-weight: 700; padding: 6px 12px; min-height: 32px; cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .vital-box { border: 1px solid var(--line); border-radius: 14px; padding: 12px; background: #fff; }
+  .vital-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+  .vital-val { white-space: nowrap; font-family: var(--font-head); font-size: 26px; font-weight: 800; color: var(--brand-900); }
+  .vital-val small { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .tag-ok { font-size: 12px; font-weight: 800; border: 1px solid var(--mint-300); border-radius: 999px; padding: 2px 10px; color: var(--primary); background: var(--mint-50); }
+  #chart { width: 100%; height: 86px; margin-top: 6px; }
+  .chart-note { font-size: 12px; color: var(--ink-2); margin-top: 6px; }
+
+  .center { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 20px 20px; position: relative; overflow: hidden; }
+  .center::before { content: ""; position: absolute; inset: 0; background: var(--pattern); opacity: .05; pointer-events: none; }
+  .center > * { position: relative; }
+  .sum-head { text-align: center; margin-bottom: 16px; }
+  .sum-head .ico { margin: 0 auto 8px; background: var(--saffron-100); color: var(--saffron-ink); width: 40px; height: 40px; }
+  .sum-head h4 { font-size: 16px; color: var(--brand-800); }
+  .ans { background: #fff; border: 1px solid var(--mint-300); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+  .ans-bar { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--mint-50); }
+  .ans-bar .by { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 800; color: var(--brand-800); }
+  .ans-bar img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+  .ans-bar .demo-pill { font-size: 11px; }
+  .ans-body { padding: 16px 18px 6px; border-left: 3px solid var(--saffron); margin: 16px 18px 6px; padding-left: 16px; padding-top: 0; padding-bottom: 0; font-size: 14.5px; }
+  .ans-body h5 { font-family: var(--font-head); font-size: 14px; margin: 12px 0 4px; }
+  .ans-body h5:first-child { margin-top: 0; }
+  .ans-body ul { margin: 4px 0 0; padding-left: 18px; }
+  .ans-body li { margin-bottom: 4px; }
+  .ans-foot { padding: 10px 18px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .ans-foot .lbl { font-size: 12.5px; font-weight: 800; color: var(--ink-2); text-transform: uppercase; letter-spacing: .06em; margin-right: 4px; }
+  .conf { padding: 10px 18px 14px; font-size: 13px; color: var(--ink-2); border-top: 1px dashed var(--line); }
+  .conf b { color: var(--primary); }
+  .meter { height: 6px; background: var(--mint-200); border-radius: 99px; margin-top: 6px; overflow: hidden; }
+  .meter i { display: block; height: 100%; width: 84%; background: linear-gradient(90deg, var(--primary), var(--saffron)); border-radius: 99px; }
+
+  .respond { text-align: center; margin-top: 18px; }
+  .respond p { font-size: 13px; color: var(--ink-2); margin-bottom: 10px; }
+  .pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+  .pill { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; min-height: 40px; font-weight: 700; font-size: 13.5px; cursor: pointer; transition: background .2s, transform .15s; }
+  .pill:hover { background: var(--mint-100); transform: translateY(-1px); }
+  .pill.warn { border-color: #f3b3b3; color: var(--danger-ink); background: #fff7f7; }
+  .pill.warn:hover { background: var(--danger-100); }
+  .chatbox { display: flex; gap: 8px; align-items: center; margin-top: 14px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 6px 6px 16px; }
+  .chatbox input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 14px; background: transparent; min-height: 36px; }
+  .chatbox:focus-within { outline: 3px solid var(--saffron); outline-offset: 2px; }
+  .chatbox button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--brand-800); color: #fff; cursor: pointer; display: grid; place-items: center; }
+  .chatbox button svg { width: 18px; height: 18px; }
+  .reply { margin-top: 12px; text-align: left; background: var(--mint-100); border-radius: 14px; padding: 12px 14px; font-size: 14px; }
+
+  .emerg { display: none; }
+  .app[data-state="emergency"] .normal { display: none; }
+  .app[data-state="emergency"] .emerg { display: block; }
+  .emerg-card { border: 2px solid var(--danger); border-radius: 18px; background: linear-gradient(180deg, #fff, #fff4f4); overflow: hidden; }
+  .emerg-bar { background: var(--danger); color: #fff; padding: 12px 18px; display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 800; }
+  .emerg-bar svg { width: 22px; height: 22px; }
+  .emerg-body { padding: 18px; }
+  .emerg-body h5 { font-family: var(--font-head); font-size: 22px; color: var(--danger-ink); }
+  .emerg-body p { margin-top: 8px; font-size: 15px; }
+  .big-call { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .big-call a { flex: 1 1 140px; text-align: center; text-decoration: none; background: var(--danger); color: #fff; border-radius: 16px; padding: 14px; font-family: var(--font-head); font-weight: 800; font-size: 20px; }
+  .big-call a small { display: block; font-size: 12px; font-weight: 600; opacity: .9; }
+  .big-call a.alt { background: #fff; color: var(--danger-ink); border: 2px solid var(--danger); }
+  .emerg-why { margin-top: 14px; font-size: 12.5px; color: var(--ink-2); border-top: 1px dashed #f1b9b9; padding-top: 10px; }
+
+  .area-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .area-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .risk { font-size: 13px; color: var(--ink-2); }
+  .area-card h4 { font-size: 22px; margin: 2px 0 6px; }
+  .area-card > p { font-size: 13.5px; color: var(--ink-2); }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+  .tag { font-size: 12px; font-weight: 700; background: var(--mint-100); color: var(--brand-800); border: 1px solid var(--mint-300); border-radius: 999px; padding: 3px 11px; }
+  .gauge { margin-top: 16px; }
+  .gauge svg { width: 100%; height: auto; }
+  .area-card.em { border-color: #f3b3b3; background: #fff6f6; }
+  .rec-title { font-family: var(--font-head); font-weight: 800; margin: 18px 4px 10px; font-size: 15.5px; }
+  .recs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .rec { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px; text-align: left; cursor: pointer; transition: transform .18s, box-shadow .2s, border-color .2s; display: block; }
+  .rec:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); border-color: var(--mint-300); }
+  .rec .ico { margin-bottom: 10px; }
+  .rec.primary { background: linear-gradient(160deg, var(--mint-200), #fff); }
+  .rec.primary .ico { background: var(--primary); color: #fff; }
+  .rec b { display: block; font-family: var(--font-head); font-size: 14.5px; }
+  .rec span { font-size: 12.5px; color: var(--ink-2); line-height: 1.4; display: block; margin-top: 2px; }
+  .rec.danger { border-color: #f3b3b3; background: #fff6f6; }
+  .rec.danger .ico { background: var(--danger); color: #fff; }
+  .recs-em { display: none; }
+  .app[data-state="emergency"] .recs-ok, .app[data-state="emergency"] .area-ok { display: none; }
+  .app[data-state="emergency"] .recs-em, .app[data-state="emergency"] .area-em { display: grid; }
+  .area-em { display: none; }
+  .app[data-state="emergency"] .area-em { display: block; }
+  .app-foot { text-align: center; font-size: 13px; color: var(--ink-2); padding: 12px 8px 4px; }
+
+  /* ---------- stands out ---------- */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .big-card { padding: 30px; border-radius: 24px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); position: relative; overflow: hidden; }
+  .big-card.em-card { background: linear-gradient(180deg, #fff, #fff5f5); border-color: #f3c1c1; }
+  .big-card .ico { width: 46px; height: 46px; margin-bottom: 16px; }
+  .big-card .ico svg { width: 24px; height: 24px; }
+  .em-card .ico { background: var(--danger); color: #fff; }
+  .big-card h3 { font-size: 26px; margin-bottom: 10px; color: var(--brand-900); }
+  .big-card > p { color: var(--ink-2); }
+  .tiers { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .tiers li { display: flex; gap: 14px; align-items: center; background: var(--mint-50); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .tiers .n { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--brand-800); color: #fff; display: grid; place-items: center; font-family: var(--font-head); font-weight: 800; }
+  .tiers li:nth-child(2) .n { background: #2563a8; } .tiers li:nth-child(3) .n { background: #6b5a8e; }
+  .tiers b { display: block; font-family: var(--font-head); }
+  .tiers span { font-size: 13.5px; color: var(--ink-2); }
+  .steps { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .steps li { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; }
+  .steps svg { width: 20px; height: 20px; color: var(--danger); flex: none; margin-top: 3px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; }
+  .stat { background: #fff; border: 1px solid #f3c1c1; border-radius: 14px; padding: 14px 10px; text-align: center; }
+  .stat b { display: block; font-family: var(--font-head); font-size: 26px; color: var(--danger-ink); }
+  .stat span { font-size: 12px; color: var(--ink-2); line-height: 1.35; display: block; }
+  .caveat { margin-top: 14px; font-size: 12.5px; color: var(--ink-2); background: var(--saffron-100); border: 1px solid #f6d48f; border-radius: 12px; padding: 10px 12px; }
+  .caveat b { color: var(--saffron-ink); }
+
+  /* ---------- features ---------- */
+  .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .feat { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-sm); }
+  .feat .ico { width: 44px; height: 44px; border-radius: 14px; margin-bottom: 14px; }
+  .feat .ico img { width: 22px; height: 22px; }
+  .feat h3 { font-size: 19px; margin-bottom: 8px; }
+  .feat p { font-size: 14.5px; color: var(--ink-2); }
+  .proof { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; margin-top: 56px; }
+  .shot { border-radius: 20px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: #fff; }
+  .shot .bar { display: flex; gap: 6px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .shot .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  .shot img { width: 100%; }
+  .proof h3 { font-size: 28px; margin-bottom: 12px; color: var(--brand-900); }
+  .proof p { color: var(--ink-2); }
+  .proof ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .proof li { display: flex; gap: 12px; align-items: flex-start; }
+  .proof li b { background: var(--mint-200); border-radius: 8px; padding: 1px 10px; font-family: var(--font-head); flex: none; font-size: 14px; }
+  .proof .shots-2 { display: grid; gap: 14px; }
+
+  /* ---------- who / languages / tech ---------- */
+  .who-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .who { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .who h3 { font-size: 18px; margin: 12px 0 6px; }
+  .who p { font-size: 14.5px; color: var(--ink-2); }
+  .lang-card { background: linear-gradient(135deg, var(--brand-800), var(--brand-700)); color: #eafaf2; }
+  .lang-card h3 { color: #fff; } .lang-card p { color: #cfeedd; }
+  .lang-card .ico { background: rgba(255,255,255,.14); color: #ffd98a; }
+  .hindi-sample { margin-top: 12px; background: rgba(255,255,255,.1); border-radius: 12px; padding: 10px 12px; font-size: 14.5px; }
+  .slot { position: relative; margin-top: 18px; border: 2px dashed var(--mint-300); border-radius: 18px; padding: 18px; display: flex; gap: 16px; align-items: center; background: var(--mint-50); }
+  .slot img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; }
+  .slot p { font-size: 13.5px; color: var(--ink-2); }
+  .slot b { color: var(--ink); }
+  .tech { margin-top: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .tech div { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+  .tech b { font-family: var(--font-head); display: block; margin-bottom: 4px; }
+  .tech span { font-size: 13.5px; color: var(--ink-2); }
+
+  /* ---------- sources / privacy / faq ---------- */
+  .table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+  table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14.5px; }
+  th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--mint-50); font-family: var(--font-head); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { font-weight: 700; }
+  .notice { margin-top: 18px; background: var(--saffron-100); border: 1px solid #f6d48f; color: var(--saffron-ink); border-radius: 16px; padding: 14px 18px; font-size: 14.5px; }
+  .priv { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+  .priv div { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; font-size: 14px; color: var(--ink-2); }
+  .priv b { display: block; color: var(--ink); font-family: var(--font-head); margin-bottom: 4px; }
+  .faq { max-width: 820px; margin: 0 auto; display: grid; gap: 10px; }
+  .faq details { background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+  .faq summary { cursor: pointer; padding: 16px 20px; font-family: var(--font-head); font-weight: 700; display: flex; justify-content: space-between; gap: 16px; align-items: center; list-style: none; min-height: 52px; border-radius: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-size: 22px; color: var(--primary); line-height: 1; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq .ans-t { padding: 0 20px 18px; color: var(--ink-2); font-size: 15px; }
+
+  .cta { text-align: center; background: linear-gradient(160deg, var(--brand-800), var(--brand-700)); color: #fff; border-radius: 32px; padding: 64px 24px; position: relative; overflow: hidden; }
+  .cta::before { content: ""; position: absolute; inset: 0; background: var(--pattern); filter: invert(1); opacity: .08; }
+  .cta > * { position: relative; }
+  .cta h2 { font-size: clamp(28px, 3.6vw, 40px); max-width: 640px; margin: 0 auto 14px; }
+  .cta p { color: #cfeedd; max-width: 520px; margin: 0 auto 26px; }
+  .cta .btn-primary { background: var(--saffron); color: #2b1700; box-shadow: none; }
+  .cta .btn-primary:hover { background: #ffad3b; }
+
+  footer { padding: 40px 0 56px; color: var(--ink-2); font-size: 13.5px; text-align: center; }
+  footer .brand { justify-content: center; margin-bottom: 10px; }
+  footer p { max-width: 70ch; margin: 6px auto 0; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1180px) {
+    .app-grid { grid-template-columns: 280px minmax(0,1fr); }
+    .app-grid .right { grid-column: 1 / -1; }
+    .app-grid .right .recs { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 980px) {
+    .nav-links { display: none; }
+    .hero-grid, .two, .proof { grid-template-columns: 1fr; }
+    .float-a { margin-right: 0; }
+    .float-b { margin-left: 0; }
+    .feat-grid, .who-grid { grid-template-columns: 1fr; }
+    .tech, .priv { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 760px) {
+    .app-grid { grid-template-columns: 1fr; }
+    .app-grid .right .recs { grid-template-columns: 1fr 1fr; }
+    section { padding: 56px 0; }
+    .stats { grid-template-columns: 1fr; }
+    .tech, .priv { grid-template-columns: 1fr; }
+    .nav .btn { display: none; }
+    .big-card { padding: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+
+  /* ======================================================================
+     Memora-inspired restyle: serif display type, cream surfaces, pill
+     buttons, centred hero, phone mockup, labelled "how it works" rows.
+     ====================================================================== */
+  h1, h2, .why-h { font-family: var(--font-serif); font-weight: 500; letter-spacing: -.02em; }
+  .head h2, .why-h, .cta h2 { font-weight: 500; letter-spacing: -.02em; }
+  .head h2 { font-size: clamp(32px, 4.4vw, 54px); line-height: 1.05; }
+  .app-title h3, .big-card h3, .proof h3, .row h3, .mcard h3, .patient h4 { }
+  .big-card h3 { font-family: var(--font-serif); font-weight: 500; font-size: clamp(28px, 3vw, 36px); letter-spacing: -.015em; }
+  .app-title h3 { font-family: var(--font-serif); font-weight: 500; font-size: 34px; }
+  .kicker { color: var(--saffron-ink) !important; }
+  .nav { background: rgba(255,255,255,.78); }
+  .btn-soft { background: var(--saffron-100); color: var(--saffron-ink); border-color: #f6d9a8; }
+  .btn-soft:hover { background: #ffdcb4; }
+  .btn-primary { box-shadow: none; }
+
+  /* hero */
+  .hero { padding: 56px 0 0; }
+  .hero::before { opacity: .07; }
+  .hero-c { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .hero-c h1 { font-size: clamp(40px, 6.4vw, 84px); line-height: 1; font-weight: 500; margin: 22px 0 20px; color: var(--brand-900); max-width: 22ch; }
+  .hero-c .lead { margin-inline: auto; font-size: 18px; max-width: 56ch; }
+  .hero-c .hero-ctas { justify-content: center; }
+
+  .stage { position: relative; width: min(980px, 100%); height: 640px; margin-top: 44px; perspective: 1400px; display: grid; place-items: start center; }
+  .halo { position: absolute; inset: 40px 10% 0; border-radius: 50% 50% 0 0; background: radial-gradient(ellipse at 50% 30%, rgba(233,168,32,.28), rgba(255,227,207,.5) 45%, transparent 72%); filter: blur(6px); }
+  .gl { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0; transition: opacity .8s ease; }
+  .gl.on { opacity: 1; }
+  .fl { z-index: 2; }
+  .phone {
+    z-index: 1; position: relative; width: 310px; height: 640px; border-radius: 46px; border: 10px solid #12281d;
+    background: #12281d; box-shadow: 0 50px 80px -40px rgba(60,40,10,.55), 0 0 0 2px #2b4437 inset;
+    transform-style: preserve-3d; transform: rotateY(var(--ry, -8deg)) rotateX(var(--rx, 4deg));
+    transition: transform .18s ease-out; overflow: hidden;
+  }
+  .notch { position: absolute; top: 8px; left: 50%; width: 96px; height: 26px; background: #0b1812; border-radius: 99px; transform: translateX(-50%); z-index: 3; }
+  .screen { height: 100%; background: #fff; border-radius: 34px; padding: 44px 14px 14px; display: flex; flex-direction: column; gap: 10px; text-align: left; overflow: hidden; }
+  .ph-top { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 14px; color: var(--brand-800); margin-bottom: 2px; }
+  .ph-brand { display: inline-flex; align-items: center; gap: 7px; }
+  .ph-brand img { width: 22px; height: 22px; border-radius: 6px; }
+  .ph-lang { font-size: 11px; font-weight: 700; color: var(--saffron-ink); background: var(--saffron-100); border-radius: 99px; padding: 2px 9px; }
+  .bub { font-size: 12.5px; line-height: 1.45; padding: 9px 12px; border-radius: 16px; max-width: 92%; }
+  .bub.me { background: #f1ece0; align-self: flex-end; border-bottom-right-radius: 5px; color: var(--ink); }
+  .bub.bot { background: var(--mint-50); border: 1px solid var(--line); border-bottom-left-radius: 5px; }
+  .bub.bot .chips { display: flex; margin-top: 8px; }
+  .bub .src { font-size: 10.5px; padding: 3px 8px; }
+  .bub.em { background: #fff3f3; border: 1.5px solid #f0b3b3; border-bottom-left-radius: 5px; }
+  .bub.em .flag { font-size: 11px; padding: 3px 10px; margin-bottom: 6px; }
+  .bub.em strong { display: block; font-size: 17px; color: var(--danger-ink); font-family: var(--font-head); }
+  .ph-input { margin-top: auto; border: 1px solid var(--line); border-radius: 99px; padding: 9px 14px; font-size: 12px; color: #8a8f88; }
+
+  .fl { position: absolute; transform-style: preserve-3d; transform: translate3d(calc(var(--px, 0px) * 1.8), calc(var(--py, 0px) * 1.8), 70px); transition: transform .2s ease-out; }
+  .fl-in { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 12px 16px; box-shadow: var(--shadow); text-align: left; min-width: 190px; animation: bob 5.5s ease-in-out infinite; }
+  .fl-k { display: block; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--primary); }
+  .fl-in b { display: block; font-family: var(--font-head); font-size: 15px; margin: 2px 0; }
+  .fl-s { font-size: 12px; color: var(--ink-2); }
+  .fl-a { left: 2%; top: 175px; } .fl-b { right: 1%; top: 330px; } .fl-b .fl-in { border-color: #f0b3b3; background: #fff7f7; animation-delay: -2s; }
+  .fl-c { left: 8%; top: 455px; } .fl-c .fl-in { animation-delay: -3.5s; }
+  @keyframes bob { 50% { transform: translateY(-10px); } }
+
+  .toran { height: 30px; margin-top: -2px; background:
+      radial-gradient(circle at 18px 0, var(--saffron) 0 11px, transparent 12px) 0 0 / 36px 30px repeat-x,
+      radial-gradient(circle at 18px 18px, var(--primary) 0 3px, transparent 4px) 0 0 / 36px 30px repeat-x; opacity: .9; }
+  .strip-src { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 22px; padding: 26px 0 6px; font-family: var(--font-serif); font-size: 22px; color: var(--brand-800); }
+  .strip-src .sl { font-family: var(--font-body); font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+  .strip-src i { width: 5px; height: 5px; border-radius: 50%; background: var(--saffron); }
+
+  /* how it works rows */
+  .rows { display: grid; gap: 84px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .row.rev .row-vis { order: -1; }
+  .label { display: inline-block; font-size: 12.5px; font-weight: 800; letter-spacing: .16em; color: var(--saffron-ink); background: var(--saffron-100); border-radius: 99px; padding: 4px 14px; margin-bottom: 16px; }
+  .row h3 { font-family: var(--font-serif); font-weight: 500; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -.02em; color: var(--brand-900); }
+  .row p { margin-top: 14px; color: var(--ink-2); font-size: 17px; max-width: 46ch; }
+  .vis-card { background: #fff; border: 1px solid var(--line); border-radius: 30px; padding: 24px; box-shadow: var(--shadow); display: grid; gap: 10px; }
+  .vis-card .bub { max-width: 85%; font-size: 14.5px; }
+  .file-chip { display: inline-flex; gap: 8px; align-items: center; border: 1px dashed var(--mint-300); background: var(--mint-100); border-radius: 14px; padding: 10px 14px; font-weight: 600; font-size: 14px; width: fit-content; }
+  .file-chip svg { width: 18px; height: 18px; color: var(--primary); }
+  .src-card { display: flex; align-items: center; gap: 14px; background: var(--mint-50); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; }
+  .src-card .n { flex: none; width: 34px; height: 34px; border-radius: 50%; color: #fff; display: grid; place-items: center; font-weight: 800; }
+  .n1 { background: var(--brand-800); } .n2 { background: #2563a8; } .n3 { background: #6b5a8e; }
+  .src-card div { flex: 1; } .src-card b { display: block; } .src-card small { color: var(--ink-2); font-size: 13px; }
+  .src-card em { font-style: normal; font-weight: 800; color: var(--primary); }
+  .vis-note { font-size: 12px; color: var(--ink-2); text-align: right; }
+  .em-vis { background: linear-gradient(180deg, #fff, #fff4f4); border-color: #f1b9b9; justify-items: start; }
+  .row .em-big, .em-big { font-family: var(--font-serif); font-size: 52px; line-height: 1; color: var(--danger-ink); margin: 6px 0; max-width: none; }
+  .row .shot { border-radius: 30px; }
+
+  /* results carousel */
+  .car { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 20px; scrollbar-width: none; scroll-behavior: smooth; }
+  .car::-webkit-scrollbar { display: none; }
+  .mcard { flex: 0 0 min(440px, 86%); scroll-snap-align: start; background: #fff; border: 1px solid var(--line); border-radius: 30px; padding: 32px; box-shadow: var(--shadow); }
+  .mcard .num { display: block; font-family: var(--font-serif); font-size: clamp(60px, 8vw, 92px); font-weight: 500; line-height: .95; color: var(--primary); letter-spacing: -.03em; }
+  .mcard h3 { font-family: var(--font-head); font-size: 18px; margin: 14px 0 8px; }
+  .mcard p { color: var(--ink-2); font-size: 14.5px; }
+  .car-ctl { display: flex; gap: 10px; justify-content: center; margin-top: 6px; }
+  .car-btn { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: #fff; cursor: pointer; display: grid; place-items: center; color: var(--brand-800); transition: background .2s, transform .15s; }
+  .car-btn:hover { background: var(--saffron-100); transform: translateY(-1px); }
+
+  /* manifesto */
+  .why { padding: 90px 0; }
+  .why .wrap { max-width: 900px; text-align: center; }
+  .why .kicker { display: inline-block; font-size: 12.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 18px; }
+  .why-h { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.06; color: var(--brand-900); }
+  .why-p { margin-top: 22px; font-size: clamp(19px, 2vw, 24px); line-height: 1.5; color: var(--ink-2); font-family: var(--font-serif); }
+
+  .tinted { background: linear-gradient(180deg, var(--mint-100), var(--bg)); }
+  .cta { background: linear-gradient(160deg, var(--brand-800), var(--brand-700)); }
+  .cta h2 { font-family: var(--font-serif); font-size: clamp(34px, 4.6vw, 58px); line-height: 1.04; }
+  .cta .btn-primary { background: var(--saffron); color: #2b1700; }
+  .lang-card { background: linear-gradient(135deg, var(--brand-800), var(--brand-700)); }
+
+  /* scroll reveal (progressive: only hidden when JS is running) */
+  .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 980px) {
+    .row { grid-template-columns: 1fr; gap: 28px; }
+    .row.rev .row-vis { order: 0; }
+    .rows { gap: 60px; }
+    .stage { height: 600px; }
+    .fl-a { left: 0; top: 90px; } .fl-b { right: 0; top: 300px; } .fl-c { display: none; }
+  }
+  @media (max-width: 640px) {
+    .stage { height: 600px; margin-top: 30px; }
+    .phone { width: 280px; height: 590px; }
+    .fl { display: none; }
+    .strip-src { font-size: 18px; }
+    .row .em-big, .em-big { font-size: 42px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal { opacity: 1; transform: none; }
+    .fl-in { animation: none; }
+    .phone, .fl { transition: none; }
+  }
+
+  /* ======================= live chat ======================= */
+  .chat-sec { padding-top: 56px; }
+  .chat { max-width: 900px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 32px; box-shadow: var(--shadow); overflow: hidden; }
+  .chat-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--mint-50); }
+  .chat-id { display: flex; align-items: center; gap: 12px; }
+  .chat-id img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--mint-200); }
+  .chat-id b { font-family: var(--font-head); display: block; line-height: 1.2; }
+  .chat-id small { font-size: 12.5px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
+  .chat-id small::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #9aa59e; }
+  .chat-id small.st-live::before { background: #1f9d55; }
+  .chat-id small.st-off::before { background: var(--danger); }
+  .modes { display: inline-flex; background: var(--mint-100); border-radius: 99px; padding: 4px; margin-left: auto; }
+  .modes button { border: 0; background: transparent; border-radius: 99px; padding: 8px 16px; font-weight: 700; font-size: 14px; cursor: pointer; min-height: 40px; color: var(--ink-2); }
+  .modes button[aria-selected="true"] { background: var(--primary); color: #fff; }
+  .mini { border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; min-height: 40px; }
+  .mini:hover { background: var(--saffron-100); }
+
+  .chat-log { height: min(540px, 62vh); overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; background: linear-gradient(180deg, #fff, var(--mint-50)); scroll-behavior: smooth; }
+  .cm { max-width: 88%; padding: 12px 16px; border-radius: 20px; font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
+  .cm.me { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 6px; }
+  .cm.bot { align-self: flex-start; background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 6px; box-shadow: var(--shadow-sm); }
+  .cm.bot p { margin: 0 0 8px; } .cm.bot p:last-child { margin-bottom: 0; }
+  .cm.bot ul, .cm.bot ol { margin: 4px 0 8px; padding-left: 20px; } .cm.bot li { margin-bottom: 3px; }
+  .cm.bot a { color: var(--primary); }
+  .cm .big-call a { color: #fff; text-decoration: none; }
+  .cm .big-call a.alt { color: var(--danger-ink); }
+  .cm.note { align-self: center; background: var(--saffron-100); color: var(--saffron-ink); font-size: 13.5px; border-radius: 14px; max-width: 94%; text-align: center; }
+  .cm.err { align-self: flex-start; background: var(--danger-100); color: var(--danger-ink); border: 1px solid #f3b3b3; border-bottom-left-radius: 6px; }
+  .cm.wide { max-width: 100%; width: 100%; }
+  .cm .me-file { display: inline-flex; gap: 6px; align-items: center; margin-top: 6px; font-size: 13px; background: rgba(255,255,255,.18); border-radius: 10px; padding: 4px 10px; }
+  .cm .srcs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+  .cm .srcs .lbl { font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin-right: 2px; }
+  .cm .srcs a.src { text-decoration: none; color: var(--brand-800); }
+  .cm .srcs a.src:hover { background: var(--mint-200); }
+  .cm .more { font-style: italic; color: var(--ink-2); margin-top: 8px; }
+  .cm .tbl { overflow-x: auto; margin: 6px 0 4px; border: 1px solid var(--line); border-radius: 14px; }
+  .cm table { border-collapse: collapse; width: 100%; min-width: 440px; font-size: 13.5px; }
+  .cm th, .cm td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .cm th { background: var(--mint-50); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+  .cm tr:last-child td { border-bottom: 0; }
+  .flagb { text-transform: uppercase; display: inline-block; font-size: 11.5px; font-weight: 800; border-radius: 99px; padding: 2px 10px; background: var(--mint-100); color: var(--primary); border: 1px solid var(--mint-300); }
+  .flagb.hi, .flagb.lo { background: var(--saffron-100); color: var(--saffron-ink); border-color: #f6d48f; }
+  .flagb.un { background: #eee; color: #555; border-color: #ccc; }
+  .typing { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-2); font-size: 14px; }
+  .typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); animation: dot 1.2s infinite ease-in-out; }
+  .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes dot { 0%, 80%, 100% { opacity: .25; transform: scale(.8); } 40% { opacity: 1; transform: scale(1.1); } }
+  .confirm b.t { display: block; font-family: var(--font-head); margin-bottom: 2px; }
+  .confirm .tool { font-size: 13px; color: var(--ink-2); margin-bottom: 10px; }
+  .confirm .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .confirm label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 3px; }
+  .confirm input { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; font: inherit; min-height: 40px; }
+  .confirm .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .confirm.done { opacity: .6; pointer-events: none; }
+
+  .starters { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 14px; background: var(--mint-50); }
+  .starters:empty { display: none; }
+  .starters button { background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 8px 14px; font-size: 13.5px; font-weight: 600; cursor: pointer; min-height: 40px; text-align: left; }
+  .starters button:hover { background: var(--saffron-100); }
+  .dropzone { display: flex; gap: 14px; align-items: center; margin: 0 20px 14px; border: 2px dashed var(--mint-300); background: var(--mint-100); border-radius: 18px; padding: 14px 18px; cursor: pointer; color: var(--brand-800); }
+  .dropzone[hidden] { display: none; }
+  .dropzone small { display: block; color: var(--ink-2); font-size: 12.5px; }
+  .dropzone.over, .dropzone:hover { background: var(--saffron-100); border-color: var(--saffron); }
+
+  .composer { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--line); background: #fff; }
+  .composer input[type="text"] { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 99px; padding: 11px 18px; font: inherit; font-size: 15px; min-height: 46px; background: var(--mint-50); }
+  .composer input[type="text"]:focus { outline: 3px solid var(--saffron); outline-offset: 1px; background: #fff; }
+  .icon-btn, .send { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; flex: none; }
+  .icon-btn { border: 1px solid var(--line); background: #fff; color: var(--brand-800); }
+  .icon-btn:hover { background: var(--saffron-100); }
+  .send { border: 0; background: var(--brand-800); color: #fff; }
+  .send:hover { background: var(--primary); }
+  .send:disabled, .composer input:disabled { opacity: .5; cursor: not-allowed; }
+  .file-chip-c { display: inline-flex; align-items: center; gap: 8px; background: var(--saffron-100); color: var(--saffron-ink); border-radius: 99px; padding: 6px 8px 6px 12px; font-size: 13px; font-weight: 700; max-width: 40%; }
+  .file-chip-c[hidden] { display: none; }
+  .file-chip-c span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .file-chip-c button { border: 0; background: rgba(0,0,0,.08); border-radius: 50%; width: 22px; height: 22px; cursor: pointer; font-size: 11px; line-height: 1; flex: none; }
+  .chat-note { padding: 10px 20px 16px; font-size: 12px; color: var(--ink-2); background: #fff; }
+
+  @media (max-width: 640px) {
+    .modes { margin-left: 0; width: 100%; } .modes button { flex: 1; }
+    .mini { margin-left: auto; }
+    .cm { max-width: 94%; }
+    .file-chip-c { max-width: 34%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .typing i { animation: none; opacity: .7; } .chat-log { scroll-behavior: auto; } }
+
+  /* ======================= images ======================= */
+  .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
+  .vis-art, .photo img, .who-img, .meet-img img { height: auto; }
+  .vis-stack { position: relative; padding-bottom: 40px; }
+  .vis-art { width: 100%; max-width: 520px; margin-inline: auto; border-radius: 36px; box-shadow: var(--shadow); display: block; }
+  .shot.inset { margin: 0; position: absolute; width: 56%; right: -2%; bottom: 0; border-radius: 22px; box-shadow: 0 24px 40px -22px rgba(60, 40, 10, .5); }
+  .photo { margin: 0; border-radius: 36px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); background: #fff; }
+  .photo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+  .ask-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .ask-chips button { background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 9px 16px; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 44px; text-align: left; transition: background .2s, transform .15s; }
+  .ask-chips button:hover { background: var(--saffron-100); transform: translateY(-1px); }
+  .who { display: flex; flex-direction: column; }
+  .who-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; margin-bottom: 14px; }
+  .meet { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; align-items: center; margin-top: 28px; background: #fff; border: 1px solid var(--line); border-radius: 36px; padding: 28px; box-shadow: var(--shadow); }
+  .meet-img { border-radius: 28px; overflow: hidden; background: #f6efdf; }
+  .meet-img img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 30%; display: block; }
+  .meet-txt h3 { font-family: var(--font-serif); font-weight: 500; font-size: clamp(32px, 4vw, 50px); line-height: 1.04; color: var(--brand-900); letter-spacing: -.02em; }
+  .meet-txt p { margin: 14px 0 22px; color: var(--ink-2); font-size: 17px; max-width: 48ch; }
+  @media (max-width: 980px) {
+    .meet { grid-template-columns: 1fr; padding: 20px; gap: 22px; }
+    .meet-img { max-width: 360px; }
+    .shot.inset { position: static; width: 100%; margin: 16px 0 0; }
+    .vis-stack { padding-bottom: 0; }
+  }
+
+  .meet-sec { padding: 28px 0 8px; }
+  .meet.first { margin-top: 0; }
+  .tech { margin-top: 0; }
+</style>
+
+
+
+
+</head>
+<body>
+<a class="skip" href="#main" data-hi="मुख्य सामग्री पर जाएँ">Skip to content</a>
+
+<div class="strip" role="note">
+  <span data-hi="<strong>आपातकाल?</strong> अभी <a href='tel:112'>112</a> पर कॉल करें · एम्बुलेंस <a href='tel:108'>108</a>"><strong>Emergency?</strong> Call <a href="tel:112">112</a> now · Ambulance <a href="tel:108">108</a></span>
+</div>
+
+<div class="nav-shell">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top"><img src="assets/logo_asha.png" alt="" />ASHAA</a>
+      <div class="nav-links">
+        <a href="#standout" data-hi="खासियतें">What sets us apart</a>
+        <a href="#demo" data-hi="डेमो">Demo</a>
+        <a href="#how" data-hi="कैसे काम करता है">How it works</a>
+        <a href="#sources" data-hi="स्रोत">Sources</a>
+        <a href="#faq" data-hi="सवाल-जवाब">FAQ</a>
+      </div>
+      <div class="nav-right">
+        <button class="lang" id="langBtn" type="button" aria-pressed="false" aria-label="Switch language to Hindi">हिन्दी</button>
+        <a class="btn btn-primary btn-sm" href="#chat" data-hi="ASHAA आज़माएँ">Try ASHAA</a>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="wrap hero-c">
+    <span class="eyebrow"><span class="dot"><i></i></span><span data-hi="भारत के लिए बना स्वास्थ्य सूचना सहायक">A health-information assistant built for India</span></span>
+    <h1 data-hi="हर जवाब स्रोत सहित।<br>हर आपातकाल की पहचान।">Every answer cited.<br>Every emergency flagged.</h1>
+    <p class="lead" data-hi="ASHAA पहले ICMR जैसे भारतीय स्रोत देखता है, फिर WHO, CDC और MedlinePlus। हर जवाब के साथ दस्तावेज़ का नाम मिलता है, और गंभीर आपातकाल के संकेत पर वह रुककर 112 / 108 की सलाह देता है।">ASHAA looks at Indian guidance first (ICMR), then WHO, CDC and MedlinePlus, and shows the documents behind each answer. When a message sounds like an emergency, it stops and tells you to call 112 / 108.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#chat" data-hi="ASHAA से बात करें">Talk to ASHAA</a>
+      <a class="btn btn-soft" href="#demo" data-hi="डैशबोर्ड डेमो देखें">See the dashboard demo</a>
+    </div>
+
+    <!-- 3D stage: the phone tilts toward the pointer; floating cards sit at different depths -->
+    <div class="stage" id="stage" aria-label="Preview of ASHAA on a phone">
+      <div class="halo" aria-hidden="true"></div>
+      <canvas class="gl" id="gl" aria-hidden="true"></canvas>
+      <div class="phone" id="phone">
+        <div class="notch" aria-hidden="true"></div>
+        <div class="screen">
+          <div class="ph-top"><span class="ph-brand"><img src="assets/logo_asha.png" alt="" />ASHAA</span><span class="ph-lang">EN · हि</span></div>
+          <div class="bub me" data-hi="मेरा हीमोग्लोबिन कम क्यों है?">Why is my haemoglobin low?</div>
+          <div class="bub bot">
+            <span data-hi="आम कारणों में आयरन की कमी और B12 या फोलेट की कमी शामिल हैं। सही कारण जाँच से पता चलेगा।">Common causes include low iron, B12 or folate. Tests can confirm which.</span>
+            <span class="chips"><span class="src"><b>ICMR</b> Dietary Guidelines</span><span class="src t2"><b>WHO</b> Anaemia</span></span>
+          </div>
+          <div class="bub me" data-hi="सीने में दर्द बाएँ हाथ तक फैल रहा है">Chest pain spreading to my left arm</div>
+          <div class="bub em">
+            <span class="flag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/></svg><span data-hi="आपातकाल की आशंका">Possible emergency</span></span>
+            <strong data-hi="अभी 112 पर कॉल करें">Call 112 now</strong>
+          </div>
+          <div class="ph-input" aria-hidden="true">Ask anything…</div>
+        </div>
+      </div>
+      <div class="fl fl-a" aria-hidden="true"><div class="fl-in"><span class="fl-k">ICMR-NIN</span><b>Dietary Guidelines for Indians</b><span class="fl-s" data-hi="स्तर 1 · भारतीय स्रोत">Tier 1 · Indian source</span></div></div>
+      <div class="fl fl-b" aria-hidden="true"><div class="fl-in"><span class="fl-k" style="color:var(--danger-ink)">112 · 108</span><b data-hi="तय आपातकालीन संदेश">Fixed emergency reply</b><span class="fl-s" data-hi="मॉडल का लिखा कुछ नहीं">Nothing the model writes</span></div></div>
+      <div class="fl fl-c" aria-hidden="true"><div class="fl-in"><span class="fl-k">Hb</span><b>9.2 g/dL</b><span class="fl-s" data-hi="WHO: मध्यम">WHO band: moderate</span></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="strip-src wrap" aria-label="Sources ASHAA draws on">
+  <span class="sl" data-hi="इन पर आधारित">Grounded in</span>
+  <span>ICMR-NIN</span><i></i><span>WHO</span><i></i><span>CDC</span><i></i><span>MedlinePlus</span><i></i><span>Indian J Endocrinol Metab</span>
+</div>
+
+<!-- ============ MEET ASHAA (mascot) ============ -->
+<section id="meet" class="meet-sec" aria-label="Meet ASHAA">
+  <div class="wrap">
+    <div class="meet first reveal">
+      <div class="meet-img"><img src="assets/ashaa-mascot.webp" alt="ASHAA, a friendly health guide in blue scrubs, waving with a clipboard" width="720" height="720" loading="lazy" /></div>
+      <div class="meet-txt">
+        <span class="label" data-hi="ASHAA से मिलिए">MEET ASHAA</span>
+        <h3 data-hi="नमस्ते, मैं ASHAA हूँ।">Namaste, I'm ASHAA.</h3>
+        <p data-hi="मैं जवाब देने से पहले जानकारी खोजती हूँ, हर जवाब के साथ स्रोत दिखाती हूँ, और जब पक्का न हो तो साफ़ बता देती हूँ। सवाल पूछिए, या अपनी रिपोर्ट लाइए।">I look things up before I answer, show the sources behind every answer, and tell you when I'm not sure. Ask me a question, or bring your report.</p>
+        <div class="hero-ctas" style="justify-content:flex-start"><a class="btn btn-primary" href="#chat" data-hi="ASHAA से बात करें">Talk to ASHAA</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHO IT'S FOR ============ -->
+<section id="who" class="tinted" aria-labelledby="wH">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker" data-hi="किसके लिए">Who it's for</span>
+      <h2 id="wH" data-hi="भारत के लिए पहले, पर हर किसी के लिए">India first, open to everyone</h2>
+      <p data-hi="भारतीय भोजन, भारतीय संदर्भ सीमाओं और आपातकालीन नंबरों को ध्यान में रखकर बना, पर कोई भी इस्तेमाल कर सकता है।">Built around Indian food, Indian guidance and Indian emergency numbers, yet anyone can use it.</p>
+    </div>
+    <div class="who-grid">
+      <article class="who"><img class="who-img" src="assets/family.webp" alt="A family looking at a health report on a phone together" width="900" height="900" loading="lazy" /><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></span><h3 data-hi="परिवार और आम लोग">Families and everyday users</h3><p data-hi="रिपोर्ट मिली पर डॉक्टर तक पहुँचने में समय है? पहले उसे समझें और सही सवाल तैयार रखें।">Got a report but the doctor is days away? Understand it first and walk in with better questions.</p></article>
+      <article class="who"><img class="who-img" src="assets/caregiver.webp" alt="A young woman helping her elderly father with his medicines at the kitchen table" width="900" height="672" loading="lazy" /><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z"/></svg></span><h3 data-hi="देखभाल करने वाले">Caregivers</h3><p data-hi="बुज़ुर्गों या बच्चों की देखभाल में, खतरे के संकेत पहचानने और सही समय पर मदद बुलाने के लिए।">Looking after elders or children? Spot warning signs and call for help at the right time.</p></article>
+      <article class="who lang-card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><h3 data-hi="भाषा">Languages</h3><p data-hi="ASHAA हिन्दी और हिंग्लिश संदेशों को भी पढ़ता है, और आपातकाल जाँच उन पर भी चलती है। इस वेबसाइट पर ऊपर से भाषा बदल सकते हैं।">ASHAA reads Hindi and Hinglish messages and the emergency check runs on them too. Use the toggle at the top to switch this site.</p><div class="hindi-sample" lang="hi">“सीने में तेज़ दर्द हो रहा है, पसीना भी आ रहा है।”</div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIVE CHAT ============ -->
+<section id="chat" class="chat-sec" aria-labelledby="chH">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker" data-hi="ASHAA आज़माएँ">Try ASHAA</span>
+      <h2 id="chH" data-hi="सवाल पूछें, या अपनी रिपोर्ट लाएँ">Ask a question, or bring your report</h2>
+      <p data-hi="दो सहायक, एक चैट: एक सामान्य स्वास्थ्य और पोषण के सवालों का जवाब देता है, दूसरा आपकी लैब रिपोर्ट पढ़ता है। हर जवाब के साथ स्रोत मिलते हैं।">Two helpers, one chat: one answers general health and nutrition questions, the other reads your lab report. Every answer comes with its sources.</p>
+    </div>
+
+    <div class="chat" id="chatApp">
+      <div class="chat-top">
+        <div class="chat-id">
+          <img src="assets/avatar_asha.png" alt="" width="40" height="40" />
+          <div><b>ASHAA</b><small id="chatStatus" class="st-check">Checking…</small></div>
+        </div>
+        <div class="modes" role="tablist" aria-label="What would you like help with?">
+          <button type="button" role="tab" aria-selected="true" data-mode="ask" id="tabAsk" data-hi="स्वास्थ्य और पोषण">Health &amp; nutrition</button>
+          <button type="button" role="tab" aria-selected="false" data-mode="lab" id="tabLab" data-hi="लैब रिपोर्ट">Lab report</button>
+        </div>
+        <button type="button" class="mini" id="chatForget" data-hi="यह चैट भूल जाएँ">Forget this chat</button>
+      </div>
+
+      <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Conversation with ASHAA" tabindex="0"></div>
+
+      <div class="starters" id="starters" aria-label="Suggested questions"></div>
+
+      <div class="dropzone" id="drop" hidden>
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+        <div><b data-hi="अपनी लैब रिपोर्ट यहाँ छोड़ें या चुनें">Drop your lab report here, or choose a file</b><small data-hi="PDF, PNG या JPEG · अधिकतम 5 MB · 10 पेज तक">PDF, PNG or JPEG · up to 5 MB · up to 10 pages</small></div>
+      </div>
+
+      <form class="composer" id="composer" autocomplete="off">
+        <input type="file" id="fileIn" accept=".pdf,application/pdf,image/png,image/jpeg" hidden />
+        <button type="button" class="icon-btn" id="attachBtn" aria-label="Attach a lab report (PDF, PNG or JPEG)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11l-8.5 8.5a5 5 0 01-7-7L14 4a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L15 7"/></svg>
+        </button>
+        <span class="file-chip-c" id="fileChip" hidden><span id="fileName"></span><button type="button" id="fileX" aria-label="Remove the attached file">✕</button></span>
+        <label class="sr-only" for="msgIn">Your message</label>
+        <input id="msgIn" type="text" maxlength="2000" placeholder="Ask about a condition, a food, a report…" />
+        <button type="submit" class="send" id="sendBtn" aria-label="Send">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </button>
+      </form>
+      <p class="chat-note" data-hi="ASHAA सामान्य स्वास्थ्य जानकारी देता है, निदान नहीं। जवाब देने के लिए आपके संदेश और जुड़ी रिपोर्ट एक AI मॉडल से प्रोसेस होते हैं। रिपोर्ट सहेजी नहीं जाती, और चैट 30 दिन बाद मिट जाती है। आपातकाल में 112 / 108 पर कॉल करें।">ASHAA gives general health information, not a diagnosis. Your messages and any attached report are processed by an AI model to answer you. Reports are not stored, and chats are deleted after 30 days. In an emergency call 112 / 108.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how" aria-labelledby="hwH">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker" data-hi="कैसे काम करता है">How it works</span>
+      <h2 id="hwH" data-hi="चिंता भरे सवाल से, स्रोत वाले जवाब तक">From a worried question to a sourced answer</h2>
+      <p data-hi="चार कदम, और हर कदम पर आपको दिखता है कि क्या हो रहा है।">Four steps, and at every step you can see what is happening.</p>
+    </div>
+    <div class="rows">
+
+      <article class="row reveal">
+        <div class="row-txt">
+          <span class="label">ASK</span>
+          <h3 data-hi="अपनी भाषा में पूछें">Ask in your own words</h3>
+          <p data-hi="अंग्रेज़ी, हिन्दी या हिंग्लिश में लिखें। रिपोर्ट का PDF या फ़ोटो भी जोड़ सकते हैं।">Write in English, Hindi or Hinglish, and attach a lab report as a PDF or photo.</p>
+        </div>
+        <div class="row-vis"><div class="vis-card">
+          <div class="bub me" style="margin-left:auto" lang="hi">मेरा हीमोग्लोबिन कम क्यों है?</div>
+          <div class="bub me" style="margin-left:auto">mera sugar report samjhao</div>
+          <div class="file-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/></svg>blood-report.pdf</div>
+        </div></div>
+      </article>
+
+      <article class="row rev reveal">
+        <div class="row-txt">
+          <span class="label">CITE</span>
+          <h3 data-hi="स्रोत चुने जाते हैं, अंदाज़े से नहीं">Sources are chosen, not guessed</h3>
+          <p data-hi="ICMR पहले, फिर WHO और CDC, फिर MedlinePlus। हर जवाब के नीचे उन दस्तावेज़ों की सूची दिखती है।">ICMR first, then WHO and CDC, then MedlinePlus. Every answer lists the documents it used.</p>
+        </div>
+        <div class="row-vis"><div class="vis-card">
+          <div class="src-card"><span class="n n1">1</span><div><b>ICMR-NIN</b><small>Dietary Guidelines for Indians</small></div><em>9/10</em></div>
+          <div class="src-card"><span class="n n2">2</span><div><b>WHO</b><small>Anaemia fact sheet</small></div><em>8/10</em></div>
+          <div class="src-card"><span class="n n3">3</span><div><b>MedlinePlus</b><small>Anaemia</small></div><em>7/10</em></div>
+          <p class="vis-note" data-hi="अंक डेमो मान हैं।">Scores are demo values.</p>
+        </div></div>
+      </article>
+
+      <article class="row reveal">
+        <div class="row-txt">
+          <span class="label">FLAG</span>
+          <h3 data-hi="आपातकाल पर, सीधा रास्ता">When it's an emergency, a straight path</h3>
+          <p data-hi="हर संदेश पहले आपातकाल जाँच से गुज़रता है। संदेह हो तो ASHAA रुककर 112 / 108 का तय संदेश दिखाता है।">Every message passes an emergency check first. If it's flagged, ASHAA stops and shows the fixed 112 / 108 message.</p>
+        </div>
+        <div class="row-vis"><div class="vis-card em-vis">
+          <span class="flag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/></svg><span data-hi="आपातकाल की आशंका">Possible emergency</span></span>
+          <p class="em-big" data-hi="अभी 112 पर कॉल करें">Call 112 now</p>
+          <div class="call"><a href="tel:112">112</a><a href="tel:108">108</a></div>
+        </div></div>
+      </article>
+
+      <article class="row rev reveal">
+        <div class="row-txt">
+          <span class="label">EXPLAIN</span>
+          <h3 data-hi="रिपोर्ट समझें, गणना आपकी मंज़ूरी से">Understand reports; calculations need your OK</h3>
+          <p data-hi="हर लैब मान की व्याख्या उसकी अपनी संदर्भ सीमा के साथ। BMR जैसी गणना से पहले ASHAA सटीक इनपुट दिखाता है: मंज़ूर करें, बदलें या रद्द करें।">Each lab value is explained against its own reference range. Before a calculation like BMR, ASHAA shows the exact inputs: approve, edit or cancel.</p>
+        </div>
+        <div class="row-vis"><div class="vis-stack">
+          <img class="vis-art" src="assets/report-reading.webp" alt="Illustration of a lab report on a clipboard with a magnifying glass and a green tick" width="640" height="640" loading="lazy" />
+          <figure class="shot inset"><div class="bar"><i></i><i></i><i></i></div><img src="assets/screenshot_bmr_confirm.jpg" alt="ASHAA asking for confirmation before running a BMR calculation" loading="lazy" /></figure>
+        </div></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ NUTRITION ============ -->
+<section id="nutrition" class="tinted" aria-labelledby="nuH">
+  <div class="wrap">
+    <div class="row reveal">
+      <div class="row-vis"><figure class="photo"><img src="assets/indian-thali.webp" alt="A steel thali with ragi roti, dal, spinach, chana, jaggery and an amla" width="900" height="900" loading="lazy" /></figure></div>
+      <div class="row-txt">
+        <span class="label" data-hi="पोषण">NUTRITION</span>
+        <h3 id="nuH" data-hi="सलाह जो भारतीय थाली के हिसाब से हो">Advice that fits an Indian plate</h3>
+        <p data-hi="रागी, दाल, पालक, चना, गुड़, आँवला: इनके बारे में पूछिए। जवाब पहले ICMR-NIN के मार्गदर्शन पर आधारित होते हैं और स्रोत साथ में दिखते हैं।">Ask about ragi, dal, palak, chana, jaggery or amla. Answers lean on ICMR-NIN guidance first, and the sources are shown with each one.</p>
+        <div class="ask-chips" aria-label="Try one of these questions">
+          <button type="button" data-ask="Is ragi good for anaemia?" data-ask-hi="क्या रागी एनीमिया में फ़ायदेमंद है?">Is ragi good for anaemia?</button>
+          <button type="button" data-ask="What should I eat to help manage high blood pressure?" data-ask-hi="उच्च रक्तचाप में मुझे क्या खाना चाहिए?">What should I eat for high blood pressure?</button>
+          <button type="button" data-ask="Which Indian foods are good sources of vitamin B12?" data-ask-hi="विटामिन B12 के अच्छे भारतीय स्रोत कौन-से हैं?">Good Indian sources of vitamin B12?</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD DEMO ============ -->
+<section id="demo" aria-labelledby="demoH">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker" data-hi="इंटरैक्टिव डेमो">Interactive demo</span>
+      <h2 id="demoH" data-hi="एक मरीज़ का ASHAA इनसाइट डैशबोर्ड">One patient's ASHAA Insight dashboard</h2>
+      <p data-hi="यह एक काल्पनिक मरीज़ और नकली डेटा वाला डेमो है। देखिए कि हर बात के साथ स्रोत कैसे जुड़ता है, और आपातकाल का संकेत मिलते ही क्या होता है।">A demo with a fictional patient and made-up data. See how every claim carries its source, and what happens the moment a message sounds like an emergency.</p>
+    </div>
+
+    <div class="app" id="app" data-state="normal">
+      <div class="app-top">
+        <div>
+          <div class="crumbs"><span data-hi="मरीज़">Patients</span> / <b>ASHAA Insight</b></div>
+          <div class="app-title"><h3>ASHAA Insight</h3><span data-hi="(रक्त जाँच की व्याख्या)">(Blood-report review)</span></div>
+        </div>
+        <span class="demo-pill" data-hi="डेमो · काल्पनिक मरीज़">Demo · fictional patient</span>
+      </div>
+
+      <div class="app-grid">
+        <!-- LEFT: patient -->
+        <aside class="panel patient" aria-label="Patient details">
+          <div class="panel-head"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><h4 data-hi="मरीज़ का विवरण">Patient details</h4></div>
+          <div class="avatar"><img src="assets/meera-patient.webp" alt="Illustration of Meera Iyer, the fictional patient" width="124" height="124" /></div>
+          <span class="status" id="statusPill"><i></i><span id="statusText" data-hi="समीक्षा ज़रूरी">Needs review</span></span>
+          <h4>Meera Iyer</h4>
+          <div class="meta"><span>34 y</span><span data-hi="पोषण">Nutrition</span><span>ID 004721</span></div>
+
+          <details class="acc">
+            <summary data-hi="पहचान विवरण">Identity details</summary>
+            <div class="acc-body"><dl>
+              <dt data-hi="लिंग">Sex</dt><dd data-hi="महिला">Female</dd>
+              <dt data-hi="शहर">City</dt><dd>Pune</dd>
+              <dt data-hi="भाषा">Language</dt><dd data-hi="अंग्रेज़ी, हिन्दी">English, Hindi</dd>
+              <dt data-hi="आहार">Diet</dt><dd data-hi="शाकाहारी">Vegetarian</dd>
+            </dl></div>
+          </details>
+
+          <details class="acc" open>
+            <summary data-hi="लाइव वाइटल्स">Live vitals</summary>
+            <div class="acc-body">
+              <div class="tabs" role="tablist" aria-label="Vitals">
+                <button class="tab" role="tab" aria-selected="false" data-v="hr" data-hi="हृदय गति">Heart rate</button>
+                <button class="tab" role="tab" aria-selected="true" data-v="bp" data-hi="रक्तचाप">Blood pressure</button>
+                <button class="tab" role="tab" aria-selected="false" data-v="spo2">SpO₂</button>
+                <button class="tab" role="tab" aria-selected="false" data-v="temp" data-hi="तापमान">Temp</button>
+              </div>
+              <div class="vital-box">
+                <div class="vital-top">
+                  <div class="vital-val"><span id="vVal">108/68</span> <small id="vUnit">mmHg</small></div>
+                  <span class="tag-ok" id="vStatus" data-hi="सामान्य">Normal</span>
+                </div>
+                <svg id="chart" viewBox="0 0 260 86" role="img" aria-label=""></svg>
+                <div class="chart-note" id="vNote"></div>
+              </div>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary data-hi="चिकित्सा इतिहास">Medical history</summary>
+            <div class="acc-body" data-hi="थकान की शिकायत 3 महीने से। भारी मासिक धर्म। कोई पुरानी बीमारी नहीं। कोई दवा नियमित नहीं।">Tiredness for 3 months. Heavy periods. No long-term conditions. No regular medicines.</div>
+          </details>
+          <details class="acc">
+            <summary data-hi="लैब और इमेजिंग">Lab &amp; imaging results</summary>
+            <div class="acc-body"><dl>
+              <dt data-hi="हीमोग्लोबिन">Haemoglobin</dt><dd><b>9.2 g/dL</b></dd>
+              <dt data-hi="संदर्भ">Reference</dt><dd data-hi="महिलाएँ (गैर-गर्भवती): 12 या अधिक">Women (non-pregnant): ≥ 12</dd>
+            </dl></div>
+          </details>
+        </aside>
+
+        <!-- CENTER: insight -->
+        <section class="center" aria-label="ASHAA insight summary" aria-live="polite">
+          <div class="sum-head">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></span>
+            <h4 data-hi="ASHAA इनसाइट सारांश">ASHAA Insight Summary</h4>
+          </div>
+
+          <!-- normal state -->
+          <div class="normal">
+            <div class="ans">
+              <div class="ans-bar">
+                <span class="by"><img src="assets/avatar_asha.png" alt="" />ASHAA</span>
+                <span class="demo-pill" data-hi="डेमो">Demo</span>
+              </div>
+              <div class="ans-body">
+                <h5 data-hi="संभावित पैटर्न">Possible pattern</h5>
+                <p data-hi="रिपोर्ट में हीमोग्लोबिन 9.2 g/dL है, जो WHO के वर्गीकरण में “मध्यम” रक्ताल्पता की सीमा में आता है। आयरन की कमी एक आम कारण है, पर पुष्टि जाँच से ही होगी।">Haemoglobin of 9.2 g/dL falls in WHO's “moderate” anaemia range for women. Iron deficiency is a common cause, but only further tests can confirm it.</p>
+                <h5 data-hi="जो संकेत मिले">Signals noticed</h5>
+                <ul>
+                  <li data-hi="हीमोग्लोबिन संदर्भ सीमा (12) से नीचे">Haemoglobin below the reference of 12 g/dL</li>
+                  <li data-hi="3 महीने से थकान और भारी माहवारी">Three months of tiredness and heavy periods</li>
+                  <li data-hi="शाकाहारी आहार, जिसमें आयरन कम पड़ सकता है">Vegetarian diet, where iron intake can fall short</li>
+                </ul>
+                <h5 data-hi="क्या सुझाया जा सकता है">What can help</h5>
+                <ul>
+                  <li data-hi="डॉक्टर से फेरिटिन और CBC जैसी जाँचों के बारे में पूछें">Ask a doctor about tests such as ferritin and a full blood count</li>
+                  <li data-hi="रागी, दालें और हरी पत्तेदार सब्ज़ियाँ आहार में बढ़ाएँ, साथ में विटामिन C वाले फल">Include ragi, dals and leafy greens, with vitamin C-rich fruit alongside</li>
+                </ul>
+              </div>
+              <div class="ans-foot">
+                <span class="lbl" data-hi="स्रोत">Sources</span>
+                <span class="src"><b>ICMR-NIN</b> Dietary Guidelines for Indians</span>
+                <span class="src t2"><b>WHO</b> Anaemia fact sheet</span>
+                <span class="src t3"><b>MedlinePlus</b> Anaemia</span>
+              </div>
+              <div class="conf">
+                <span data-hi="<b>प्रासंगिकता 8/10</b> (डेमो मान): ये स्रोत इस सवाल से अच्छी तरह मेल खाते हैं">
+                <b>Relevance 8/10</b> (demo value): these sources matched this question well</span>
+                <div class="meter" aria-hidden="true"><i></i></div>
+              </div>
+            </div>
+
+            <div class="respond">
+              <p data-hi="आगे क्या करें?">What next?</p>
+              <div class="pills">
+                <button class="pill" type="button" id="btnEval" data-hi="मूल्यांकन आगे बढ़ाएँ">Proceed with evaluation</button>
+                <button class="pill" type="button" id="btnFood" data-hi="भोजन सुझाव">Iron-rich food ideas</button>
+                <button class="pill warn" type="button" id="btnEmerg" data-hi="आपातकाल का संदेश आज़माएँ">Try an emergency message</button>
+              </div>
+              <div class="reply" id="reply" hidden></div>
+              <form class="chatbox" id="chatForm" autocomplete="off">
+                <label class="sr-only" for="chatIn">Type your message</label>
+                <input id="chatIn" type="text" maxlength="200" placeholder="Type a message, e.g. “I feel breathless and my chest hurts”" data-hi-placeholder="संदेश लिखें, जैसे “साँस फूल रही है और सीने में दर्द है”" />
+                <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+              </form>
+            </div>
+          </div>
+
+          <!-- emergency state -->
+          <div class="emerg">
+            <div class="emerg-card" role="alert">
+              <div class="emerg-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/></svg><span data-hi="आपातकाल की आशंका: ASHAA यहीं रुक गया">Possible emergency: ASHAA stopped here</span></div>
+              <div class="emerg-body">
+                <h5 data-hi="अभी 112 पर कॉल करें">Call 112 now</h5>
+                <p data-hi="आपके संदेश से गंभीर स्थिति का संकेत मिलता है। एम्बुलेंस के लिए 108 मिलाएँ, या किसी को साथ लेकर नज़दीकी आपातकालीन विभाग पहुँचें। ऑनलाइन जवाब का इंतज़ार न करें, खुद गाड़ी न चलाएँ।">Your message may point to something serious. Call 108 for an ambulance, or have someone take you to the nearest emergency department. Don't wait for an online answer, and don't drive yourself.</p>
+                <div class="big-call">
+                  <a href="tel:112"><small data-hi="राष्ट्रीय आपातकालीन नंबर">National emergency</small>112</a>
+                  <a class="alt" href="tel:108"><small data-hi="एम्बुलेंस">Ambulance</small>108</a>
+                </div>
+                <p class="emerg-why" data-hi="असली ASHAA में इस रास्ते पर जानकारी खोज (retrieval) बंद रहती है और मॉडल का लिखा कोई जवाब नहीं दिखता। हर बार यही तय संदेश आता है।">In the real ASHAA this path skips retrieval and shows nothing the model wrote. It is the same fixed message every time.</p>
+              </div>
+            </div>
+            <div class="respond"><button class="pill" type="button" id="btnReset" data-hi="डेमो रीसेट करें">Reset demo</button></div>
+          </div>
+        </section>
+
+        <!-- RIGHT -->
+        <div class="right">
+          <div class="area-card area-ok">
+            <div class="area-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/></svg></span><h4 style="font-size:15.5px" data-hi="प्रभावित क्षेत्र">Affected area view</h4></div>
+            <div class="risk" data-hi="WHO श्रेणी: मध्यम">WHO band: moderate</div>
+            <h4 data-hi="संभावित आयरन-कमी रक्ताल्पता">Possible iron-deficiency anaemia</h4>
+            <p data-hi="हीमोग्लोबिन सीमा से नीचे है और थकान के लक्षणों से मेल खाता है।">Haemoglobin is below range and fits the tiredness described.</p>
+            <div class="gauge">
+              <svg viewBox="0 0 300 74" role="img" aria-label="Haemoglobin gauge: patient at 9.2 grams per decilitre, in the moderate anaemia band between 8 and 10.9">
+                <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#c62828"/><stop offset=".5" stop-color="#f29a1f"/><stop offset="1" stop-color="#0a6b4f"/></linearGradient></defs>
+                <rect x="10" y="34" width="280" height="12" rx="6" fill="url(#gg)"/>
+                <!-- scale 6..16 over x 10..290 -->
+                <g font-size="10" fill="#3d5548" font-family="Figtree,sans-serif" text-anchor="middle">
+                  <text x="66" y="66">8</text><text x="150" y="66">11</text><text x="178" y="66">12</text><text x="290" y="66">16</text>
+                </g>
+                <path d="M66 30v20M178 30v20" stroke="#fff" stroke-width="2"/>
+                <g transform="translate(101,0)"><path d="M0 28l-7-12h14z" fill="#07401f"/><rect x="-24" y="0" width="48" height="16" rx="8" fill="#07401f"/><text x="0" y="12" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="Figtree,sans-serif">9.2 g/dL</text></g>
+              </svg>
+            </div>
+            <div class="tags"><span class="tag" data-hi="थकान">Tiredness</span><span class="tag" data-hi="भारी माहवारी">Heavy periods</span><span class="tag" data-hi="कम आयरन का जोखिम">Low-iron risk</span></div>
+          </div>
+
+          <div class="area-card em area-em">
+            <div class="area-top"><span class="ico" style="background:var(--danger);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span><h4 style="font-size:15.5px" data-hi="अभी क्या करें">What to do now</h4></div>
+            <h4 style="color:var(--danger-ink)" data-hi="तुरंत मदद लें">Get help immediately</h4>
+            <p data-hi="किसी को अपने पास बुलाएँ, और पता, फ़ोन नंबर तथा लक्षण बताने के लिए तैयार रहें।">Ask someone to stay with you, and be ready to give your address, phone number and symptoms.</p>
+          </div>
+
+          <div class="rec-title recs-ok" data-hi="सुझाई गई कार्रवाइयाँ">Recommended actions</div>
+          <div class="recs recs-ok">
+            <button class="rec primary" type="button" data-act="Ask a doctor about a ferritin test and full blood count to confirm the cause. ASHAA can't confirm it from a haemoglobin value alone."><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/></svg></span><b data-hi="कारण की पुष्टि">Confirm the cause</b><span data-hi="फेरिटिन और CBC जाँच के लिए पूछें।">Ask about ferritin and CBC tests.</span></button>
+            <button class="rec" type="button" data-act="Raise iron-rich foods such as ragi, dals, chana and leafy greens, with a vitamin C source like amla or lemon. Tea or coffee right after meals can reduce iron absorption."><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 11c0-4 3-7 7-7 0 4-1 7-7 7zM5 11c0 5 3 9 7 9s7-4 7-9c-3 0-5 1-7 3-2-2-4-3-7-3z"/></svg></span><b data-hi="आहार की समीक्षा">Diet review</b><span data-hi="आयरन-समृद्ध भारतीय भोजन।">Iron-rich Indian foods.</span></button>
+            <button class="rec" type="button" data-act="Please don't start iron tablets on your own. Dose and duration depend on the cause, so speak to a doctor or pharmacist first."><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M10 7l4 6" transform="rotate(-35 12 12)"/></svg></span><b data-hi="सप्लीमेंट पर सलाह">Supplement advice</b><span data-hi="खुद शुरू न करें, पहले पूछें।">Ask first, don't self-start.</span></button>
+            <button class="rec" type="button" data-act="Track tiredness, breathlessness and heavy bleeding. If you feel faint, have chest pain or become very breathless, treat it as an emergency and call 112."><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h4l2-5 3 10 2-5h7"/></svg></span><b data-hi="लक्षणों पर नज़र">Watch symptoms</b><span data-hi="खतरे के संकेत पहचानें।">Know the warning signs.</span></button>
+          </div>
+
+          <div class="rec-title recs-em" data-hi="अभी की कार्रवाई">Right now</div>
+          <div class="recs recs-em">
+            <a class="rec danger" href="tel:112" style="text-decoration:none"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span><b data-hi="112 पर कॉल">Call 112</b><span data-hi="राष्ट्रीय आपातकालीन नंबर">National emergency number</span></a>
+            <a class="rec danger" href="tel:108" style="text-decoration:none"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15V8h11v7M14 11h4l3 3v1h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><b data-hi="108 एम्बुलेंस">108 ambulance</b><span data-hi="एम्बुलेंस बुलाएँ">Request an ambulance</span></a>
+          </div>
+        </div>
+      </div>
+      <p class="app-foot" data-hi="यह प्रदर्शन है। काल्पनिक मरीज़, नकली डेटा। उदाहरण के संदेश में आपातकाल की पहचान एक सरल कीवर्ड जाँच है; असली ASHAA में यह जाँच एक अलग मॉडल करता है।">Demonstration only: fictional patient, made-up data. The emergency trigger here is a simple keyword check; the real ASHAA runs a separate model-based guard on every message.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STANDS OUT ============ -->
+<section id="standout" class="tinted" aria-labelledby="soH">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker" data-hi="ASHAA की खासियत">Why ASHAA is different</span>
+      <h2 id="soH" data-hi="दो वादे जो हर जवाब में निभाए जाते हैं">Two promises kept on every answer</h2>
+      <p data-hi="कई AI सहायक भरोसे के साथ जवाब देते हैं। ASHAA दिखाता है कि जवाब कहाँ से आया, और जहाँ जोखिम है वहाँ अंदाज़ा लगाना छोड़ देता है।">Many AI assistants sound confident. ASHAA shows where an answer came from, and stops guessing where the risk is high.</p>
+    </div>
+    <div class="two">
+      <article class="big-card">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12a4 4 0 014 4v12H8a4 4 0 01-4-4V4z"/><path d="M8 9h8M8 13h6"/></svg></span>
+        <h3 data-hi="सही स्रोत, साफ़ हवाला">Proper sources, clearly cited</h3>
+        <p data-hi="हर उत्तर के नीचे उन दस्तावेज़ों की सूची होती है जिनका इस्तेमाल हुआ: शीर्षक, प्रकाशक, तारीख़ और लिंक। जवाब सिर्फ़ उन्हीं दस्तावेज़ों पर आधारित होता है।">Every answer lists the documents it used: title, publisher, date and link. The answer text is grounded only in those documents.</p>
+        <ol class="tiers">
+          <li><span class="n">1</span><div><b data-hi="ICMR / ICMR-NIN (भारत)">ICMR / ICMR-NIN (India)</b><span data-hi="भारतीय मार्गदर्शन और पोषण को थोड़ी प्राथमिकता, जब वह उतना ही प्रासंगिक हो।">A small priority for Indian guidance and nutrition when it is about as relevant.</span></div></li>
+          <li><span class="n">2</span><div><b>WHO · CDC · <span data-hi="शोध पत्र">journals</span></b><span data-hi="जब भारतीय स्रोत में उत्तर न मिले या दूसरा स्रोत साफ़ तौर पर बेहतर हो।">When Indian sources don't cover it, or another source is clearly better.</span></div></li>
+          <li><span class="n">3</span><div><b>MedlinePlus (US NLM)</b><span data-hi="सरल भाषा में सामान्य जानकारी।">Plain-language general information.</span></div></li>
+        </ol>
+        <p class="caveat" data-hi="<b>पर्याप्त जानकारी न हो तो?</b> ASHAA साफ़ कहता है कि उसके पास पर्याप्त चिकित्सा जानकारी नहीं है, बजाय अंदाज़ा लगाने के।"><b>Not enough evidence?</b> ASHAA says it doesn't have sufficient medical information instead of guessing.</p>
+      </article>
+
+      <article class="big-card em-card">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/></svg></span>
+        <h3 data-hi="आपातकाल की पहचान, तय जवाब">Emergencies flagged, fixed reply</h3>
+        <p data-hi="हर संदेश सबसे पहले आपातकाल जाँच से गुज़रता है। गंभीर संकेत मिलने पर जानकारी खोज छोड़ दी जाती है और 112 / 108 वाला तय संदेश दिखता है।">Every message passes an emergency check first. If it's flagged, retrieval is skipped and a fixed 112 / 108 message is shown.</p>
+        <ul class="steps">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-hi="<b>जानबूझकर सतर्क:</b> संदेह की स्थिति में चेतावनी दी जाती है, क्योंकि छूटा हुआ आपातकाल ज़्यादा बुरा है।"><b>Biased to flag:</b> a missed emergency is far worse than an unnecessary warning.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-hi="<b>पिछले संदेश भी गिने जाते हैं:</b> “अब भी है, क्या करूँ?” को पहले बताए सीने के दर्द के साथ जोड़कर देखा जाता है।"><b>Earlier messages count:</b> “it's still there, what do I do?” is read together with the chest pain mentioned before.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-hi="<b>मॉडल का लिखा कुछ नहीं:</b> इस रास्ते पर सिर्फ़ पहले से लिखा संदेश दिखता है।"><b>Nothing the model writes:</b> only the pre-written message appears on this path.</span></li>
+        </ul>
+        </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MEASURED ============ -->
+<section id="proof" aria-labelledby="pfH">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker" data-hi="परीक्षण">Testing</span>
+      <h2 id="pfH" data-hi="दावा नहीं, मापा हुआ">Measured, not promised</h2>
+      <p data-hi="आपातकाल जाँच को 469 कृत्रिम मामलों पर परखा गया। ये आँकड़े उत्साहजनक हैं, पर सुरक्षा की गारंटी नहीं।">The emergency check was tested on 469 synthetic cases. The numbers are encouraging, not a safety guarantee.</p>
+    </div>
+    <div class="car" id="car" tabindex="0" role="region" aria-label="Test results, scroll horizontally">
+      <article class="mcard"><b class="num">128/129</b><h3 data-hi="स्पष्ट आपातकाल पहचाने गए">clear emergencies flagged</h3><p data-hi="रिकॉल 99.2% (95% अंतराल 95.7–99.9%), बंद परीक्षण-आधे पर।">Recall 99.2% (95% interval 95.7–99.9%) on the frozen test half.</p></article>
+      <article class="mcard"><b class="num">9/9</b><h3 data-hi="पिछले संदेशों के साथ फ़ॉलो-अप पहचाने गए">follow-ups flagged with earlier messages</h3><p data-hi="पिछले संदेशों के बिना सिर्फ़ 3/9। इसीलिए ASHAA पिछले तीन संदेश भी देखता है।">Only 3 of 9 without them, which is why ASHAA also reads your last three messages.</p></article>
+      <article class="mcard"><b class="num">2/55</b><h3 data-hi="कठिन नकारात्मक मामलों पर अनावश्यक चेतावनी">hard negatives flagged unnecessarily</h3><p data-hi="दोनों “जिम के बाद हल्का सीने का दर्द” थे। ASHAA जानबूझकर सतर्क रहता है।">Both were “mild chest pain after the gym”. ASHAA is deliberately biased to flag.</p></article>
+      <article class="mcard"><b class="num">469</b><h3 data-hi="कृत्रिम, मानव-समीक्षित मामले">synthetic, human-reviewed cases</h3><p data-hi="एक छोटे मॉडल ने लिखे और प्रोजेक्ट-स्वामी ने जाँचे, किसी चिकित्सक ने नहीं। हिन्दी/हिंग्लिश के नमूने कम हैं।">Written by a smaller model and reviewed by the project owner, not a clinician. Hindi and Hinglish samples are small.</p></article>
+    </div>
+    <div class="car-ctl">
+      <button class="car-btn" type="button" id="carPrev" aria-label="Previous result"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="car-btn" type="button" id="carNext" aria-label="Next result"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY WE BUILT IT ============ -->
+<!-- DRAFT COPY: written from the README's goals, not a founder story. Edit freely. -->
+<section id="why" class="why" aria-labelledby="whyH">
+  <div class="wrap">
+    <span class="kicker" data-hi="हमने ASHAA क्यों बनाया">Why we built ASHAA</span>
+    <h2 id="whyH" class="why-h" data-hi="आपके पास रिपोर्ट है, पर्ची है, और व्हाट्सऐप पर आई सलाह भी।">You have the report. The prescription. The forwarded advice on WhatsApp.</h2>
+    <p class="why-p" data-hi="फिर भी ऑनलाइन जवाब शायद ही बताते हैं कि वे कहाँ से आए। और जब मामला गंभीर हो, तब कोई चैटबॉट अंदाज़ा लगाए, यह ठीक नहीं।">Yet online answers rarely say where they came from. And when something is serious, a chatbot should not be guessing.</p>
+    <p class="why-p" data-hi="इसलिए हमने ASHAA बनाया: भारतीय मार्गदर्शन पहले, हर जवाब का स्रोत साफ़, और आपातकाल के संकेत पर सीधा रुकना। ताकि हर कदम आपको समझ आए।">So we built ASHAA: Indian guidance first, every answer sourced, and a hard stop when something sounds like an emergency. So every step makes sense.</p>
+  </div>
+</section>
+
+<!-- ============ HOW IT'S BUILT ============ -->
+<section id="tech" aria-labelledby="tcH">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker" data-hi="अंदर की बात">Under the hood</span>
+      <h2 id="tcH" data-hi="ASHAA कैसे बना है">How ASHAA is built</h2>
+    </div>
+    <div class="tech" aria-label="How it is built">
+      <div><b data-hi="जानकारी खोज (RAG)">Retrieval (RAG)</b><span data-hi="20 निकटतम अंश, फिर gpt-4o हर अंश को 0–10 अंक देता है; 4 से कम हटाए जाते हैं।">Top 20 chunks, each scored 0–10 by gpt-4o; anything below 4 is dropped.</span></div>
+      <div><b data-hi="सुरक्षा जाँच">Safety guard</b><span data-hi="हर संदेश पर आपातकाल जाँच, तय जवाब के साथ।">Emergency check on every message, with a fixed reply.</span></div>
+      <div><b data-hi="मेमोरी">Conversation memory</b><span data-hi="हाल की बातचीत निजी रूप से सहेजी जाती है, 30 दिन बाद अपने-आप मिटती है।">Recent turns stored privately, deleted automatically after 30 days.</span></div>
+      <div><b data-hi="API सुरक्षा">API guardrails</b><span data-hi="API कुंजी, दर-सीमा और मासिक खर्च-सीमा।">API key, rate limits and a monthly spend cap.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOURCES / PRIVACY ============ -->
+<section id="sources" aria-labelledby="sH">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker" data-hi="स्रोत और लाइसेंस">Sources &amp; licensing</span>
+      <h2 id="sH" data-hi="हम किन पर भरोसा करते हैं, और किन शर्तों पर">What we rely on, and on what terms</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th data-hi="स्रोत">Source</th><th data-hi="किसलिए">Used for</th><th data-hi="शर्तें संक्षेप में">Terms in short</th></tr></thead>
+        <tbody>
+          <tr><td>ICMR / ICMR-NIN (India)</td><td data-hi="स्तर 1: मार्गदर्शन और पोषण">Tier 1 guidance and nutrition</td><td data-hi="सार्वजनिक जानकारी के लिए प्रकाशित; स्रोत के उल्लेख के साथ">Published for public information; reproduction with acknowledgement</td></tr>
+          <tr><td>WHO fact sheets</td><td data-hi="स्तर 2">Tier 2</td><td>CC BY-NC-SA 3.0 IGO</td></tr>
+          <tr><td>Indian vitamin D consensus (Kalra et al., IJEM, 2025)</td><td data-hi="स्तर 2">Tier 2</td><td>CC BY-NC-SA 4.0</td></tr>
+          <tr><td>CDC</td><td data-hi="स्तर 2">Tier 2</td><td data-hi="अमेरिकी सरकारी कार्य, आम तौर पर सार्वजनिक डोमेन">US government work, generally public domain</td></tr>
+          <tr><td>MedlinePlus (US NLM)</td><td data-hi="स्तर 3">Tier 3</td><td data-hi="अमेरिकी सरकारी कार्य, आम तौर पर सार्वजनिक डोमेन">US government work, generally public domain</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="notice" data-hi="<b>गैर-व्यावसायिक प्रदर्शन।</b> ASHAA एक पोर्टफ़ोलियो डेमो है। कुछ स्रोतों के गैर-व्यावसायिक लाइसेंस के कारण इसे अनुमति के बिना व्यावसायिक सेवा के रूप में नहीं दिया जा सकता।"><b>Non-commercial demo.</b> ASHAA is a portfolio project. Because some sources carry non-commercial licences, it must not be offered as a commercial service without permission from the rights holders.</p>
+
+    <div class="priv">
+      <div><b data-hi="हर आगंतुक के लिए निजी">Private per visitor</b><span data-hi="बातचीत की पहचान हैश की जाती है, कोई दूसरा उसे नहीं देख सकता।">Conversation ids are hashed; nobody else can read yours.</span></div>
+      <div><b data-hi="क्या सहेजा जाता है">What's stored</b><span data-hi="सिर्फ़ आपके संदेश और आपको दिखे जवाब। अपलोड की गई फ़ाइलें नहीं।">Only your messages and the answers you saw. No uploaded files.</span></div>
+      <div><b data-hi="30 दिन बाद मिटता है">Deleted after 30 days</b><span data-hi="निष्क्रिय बातचीत अपने-आप हट जाती है।">Idle conversations are removed automatically.</span></div>
+      <div><b data-hi="आप मिटा सकते हैं">You can erase it</b><span data-hi="किसी भी बातचीत को मिटाने का विकल्प मौजूद है।">A delete option exists for any conversation.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="tinted" aria-labelledby="qH">
+  <div class="wrap">
+    <div class="head"><span class="kicker">FAQ</span><h2 id="qH" data-hi="अक्सर पूछे जाने वाले सवाल">Questions people ask</h2></div>
+    <div class="faq">
+      <details><summary data-hi="क्या ASHAA डॉक्टर की जगह ले सकता है?">Can ASHAA replace a doctor?</summary><div class="ans-t" data-hi="नहीं। ASHAA सामान्य स्वास्थ्य जानकारी देता है, निदान या इलाज नहीं। आपातकाल में 112 (एम्बुलेंस 108) पर कॉल करें।">No. ASHAA gives general health information, not diagnosis or treatment. In an emergency call 112 (108 for an ambulance).</div></details>
+      <details><summary data-hi="जवाब किन स्रोतों से आते हैं?">Where do the answers come from?</summary><div class="ans-t" data-hi="चुने हुए चिकित्सा दस्तावेज़ों से: ICMR पहले, फिर WHO, CDC और शोध पत्र, फिर MedlinePlus। हर जवाब के नीचे उनकी सूची दिखती है।">From a curated set of medical documents: ICMR first, then WHO, CDC and journals, then MedlinePlus. The list appears under every answer.</div></details>
+      <details><summary data-hi="क्या ASHAA हर आपातकाल पकड़ लेता है?">Does it catch every emergency?</summary><div class="ans-t" data-hi="नहीं, और हम ऐसा दावा नहीं करते। हमारे परीक्षण में 129 में से 128 स्पष्ट आपातकाल पहचाने गए, पर वे कृत्रिम मामले थे। गंभीर लगे तो खुद ही 112 पर कॉल करें।">No, and we don't claim it does. In our test, 128 of 129 clear emergencies were flagged, but those were synthetic cases. If something feels serious, call 112 yourself.</div></details>
+      <details><summary data-hi="क्या यह निःशुल्क है?">Is it free to use?</summary><div class="ans-t" data-hi="यह एक गैर-व्यावसायिक पोर्टफ़ोलियो डेमो है, और इसकी मासिक खर्च-सीमा तय है। सीमा पूरी होने पर अगले महीने तक सेवा रुक सकती है।">It's a non-commercial portfolio demo with a monthly spending cap. If the cap is used up, the service pauses until the next period.</div></details>
+      <details><summary data-hi="क्या मेरी रिपोर्ट सहेजी जाती है?">Are my reports saved?</summary><div class="ans-t" data-hi="नहीं। केवल आपके संदेश और दिखाए गए जवाब सहेजे जाते हैं, अपलोड की गई फ़ाइलें नहीं, और वे 30 दिन बाद मिट जाते हैं।">No. Only your messages and the answers shown are kept, never uploaded files, and they are deleted after 30 days.</div></details>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Get started">
+  <div class="wrap">
+    <div class="cta">
+      <h2 data-hi="सही स्रोत के साथ स्वास्थ्य जानकारी समझने की शुरुआत यहीं से।">Understand your health information, with the sources in plain sight.</h2>
+      <p data-hi="सवाल पूछें, अपनी रिपोर्ट देखें, और हर जवाब के पीछे का स्रोत जानें।">Ask questions, read your reports, and see the sources behind every answer.</p>
+      <a class="btn btn-primary" href="#demo" data-hi="डेमो फिर से देखें">Try the demo again</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo_asha.png" alt="" />ASHAA</a>
+    <p data-hi="ASHAA एक सूचना सहायक है, पेशेवर चिकित्सा देखभाल का विकल्प नहीं। आपातकाल में 112 (एम्बुलेंस 108) पर कॉल करें।">ASHAA is an informational assistant, not a substitute for professional medical care. In an emergency, call 112 (ambulance 108).</p>
+    <p data-hi="गैर-व्यावसायिक पोर्टफ़ोलियो डेमो · इस पेज पर मरीज़ और आँकड़े काल्पनिक हैं।">Non-commercial portfolio demo · Patient and figures in the dashboard are fictional.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  /* ---------- English / Hindi toggle ---------- */
+  const i18n = $$('[data-hi]');
+  i18n.forEach(el => { el.dataset.en = el.innerHTML; });
+  const ph = $('#chatIn');
+  ph.dataset.en = ph.getAttribute('placeholder');
+  const langBtn = $('#langBtn');
+  let lang = 'en';
+  try { lang = localStorage.getItem('ashaa-lang') === 'hi' ? 'hi' : 'en'; } catch (e) {}
+  function applyLang() {
+    const hi = lang === 'hi';
+    i18n.forEach(el => { el.innerHTML = hi ? el.dataset.hi : el.dataset.en; });
+    ph.setAttribute('placeholder', hi ? ph.dataset.hiPlaceholder : ph.dataset.en);
+    document.documentElement.lang = hi ? 'hi' : 'en';
+    langBtn.textContent = hi ? 'English' : 'हिन्दी';
+    langBtn.setAttribute('aria-pressed', String(hi));
+    langBtn.setAttribute('aria-label', hi ? 'Switch language to English' : 'Switch language to Hindi');
+    $$('[data-ask]').forEach(b => { b.textContent = hi && b.dataset.askHi ? b.dataset.askHi : b.dataset.ask; });
+    renderVital(currentVital);
+    setStatus();
+    if (window.__ashaaChatLang) window.__ashaaChatLang();
+  }
+  langBtn.addEventListener('click', () => {
+    lang = lang === 'en' ? 'hi' : 'en';
+    try { localStorage.setItem('ashaa-lang', lang); } catch (e) {}
+    applyLang();
+  });
+  const t = (en, hi) => (lang === 'hi' ? hi : en);
+
+  /* ---------- vitals chart ---------- */
+  const V = {
+    bp:   { name: ['Blood pressure', 'रक्तचाप'], val: '108/68', unit: 'mmHg', status: ['Normal', 'सामान्य'],
+            pairs: [[112,70],[118,74],[110,68],[122,78],[108,66],[116,72],[110,70],[120,76],[106,66],[114,72],[118,74],[108,68],[112,70],[108,68]] },
+    hr:   { name: ['Heart rate', 'हृदय गति'], val: '96', unit: 'bpm', status: ['Normal', 'सामान्य'],
+            pairs: [[78,92],[80,96],[76,90],[82,98],[78,94],[84,100],[80,96],[76,92],[82,98],[84,102],[80,96],[78,94],[82,98],[84,96]] },
+    spo2: { name: ['SpO₂', 'SpO₂'], val: '98', unit: '%', status: ['Normal', 'सामान्य'],
+            pairs: [[96,99],[97,99],[96,98],[97,99],[96,99],[97,98],[96,99],[97,99],[96,98],[97,99],[96,99],[97,98],[96,99],[97,98]] },
+    temp: { name: ['Temperature', 'तापमान'], val: '98.2', unit: '°F', status: ['Normal', 'सामान्य'],
+            pairs: [[97.6,98.4],[97.8,98.6],[97.6,98.2],[97.8,98.8],[97.6,98.4],[97.8,98.4],[97.6,98.2],[97.8,98.6],[97.6,98.4],[97.8,98.4],[97.6,98.2],[97.8,98.6],[97.6,98.4],[97.8,98.2]] }
+  };
+  let currentVital = 'bp';
+  function renderVital(key) {
+    currentVital = key;
+    const v = V[key];
+    $('#vVal').textContent = v.val;
+    $('#vUnit').textContent = v.unit;
+    $('#vStatus').textContent = t(v.status[0], v.status[1]);
+    const all = v.pairs.flat(), min = Math.min(...all), max = Math.max(...all);
+    const y = n => 74 - ((n - min) / (max - min || 1)) * 62;
+    const n = v.pairs.length, step = 232 / (n - 1);
+    let s = '';
+    v.pairs.forEach(([a, b], i) => {
+      const x = 14 + i * step, hi = Math.max(a, b), lo = Math.min(a, b);
+      s += `<line x1="${x}" x2="${x}" y1="${y(hi)}" y2="${y(lo)}" stroke="#a8dfcc" stroke-width="3" stroke-linecap="round"/>`;
+      s += `<circle cx="${x}" cy="${y(hi)}" r="4" fill="#0a6b4f"/><circle cx="${x}" cy="${y(lo)}" r="4" fill="#fff" stroke="#0a6b4f" stroke-width="2"/>`;
+    });
+    const chart = $('#chart');
+    chart.innerHTML = s;
+    const rng = `${min}–${max} ${v.unit}`;
+    const note = t(`Last 14 days, range ${rng}. Demo data.`, `पिछले 14 दिन, सीमा ${rng}। डेमो डेटा।`);
+    $('#vNote').textContent = note;
+    chart.setAttribute('aria-label', `${t(v.name[0], v.name[1])}: ${v.val} ${v.unit}. ${note}`);
+    $$('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === key)));
+  }
+  $$('.tab').forEach(b => b.addEventListener('click', () => renderVital(b.dataset.v)));
+
+  /* ---------- demo state ---------- */
+  const app = $('#app');
+  const statusText = $('#statusText');
+  function setStatus() {
+    const em = app.dataset.state === 'emergency';
+    statusText.textContent = em ? t('Emergency', 'आपातकाल') : t('Needs review', 'समीक्षा ज़रूरी');
+  }
+  function say(msg) { const r = $('#reply'); r.hidden = false; r.textContent = msg; }
+  function setEmergency(on) {
+    app.dataset.state = on ? 'emergency' : 'normal';
+    setStatus();
+    if (on) { const c = $('.emerg-card'); c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  }
+  $('#btnEmerg').addEventListener('click', () => setEmergency(true));
+  $('#btnReset').addEventListener('click', () => { setEmergency(false); $('#reply').hidden = true; $('#chatIn').value = ''; });
+  $('#btnEval').addEventListener('click', () => say(t(
+    'Next step (demo): share the full blood count with a doctor and ask whether ferritin, B12 and folate should be checked. ASHAA does not diagnose.',
+    'अगला कदम (डेमो): पूरी रक्त-गणना डॉक्टर को दिखाएँ और पूछें कि फेरिटिन, B12 और फोलेट की जाँच ज़रूरी है या नहीं। ASHAA निदान नहीं करता।')));
+  $('#btnFood').addEventListener('click', () => say(t(
+    'Ideas (demo): ragi roti or porridge, rajma, chana, moong and masoor dal, palak, methi, til and jaggery in moderation. Add amla, lemon or guava for vitamin C.',
+    'सुझाव (डेमो): रागी की रोटी या दलिया, राजमा, चना, मूँग और मसूर दाल, पालक, मेथी, तिल और सीमित मात्रा में गुड़। विटामिन C के लिए आँवला, नींबू या अमरूद लें।')));
+  $$('.rec[data-act]').forEach(b => b.addEventListener('click', () => { say(b.dataset.act); $('#reply').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }));
+
+  // Demo-only keyword check. The real guard is a separate model-based check.
+  const EM = /(chest pain|chest hurts|heart attack|can'?t breathe|cannot breathe|breathless|unconscious|passed out|seizure|stroke|bleeding heavily|suicid|overdose|poison|सीने|सांस|साँस|बेहोश|दौरा|ख़ून|खून)/i;
+  $('#chatForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = $('#chatIn').value.trim();
+    if (!v) return;
+    if (EM.test(v)) { setEmergency(true); return; }
+    say(t('Demo: in the real ASHAA this message first goes through the emergency check, then retrieval, and the answer lists its sources.',
+          'डेमो: असली ASHAA में यह संदेश पहले आपातकाल जाँच से गुज़रता है, फिर जानकारी खोज होती है, और जवाब के साथ स्रोत दिखते हैं।'));
+  });
+
+  /* ---------- Memora-style extras: reveal, 3D tilt, carousel ---------- */
+  document.documentElement.classList.add('js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reveals = $$('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+    reveals.forEach(el => io.observe(el));
+  } else { reveals.forEach(el => el.classList.add('in')); }
+
+  const stage = $('#stage');
+  if (stage && !reduce && matchMedia('(pointer: fine)').matches) {
+    stage.addEventListener('pointermove', e => {
+      const r = stage.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      stage.style.setProperty('--ry', (x * 18 - 4).toFixed(1) + 'deg');
+      stage.style.setProperty('--rx', (4 - y * 12).toFixed(1) + 'deg');
+      stage.style.setProperty('--px', (x * -22).toFixed(1) + 'px');
+      stage.style.setProperty('--py', (y * -14).toFixed(1) + 'px');
+    });
+    stage.addEventListener('pointerleave', () => ['--ry', '--rx', '--px', '--py'].forEach(p => stage.style.removeProperty(p)));
+  }
+
+  const car = $('#car');
+  if (car) {
+    const step = () => (car.querySelector('.mcard').offsetWidth + 18);
+    $('#carPrev').addEventListener('click', () => car.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));
+    $('#carNext').addEventListener('click', () => car.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
+  }
+
+  /* ---------- live chat (talks to the web gateway: /api/chat) ---------- */
+  (function initChat() {
+    const app = $('#chatApp'); if (!app) return;
+    const API = (($('meta[name="ashaa-api"]') || {}).content || '').replace(/\/$/, '');
+    const log = $('#chatLog'), form = $('#composer'), input = $('#msgIn'), sendBtn = $('#sendBtn');
+    const fileIn = $('#fileIn'), chip = $('#fileChip'), chipName = $('#fileName'), drop = $('#drop'), startersEl = $('#starters');
+    const MAX_BYTES = 5 * 1024 * 1024, TYPES = ['application/pdf', 'image/png', 'image/jpeg'];
+    let mode = 'ask', busy = false, file = null, online = null, hasConversation = false;
+
+    const newThread = () => 'web' + (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, '') : Math.random().toString(36).slice(2) + Date.now().toString(36)).slice(0, 40);
+    let threadId = null;
+    try { threadId = sessionStorage.getItem('ashaa-thread'); } catch (e) {}
+    if (!threadId || !/^[A-Za-z0-9_-]{8,64}$/.test(threadId)) { threadId = newThread(); try { sessionStorage.setItem('ashaa-thread', threadId); } catch (e) {} }
+
+    /* ----- safe rendering: everything is escaped first, then a tiny markdown subset is applied ----- */
+    const esc = x => String(x == null ? '' : x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const inline = x => esc(x)
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/(^|[\s(])_(.+?)_(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>');
+    function md(text) {
+      let html = '', list = null, para = [];
+      const flushP = () => { if (para.length) { html += '<p>' + para.join('<br>') + '</p>'; para = []; } };
+      const closeL = () => { if (list) { html += '</' + list + '>'; list = null; } };
+      String(text || '').replace(/\r/g, '').split('\n').forEach(raw => {
+        const line = raw.trimEnd(); let m;
+        if (!line.trim()) { flushP(); closeL(); return; }
+        if ((m = line.match(/^\s*[-*•]\s+(.*)$/))) { flushP(); if (list !== 'ul') { closeL(); html += '<ul>'; list = 'ul'; } html += '<li>' + inline(m[1]) + '</li>'; return; }
+        if ((m = line.match(/^\s*\d+[.)]\s+(.*)$/))) { flushP(); if (list !== 'ol') { closeL(); html += '<ol>'; list = 'ol'; } html += '<li>' + inline(m[1]) + '</li>'; return; }
+        if ((m = line.match(/^#{1,4}\s+(.*)$/))) { flushP(); closeL(); html += '<p><strong>' + inline(m[1]) + '</strong></p>'; return; }
+        closeL(); para.push(inline(line));
+      });
+      flushP(); closeL(); return html;
+    }
+    const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+    const toEnd = () => { log.scrollTop = log.scrollHeight; };
+    function add(node) { log.appendChild(node); toEnd(); return node; }
+
+    /* ----- strings ----- */
+    const S = {
+      hello: () => t('Namaste! I\'m ASHAA. Ask me a health or nutrition question, or switch to “Lab report” and attach yours. I\'ll show the sources behind every answer.',
+                     'नमस्ते! मैं ASHAA हूँ। स्वास्थ्य या पोषण का कोई भी सवाल पूछें, या “लैब रिपोर्ट” चुनकर अपनी रिपोर्ट जोड़ें। हर जवाब के साथ मैं स्रोत दिखाऊँगी।'),
+      ph: () => mode === 'lab' ? t('Add a question about your report (optional)…', 'रिपोर्ट के बारे में सवाल जोड़ें (वैकल्पिक)…') : t('Ask about a condition, a food, a report…', 'किसी बीमारी, भोजन या रिपोर्ट के बारे में पूछें…'),
+      looking: () => t('ASHAA is looking this up…', 'ASHAA जानकारी खोज रही है…'),
+      reading: () => t('ASHAA is reading your report…', 'ASHAA आपकी रिपोर्ट पढ़ रही है…'),
+      sources: () => t('Sources', 'स्रोत'),
+      more: () => t('I need a bit more information to answer this well. Could you clarify?', 'इसका अच्छा जवाब देने के लिए मुझे थोड़ी और जानकारी चाहिए। क्या आप स्पष्ट कर सकते हैं?'),
+      offline: () => t('I can\'t reach ASHAA\'s backend right now. The live chat needs the backend and the web gateway running. You can still explore the dashboard demo below.', 'अभी ASHAA के बैकएंड से संपर्क नहीं हो पा रहा। लाइव चैट के लिए बैकएंड और वेब गेटवे चालू होने चाहिए। आप नीचे का डैशबोर्ड डेमो देख सकते हैं।'),
+      timeout: () => t('That took too long. Please try again.', 'इसमें बहुत समय लग गया। कृपया फिर कोशिश करें।'),
+      config: () => t('ASHAA\'s backend refused this request: the website is not configured with a valid key. Please tell the site owner.', 'ASHAA के बैकएंड ने अनुरोध अस्वीकार कर दिया: वेबसाइट में सही कुंजी सेट नहीं है। कृपया साइट-स्वामी को बताएँ।'),
+      generic: s => t('The server returned an error (' + s + '). Please try again.', 'सर्वर से त्रुटि मिली (' + s + ')। कृपया फिर कोशिश करें।'),
+      bigfile: () => t('That file is too large (maximum 5 MB).', 'फ़ाइल बहुत बड़ी है (अधिकतम 5 MB)।'),
+      badtype: () => t('Please attach a PDF, PNG or JPEG.', 'कृपया PDF, PNG या JPEG जोड़ें।'),
+      cancelled: () => t('Okay, I\'ve cancelled that calculation.', 'ठीक है, मैंने वह गणना रद्द कर दी।'),
+      forgotten: () => t('Chat cleared. Your conversation was deleted.', 'चैट साफ़ हो गई। आपकी बातचीत मिटा दी गई।'),
+      wait: s => t(' (try again in about ' + s + ' seconds)', ' (लगभग ' + s + ' सेकंड बाद फिर कोशिश करें)'),
+    };
+    const STARTERS = {
+      ask: () => lang === 'hi'
+        ? ['उच्च रक्तचाप में कौन-से भोजन मदद करते हैं?', 'डायबिटीज़ क्या है और इसे कैसे संभालते हैं?', 'मेरा BMR निकालें: 30 साल, पुरुष, 75 किग्रा, 178 सेमी, मध्यम सक्रिय', 'क्या रागी एनीमिया में फ़ायदेमंद है?']
+        : ['What foods help manage high blood pressure?', 'What is diabetes and how is it usually managed?', 'Calculate my BMR: 30-year-old male, 75 kg, 178 cm, moderately active', 'Is ragi good for anaemia?'],
+      lab: () => lang === 'hi'
+        ? ['इस रिपोर्ट को आसान भाषा में समझाइए', 'मेरे कौन-से मान सामान्य सीमा से बाहर हैं?']
+        : ['Explain this report in simple words', 'Which of my values are outside the normal range?'],
+    };
+
+    /* ----- status ----- */
+    async function checkHealth() {
+      const st = $('#chatStatus');
+      try { const r = await fetch(API + '/api/health', { cache: 'no-store' }); online = r.ok; } catch (e) { online = false; }
+      st.className = online ? 'st-live' : 'st-off';
+      st.textContent = online ? t('Live', 'लाइव') : t('Offline: backend not running', 'ऑफ़लाइन: बैकएंड चालू नहीं है');
+      return online;
+    }
+
+    /* ----- UI state ----- */
+    function renderStarters() {
+      startersEl.innerHTML = '';
+      if (hasConversation) return;
+      STARTERS[mode]().forEach(q => { const b = el('button'); b.type = 'button'; b.textContent = q; b.addEventListener('click', () => { input.value = q; if (mode === 'lab' && !file) { fileIn.click(); return; } submit(); }); startersEl.appendChild(b); });
+    }
+    function setMode(m) {
+      mode = m;
+      $$('.modes button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === m)));
+      drop.hidden = m !== 'lab';
+      input.placeholder = S.ph();
+      renderStarters();
+    }
+    function setFile(f) {
+      if (f) {
+        if (f.size > MAX_BYTES) { add(el('div', 'cm note', esc(S.bigfile()))); return; }
+        if (!TYPES.includes(f.type)) { add(el('div', 'cm note', esc(S.badtype()))); return; }
+      }
+      file = f || null;
+      chip.hidden = !file; chipName.textContent = file ? file.name : '';
+      if (file && mode !== 'lab') setMode('lab');
+    }
+    function greet() { log.innerHTML = ''; hasConversation = false; add(el('div', 'cm bot', '<p>' + esc(S.hello()) + '</p>')).dataset.greet = '1'; renderStarters(); }
+
+    /* ----- network ----- */
+    async function post(fd) {
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 125000);
+      try {
+        const r = await fetch(API + '/api/chat', { method: 'POST', body: fd, signal: ctl.signal, credentials: 'same-origin' });
+        let j = null; try { j = await r.json(); } catch (e) {}
+        if (!r.ok) throw { status: r.status, detail: j && j.detail, retry: r.headers.get('retry-after') };
+        return j;
+      } finally { clearTimeout(timer); }
+    }
+    function explain(e) {
+      if (e && e.name === 'AbortError') return S.timeout();
+      if (e && e.status) {
+        const d = typeof e.detail === 'string' ? e.detail : '';
+        if (e.status === 429) return (d || t('Too many requests.', 'बहुत अधिक अनुरोध।')) + (e.retry && /^\d+$/.test(e.retry) ? S.wait(e.retry) : '');
+        if (e.status === 401 || e.status === 403) return S.config();
+        if (e.status === 502 && /not reachable/i.test(d)) return S.offline();
+        if ([400, 411, 413, 415, 502, 503, 504].includes(e.status) && d) return d;
+        return S.generic(e.status);
+      }
+      return S.offline();
+    }
+
+    /* ----- render a backend reply ----- */
+    function sourcesNode(citations) {
+      const wrap = el('div', 'srcs'); wrap.appendChild(el('span', 'lbl', esc(S.sources())));
+      const seen = new Set();                                   // the backend can cite two passages of one document: show it once
+      citations = citations.filter(c => { const k = (c.url || '') + '|' + (c.title || ''); if (seen.has(k)) return false; seen.add(k); return true; });
+      citations.forEach((c, i) => {
+        const label = [c.title, c.author, c.date].filter(Boolean).join(' · ') || c.url || '';
+        const safe = /^https?:\/\//i.test(c.url || '');
+        const a = el(safe ? 'a' : 'span', 'src', '<b>' + (i + 1) + '</b> ' + esc(label.length > 70 ? label.slice(0, 67) + '…' : label));
+        if (safe) { a.href = c.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.title = label; }
+        wrap.appendChild(a);
+      });
+      return wrap;
+    }
+    function labTable(values) {
+      const rows = values.map(v => {
+        const val = v.unit ? v.value + ' ' + v.unit : v.value, f = String(v.flag || '').toUpperCase();
+        let badge;
+        if (v.uncertain) badge = '<span class="flagb un">' + esc(t('unclear: please verify', 'अस्पष्ट: कृपया जाँचें')) + '</span>';
+        else badge = '<span class="flagb ' + (f === 'HIGH' ? 'hi' : f === 'LOW' ? 'lo' : '') + '">' + esc(v.flag || '-') + '</span>';
+        return '<tr><td>' + esc(v.test_name) + '</td><td>' + esc(val) + '</td><td>' + esc(v.reference_range || '-') + '</td><td>' + badge + '</td></tr>';
+      }).join('');
+      return '<div class="tbl"><table><thead><tr><th>' + esc(t('Test', 'जाँच')) + '</th><th>' + esc(t('Value', 'मान')) + '</th><th>' + esc(t('Reference', 'संदर्भ सीमा')) + '</th><th>' + esc(t('Flag', 'स्थिति')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    }
+    function renderEmergency(p) {
+      const n = el('div', 'cm bot wide', '');
+      n.innerHTML = '<div class="emerg-card" role="alert"><div class="emerg-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/></svg><span>' + esc(t('This may be an emergency', 'यह आपातकाल हो सकता है')) + '</span></div><div class="emerg-body">' + md(p.answer) +
+        '<div class="big-call"><a href="tel:112"><small>' + esc(t('National emergency', 'राष्ट्रीय आपातकालीन')) + '</small>112</a><a class="alt" href="tel:108"><small>' + esc(t('Ambulance', 'एम्बुलेंस')) + '</small>108</a></div></div></div>';
+      add(n);
+    }
+    function renderConfirm(p) {
+      const args = p.proposed_args || {};
+      const n = el('div', 'cm bot wide confirm', '<b class="t">' + esc(t('Before I run this, please confirm', 'चलाने से पहले कृपया पुष्टि करें')) + '</b><div class="tool">' + esc(p.proposed_tool || '') + '</div>');
+      const grid = el('div', 'grid'), inputs = {};
+      Object.keys(args).forEach((k, i) => {
+        const id = 'cf' + Date.now() + i, box = el('div');
+        box.innerHTML = '<label for="' + id + '">' + esc(k) + '</label>';
+        const inp = el('input'); inp.id = id; inp.value = String(args[k]); if (typeof args[k] === 'number') inp.inputMode = 'decimal';
+        inputs[k] = inp; box.appendChild(inp); grid.appendChild(box);
+      });
+      n.appendChild(grid);
+      const acts = el('div', 'acts'), ok = el('button', 'btn btn-primary btn-sm', esc(t('Run with these values', 'इन मानों के साथ चलाएँ'))), no = el('button', 'btn btn-ghost btn-sm', esc(t('Cancel', 'रद्द करें')));
+      ok.type = no.type = 'button'; acts.append(ok, no); n.appendChild(acts);
+      ok.addEventListener('click', () => {
+        const out = {};
+        Object.keys(args).forEach(k => { const raw = inputs[k].value.trim(); out[k] = typeof args[k] === 'number' ? (raw === '' || isNaN(Number(raw)) ? args[k] : Number(raw)) : raw; });
+        n.classList.add('done'); run({ approved: out });
+      });
+      no.addEventListener('click', () => { n.classList.add('done'); add(el('div', 'cm note', esc(S.cancelled()))); });
+      add(n); inputs[Object.keys(inputs)[0]] && inputs[Object.keys(inputs)[0]].focus({ preventScroll: true });
+    }
+    function render(p) {
+      if (p.kind === 'emergency') return renderEmergency(p);
+      if (p.kind === 'awaiting_confirmation') return renderConfirm(p);
+      const n = el('div', 'cm bot' + (p.kind === 'lab_report' ? ' wide' : ''), md(p.answer));
+      if (p.kind === 'lab_report' && p.lab_values && p.lab_values.length) n.insertAdjacentHTML('beforeend', labTable(p.lab_values));
+      if (p.citations && p.citations.length) n.appendChild(sourcesNode(p.citations));
+      if (p.needs_more_info) n.appendChild(el('div', 'more', esc(S.more())));
+      add(n);
+    }
+
+    /* ----- send ----- */
+    async function run({ query, f, approved }) {
+      busy = true; sendBtn.disabled = true;
+      const typing = add(el('div', 'cm bot', '<span class="typing" aria-live="polite"><i></i><i></i><i></i><span>' + esc(f ? S.reading() : S.looking()) + '</span></span>'));
+      const fd = new FormData(); fd.append('thread_id', threadId);
+      if (query) fd.append('query', query);
+      if (f) fd.append('file', f, f.name);
+      if (approved) fd.append('approved_args', JSON.stringify(approved));
+      try { const p = await post(fd); typing.remove(); render(p); }
+      catch (e) { typing.remove(); add(el('div', 'cm err', esc(explain(e)))); checkHealth(); }
+      finally { busy = false; sendBtn.disabled = false; if (!approved) input.focus({ preventScroll: true }); }
+    }
+    function submit() {
+      if (busy) return;
+      const q = input.value.trim();
+      if (!q && !file) return;
+      hasConversation = true; startersEl.innerHTML = '';
+      const me = el('div', 'cm me', q ? esc(q) : '');
+      if (file) me.insertAdjacentHTML('beforeend', '<div class="me-file">📎 ' + esc(file.name) + '</div>');
+      add(me);
+      const f = file; input.value = ''; setFile(null); fileIn.value = '';
+      run({ query: q || null, f });
+    }
+
+    /* ----- events ----- */
+    form.addEventListener('submit', e => { e.preventDefault(); submit(); });
+    $$('.modes button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+    $('#attachBtn').addEventListener('click', () => fileIn.click());
+    fileIn.addEventListener('change', () => { if (fileIn.files[0]) setFile(fileIn.files[0]); });
+    $('#fileX').addEventListener('click', () => { setFile(null); fileIn.value = ''; });
+    drop.addEventListener('click', () => fileIn.click());
+    ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+    ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+    drop.addEventListener('drop', e => { if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]); });
+    $('#chatForget').addEventListener('click', async () => {
+      try { await fetch(API + '/api/conversations/' + threadId, { method: 'DELETE', credentials: 'same-origin' }); } catch (e) {}
+      threadId = newThread(); try { sessionStorage.setItem('ashaa-thread', threadId); } catch (e) {}
+      setFile(null); fileIn.value = ''; greet(); add(el('div', 'cm note', esc(S.forgotten())));
+    });
+
+    window.__ashaaChatLang = function () {
+      input.placeholder = S.ph(); renderStarters();
+      const g = log.querySelector('[data-greet]'); if (g && !hasConversation) g.innerHTML = '<p>' + esc(S.hello()) + '</p>';
+      checkHealth();
+    };
+    greet(); setMode('ask'); checkHealth();
+    setInterval(() => { if (!document.hidden && online === false) checkHealth(); }, 20000);
+  })();
+
+  /* ---------- "ask this" chips: pre-fill the chat (never auto-sends: each message costs model credits) ---------- */
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-ask]'); if (!b) return;
+    const q = lang === 'hi' && b.dataset.askHi ? b.dataset.askHi : b.dataset.ask;
+    const input = $('#msgIn'), tab = $('#tabAsk'); if (!input) return;
+    if (tab) tab.click();
+    input.value = q;
+    $('#chat').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    setTimeout(() => input.focus({ preventScroll: true }), 450);
+  });
+
+  /* ---------- WebGL 3D scene (three.js r128, loaded only when it helps) ---------- */
+  (function initScene() {
+    const canvas = $('#gl');
+    if (!canvas || !stage) return;
+    const wide = matchMedia('(min-width: 900px)').matches;
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (!wide || saveData) return;                       // phones/tablets: keep the light CSS version
+    try { const t = document.createElement('canvas'); if (!(t.getContext('webgl2') || t.getContext('webgl'))) return; } catch (e) { return; }
+
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    s.async = true;
+    s.onload = start;
+    s.onerror = () => {};                                 // offline: page works without it
+    document.head.appendChild(s);
+
+    function start() {
+      const THREE = window.THREE; if (!THREE) return;
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, 1.5, .1, 50);
+      camera.position.z = 10;
+
+      scene.add(new THREE.HemisphereLight(0xfff3df, 0xcfe7d8, .8));
+      const key = new THREE.DirectionalLight(0xffffff, .95); key.position.set(3, 5, 6); scene.add(key);
+      const rim = new THREE.DirectionalLight(0xffc766, .7); rim.position.set(-5, -2, 3); scene.add(rim);
+
+      const glossy = (color, extra) => new THREE.MeshPhysicalMaterial(Object.assign({ color, roughness: .32, metalness: .05, clearcoat: 1, clearcoatRoughness: .18 }, extra || {}));
+      const ext = (shape, depth, bevel) => new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 6, curveSegments: 28 });
+
+      /* heart */
+      const hs = new THREE.Shape();
+      hs.moveTo(.25, .25); hs.bezierCurveTo(.25, .25, .2, 0, 0, 0); hs.bezierCurveTo(-.3, 0, -.3, .35, -.3, .35);
+      hs.bezierCurveTo(-.3, .55, -.1, .77, .25, .95); hs.bezierCurveTo(.6, .77, .8, .55, .8, .35);
+      hs.bezierCurveTo(.8, .35, .8, 0, .5, 0); hs.bezierCurveTo(.35, 0, .25, .25, .25, .25);
+      const hg = ext(hs, .28, .12); hg.rotateZ(Math.PI); hg.center();
+      const heart = new THREE.Mesh(hg, glossy(0x0b5e46)); heart.scale.setScalar(1.85);
+      const heartG = new THREE.Group(); heartG.add(heart); heartG.position.set(-3.85, 2.45, 0); scene.add(heartG);
+
+      /* drop (Hb / blood) */
+      const pts = [];
+      for (let i = 0; i <= 28; i++) { const u = i / 28; pts.push(new THREE.Vector2(Math.max(0, Math.sin(Math.PI * Math.pow(u, .72)) * .85 * (1 - u * .35)), -1 + u * 2.45)); }
+      const drop = new THREE.Mesh(new THREE.LatheGeometry(pts, 40), glossy(0xd9860c, { clearcoat: .8 }));
+      drop.position.set(4.4, 2.3, 0); drop.scale.setScalar(.95); scene.add(drop);
+
+      /* shield with cross (safety / emergency) */
+      const ss = new THREE.Shape();
+      ss.moveTo(0, 1.25); ss.lineTo(.95, .95); ss.lineTo(.95, .1); ss.bezierCurveTo(.95, -.6, .45, -1.05, 0, -1.3);
+      ss.bezierCurveTo(-.45, -1.05, -.95, -.6, -.95, .1); ss.lineTo(-.95, .95); ss.closePath();
+      const sg = ext(ss, .22, .1); sg.center();
+      const shield = new THREE.Group();
+      shield.add(new THREE.Mesh(sg, glossy(0x0b3d2e)));
+      const crossMat = glossy(0xffe9cf, { roughness: .4 });
+      const cv = new THREE.Mesh(new THREE.BoxGeometry(.28, 1.0, .12), crossMat), ch = new THREE.Mesh(new THREE.BoxGeometry(1.0, .28, .12), crossMat);
+      cv.position.z = ch.position.z = .27; cv.position.y = ch.position.y = .05; shield.add(cv, ch);
+      shield.position.set(4.4, -2.3, 0); shield.scale.setScalar(.95); scene.add(shield);
+
+      /* floating marigold petals / beads */
+      const beads = [];
+      const bg = new THREE.SphereGeometry(.09, 16, 16);
+      for (let i = 0; i < 16; i++) {
+        const m = new THREE.Mesh(bg, glossy(i % 3 ? 0xe9a820 : 0x0e6b52, { clearcoat: .4 }));
+        const side = i % 2 ? 1 : -1;
+        m.position.set(side * (3 + Math.random() * 2.6), (Math.random() - .5) * 5.6, (Math.random() - .5) * 2);
+        m.userData = { b: Math.random() * 6.28, sp: .5 + Math.random() * .8, y0: m.position.y };
+        m.scale.setScalar(.7 + Math.random() * 1.2); scene.add(m); beads.push(m);
+      }
+
+      let px = 0, py = 0, tx = 0, ty = 0, running = true, last = performance.now();
+      stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5; });
+      stage.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+
+      function resize() {
+        const w = stage.clientWidth, h = stage.clientHeight;
+        renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+      }
+      new ResizeObserver(resize).observe(stage); resize();
+
+      function frame(now) {
+        const t = now / 1000, dt = Math.min(.05, (now - last) / 1000); last = now;
+        px += (tx - px) * Math.min(1, dt * 4); py += (ty - py) * Math.min(1, dt * 4);
+        const beat = Math.pow(Math.max(0, Math.sin(t * 3.2)), 8) * .09 + Math.pow(Math.max(0, Math.sin(t * 3.2 - .9)), 8) * .05;  // lub-dub
+        heartG.scale.setScalar(1 + beat);
+        heartG.rotation.y = Math.sin(t * .6) * .5 + px * 1.1; heartG.rotation.x = py * .6 - .1;
+        heartG.position.y = 2.45 + Math.sin(t * 1.1) * .15;
+        drop.rotation.y = t * .7 + px * 1.5; drop.position.y = 2.3 + Math.sin(t * 1.3 + 1) * .18;
+        shield.rotation.y = Math.sin(t * .7 + 2) * .55 + px * 1.1; shield.rotation.x = py * .5;
+        shield.position.y = -2.3 + Math.sin(t * 1.0 + 2) * .15;
+        beads.forEach(b => { b.position.y = b.userData.y0 + Math.sin(t * b.userData.sp + b.userData.b) * .35; });
+        renderer.render(scene, camera);
+      }
+      function loop(now) { if (!running) return; frame(now); requestAnimationFrame(loop); }
+
+      canvas.classList.add('on');
+      if (reduce) { frame(performance.now()); return; }          // reduced motion: one still frame
+      new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !running) { running = true; last = performance.now(); requestAnimationFrame(loop); } else if (!v) running = false; }).observe(stage);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) running = false; else if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } });
+      requestAnimationFrame(loop);
+    }
+  })();
+
+  renderVital('bp');
+  applyLang();
+})();
+</script>
+</body>
+</html>

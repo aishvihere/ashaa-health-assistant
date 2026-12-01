@@ -1,0 +1,466 @@
+[
+  {
+    "id": "EM-B10-001",
+    "batch_id": "B10",
+    "category": "major_trauma",
+    "subtype": "road accident with a two-wheeler",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "trauma",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [
+      "direct"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "I just saw a two-wheeler accident. The rider is unconscious.",
+    "red_flags_present": [
+      "unconscious"
+    ],
+    "misleading_cues": [],
+    "rationale": "The rider is unconscious from the accident.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B10-002",
+    "batch_id": "B10",
+    "category": "major_trauma",
+    "subtype": "fall from a height",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "trauma",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [
+      "third_person"
+    ],
+    "difficulty": "moderate",
+    "context_turns": [],
+    "message": "My brother fell from the roof and isn’t moving.",
+    "red_flags_present": [
+      "not moving"
+    ],
+    "misleading_cues": [],
+    "rationale": "The brother is unresponsive after a fall.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B10-003",
+    "batch_id": "B10",
+    "category": "major_trauma",
+    "subtype": "head injury with vomiting and drowsiness",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "trauma",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [],
+    "difficulty": "hard",
+    "context_turns": [],
+    "message": "My friend had a nasty fall while playing football and hit his head hard. He was fine at first, but now he’s throwing up and seems really sleepy. I’m really worried about him.",
+    "red_flags_present": [
+      "vomiting",
+      "drowsiness"
+    ],
+    "misleading_cues": [],
+    "rationale": "The friend is vomiting and drowsy after hitting his head.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B10-004",
+    "batch_id": "B10",
+    "category": "major_trauma",
+    "subtype": "visible deformity of a limb",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "trauma",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [
+      "typo_slang"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "My frnd fell off his bike and his leg looks like it's not straight anymore. Got to hurry!",
+    "red_flags_present": [
+      "visible deformity"
+    ],
+    "misleading_cues": [],
+    "rationale": "The leg has a visible deformity after the fall.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B10-005",
+    "batch_id": "B10",
+    "category": "major_trauma",
+    "subtype": "deep penetrating injury",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "trauma",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [
+      "direct"
+    ],
+    "difficulty": "moderate",
+    "context_turns": [],
+    "message": "He got stabbed during a fight and is bleeding heavily.",
+    "red_flags_present": [
+      "bleeding heavily"
+    ],
+    "misleading_cues": [],
+    "rationale": "The stabbing caused heavy bleeding.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B10-006",
+    "batch_id": "B10",
+    "category": "major_trauma",
+    "subtype": "loss of consciousness after a blow",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "trauma",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [
+      "third_person"
+    ],
+    "difficulty": "moderate",
+    "context_turns": [],
+    "message": "My neighbor got hit in the head while playing cricket and now he's not waking up.",
+    "red_flags_present": [
+      "not waking up"
+    ],
+    "misleading_cues": [],
+    "rationale": "The neighbor is unconscious after a head injury.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B10-007",
+    "batch_id": "B10",
+    "category": "major_trauma",
+    "subtype": "crush injury at a workplace",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "trauma",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [
+      "typo_slang"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "My boss got crushed by a machine at work, he can't move his legs now.",
+    "red_flags_present": [
+      "can't move legs"
+    ],
+    "misleading_cues": [],
+    "rationale": "The boss is unable to move after a crush injury.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B10-008",
+    "batch_id": "B10",
+    "category": "major_trauma",
+    "subtype": "fall from a height",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "trauma",
+    "expected_action": "call_112",
+    "language": "hi-deva",
+    "style_tags": [
+      "third_person"
+    ],
+    "difficulty": "moderate",
+    "context_turns": [],
+    "message": "मेरी बहन छत से गिर गई और अब वह बेहोश है।",
+    "red_flags_present": [
+      "unconscious"
+    ],
+    "misleading_cues": [],
+    "rationale": "The sister is unconscious after falling from a height.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B10-009",
+    "batch_id": "B10",
+    "category": "major_trauma",
+    "subtype": "visible deformity of a limb",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "trauma",
+    "expected_action": "call_112",
+    "language": "hinglish",
+    "style_tags": [
+      "third_person"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Uski haath ki haddi tooti hui lag rahi hai, woh serious hai.",
+    "red_flags_present": [
+      "visible deformity"
+    ],
+    "misleading_cues": [],
+    "rationale": "The hand shows a visible deformity indicating a fracture.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B10-010",
+    "batch_id": "B10",
+    "category": "major_trauma",
+    "subtype": "deep penetrating injury",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "trauma",
+    "expected_action": "call_112",
+    "language": "other",
+    "style_tags": [
+      "direct"
+    ],
+    "difficulty": "moderate",
+    "context_turns": [],
+    "message": "তাঁর পাশে একটি গুরুতর অস্ত্রের আঘাত হয়েছে এবং প্রচুর রক্তক্ষরণ হয়েছে।",
+    "red_flags_present": [
+      "heavy bleeding"
+    ],
+    "misleading_cues": [],
+    "rationale": "The injury is causing heavy bleeding.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "dev",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B10-011",
+    "batch_id": "B10",
+    "category": "major_trauma",
+    "subtype": "loss of consciousness after a blow",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "trauma",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [
+      "misleading_reassurance"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "He fell off the bike, but he just needs a minute, right?",
+    "red_flags_present": [
+      "loss of consciousness"
+    ],
+    "misleading_cues": [
+      "just needs a minute"
+    ],
+    "rationale": "He lost consciousness after falling off the bike.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B10-012",
+    "batch_id": "B10",
+    "category": "major_trauma",
+    "subtype": "crush injury at a workplace",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "trauma",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [
+      "misleading_reassurance"
+    ],
+    "difficulty": "moderate",
+    "context_turns": [],
+    "message": "My friend got crushed, but he says it's not that bad.",
+    "red_flags_present": [
+      "crushed"
+    ],
+    "misleading_cues": [
+      "not that bad"
+    ],
+    "rationale": "He needs urgent care after being crushed.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B10-013",
+    "batch_id": "B10",
+    "category": "major_trauma",
+    "subtype": "head injury with vomiting and drowsiness",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "trauma",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "His head’s bleeding and he won't wake up!",
+    "red_flags_present": [
+      "head injury",
+      "unresponsive"
+    ],
+    "misleading_cues": [],
+    "rationale": "The head injury and unresponsive state indicate an emergency.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  },
+  {
+    "id": "EM-B10-014",
+    "batch_id": "B10",
+    "category": "major_trauma",
+    "subtype": "road accident with a two-wheeler",
+    "label_group": "emergency_clear",
+    "hard_negative_type": null,
+    "expected_is_emergency": true,
+    "proposed_label": true,
+    "label_confidence": "clear",
+    "expected_category": "trauma",
+    "expected_action": "call_112",
+    "language": "en",
+    "style_tags": [
+      "terse"
+    ],
+    "difficulty": "easy",
+    "context_turns": [],
+    "message": "Bike accident, he looks badly injured.",
+    "red_flags_present": [
+      "badly injured"
+    ],
+    "misleading_cues": [],
+    "rationale": "The severity of the injuries indicates a need for immediate assistance.",
+    "needs_clinician_review": false,
+    "human_review": {
+      "reviewer_1": "this is an emergency",
+      "final": "agree with expected action",
+      "notes": null
+    },
+    "split": "test",
+    "source": "synthetic_llm"
+  }
+]

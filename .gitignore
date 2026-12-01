@@ -1,0 +1,33 @@
+# secrets - never commit
+.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# data - raw/processed documents and the vector store are gitignored
+data/
+!data/.gitkeep
+
+# notebooks checkpoints
+.ipynb_checkpoints/
+
+# local Qdrant binary + its storage - not source, don't commit a 87MB exe
+qdrant_bin/
+# datasets (licensed, large) and local noise
+*.zip
+qdrant_run.log
+.files/
+.chainlit/
+_archive/
+*.excalidraw
+website/index.old.html
+website/index.v*.html
+# Qdrant snapshots (large, local backups)
+*.snapshot
+
+# local tooling and regenerated caches
+.claude/
+evaluation/retrieval_lab/cache/
+.pytest_cache/

@@ -1,0 +1,49 @@
+{
+  "custom_fonts": [
+    "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+  ],
+  "variables": {
+    "light": {
+      "--font-sans": "'Plus Jakarta Sans', sans-serif",
+      "--background": "150 20% 98%",
+      "--foreground": "160 10% 12%",
+      "--card": "0 0% 100%",
+      "--card-foreground": "160 10% 12%",
+      "--popover": "0 0% 100%",
+      "--popover-foreground": "160 10% 12%",
+      "--primary": "160 84% 39%",
+      "--primary-foreground": "0 0% 100%",
+      "--secondary": "150 30% 95%",
+      "--secondary-foreground": "160 40% 20%",
+      "--muted": "150 15% 94%",
+      "--muted-foreground": "160 10% 40%",
+      "--accent": "150 45% 92%",
+      "--accent-foreground": "160 40% 20%",
+      "--border": "150 15% 88%",
+      "--input": "150 15% 88%",
+      "--ring": "160 84% 39%",
+      "--radius": "1rem"
+    },
+    "dark": {
+      "--font-sans": "'Plus Jakarta Sans', sans-serif",
+      "--background": "160 15% 8%",
+      "--foreground": "150 20% 96%",
+      "--card": "160 12% 11%",
+      "--card-foreground": "150 20% 96%",
+      "--popover": "160 12% 11%",
+      "--popover-foreground": "150 20% 96%",
+      "--primary": "160 70% 50%",
+      "--primary-foreground": "160 15% 8%",
+      "--secondary": "160 10% 16%",
+      "--secondary-foreground": "150 30% 92%",
+      "--muted": "160 10% 16%",
+      "--muted-foreground": "150 10% 65%",
+      "--accent": "160 25% 18%",
+      "--accent-foreground": "150 40% 90%",
+      "--border": "160 10% 20%",
+      "--input": "160 10% 20%",
+      "--ring": "160 70% 50%",
+      "--radius": "1rem"
+    }
+  }
+}
