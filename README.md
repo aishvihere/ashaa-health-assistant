@@ -204,6 +204,9 @@ under "Sources", and the answer text is grounded only in those documents.
 | CDC | Tier 2 | US government work, generally public domain |
 | MedlinePlus (US NLM) | Tier 3 | US government work, generally public domain |
 
+The **source code** in this repository is released under the MIT licence (see `LICENSE`). That licence covers the code
+only, not the health content the assistant retrieves, which stays under its publishers' terms.
+
 The non-commercial licences above mean this project must not be monetised or offered as a commercial service
 without permission from the rights holders (WHO, ICMR-NIN, the journal). Per-source review notes are in
 `docs/license_notes.md` and `config/sources.json`.
